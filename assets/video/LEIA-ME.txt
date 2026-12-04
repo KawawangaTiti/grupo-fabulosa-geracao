@@ -1,0 +1,26 @@
+VÍDEO DO HERO (~12 segundos)
+============================
+
+Coloca aqui o ficheiro final com o nome EXATO:  hero.mp4
+
+Enquanto não existir, o site mostra automaticamente o poster com as cores da marca
+(assets/img/hero-poster.svg) — portanto nada fica partido.
+
+O vídeo deve mostrar (do briefing):
+- diferentes ERPI/residências do grupo
+- instalações interiores e exteriores
+- momentos de acompanhamento dos utentes
+- profissionais a prestar cuidados
+- atividades e convívio
+- serviços de apoio domiciliário
+
+Características: ~12s, autoplay, loop, SEM som, otimizado desktop+mobile, comprimido para carregar rápido.
+
+STOCK FOOTAGE GRÁTIS (enquanto não há filmagens reais):
+- https://www.pexels.com/search/videos/elderly%20care/
+- https://mixkit.co/free-stock-video/elderly/
+- https://coverr.co/s?q=senior
+- https://pixabay.com/videos/search/nursing%20home/
+
+Para comprimir/encurtar um vídeo para ~12s com ffmpeg (já instalado):
+  ffmpeg -i original.mp4 -t 12 -an -vf "scale=1920:-2" -c:v libx264 -crf 26 -movflags +faststart hero.mp4
