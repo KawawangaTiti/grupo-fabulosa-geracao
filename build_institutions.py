@@ -67,6 +67,11 @@ TEMPLATE = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{name} — Grupo Fabulosa Geração</title>
   <meta name="description" content="{tagline}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{name} — Grupo Fabulosa Geração" />
+  <meta property="og:description" content="{tagline}" />
+  <meta property="og:image" content="{IMG}{hero}.jpg" />
+  <meta property="og:locale" content="pt_PT" />
   <link rel="icon" type="image/png" href="../assets/logo/favicon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -192,6 +197,10 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
     <div class="footer__bar"><div class="container">© <span id="year"></span> Grupo Fabulosa Geração · Cuidar, acompanhar e proporcionar qualidade de vida.</div></div>
   </footer>
+
+  <a class="wa-float" href="https://wa.me/351936054233?text=Ol%C3%A1%2C%20gostaria%20de%20obter%20informa%C3%A7%C3%B5es%20sobre%20o%20Grupo%20Fabulosa%20Gera%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Falar connosco no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.49 1.125 6.73 3.04 9.37L1.05 31.3l6.14-1.962A15.9 15.9 0 0 0 16.004 32C24.83 32 32 24.822 32 16S24.83 0 16.004 0zm9.31 22.597c-.386 1.09-1.92 1.994-3.144 2.258-.836.178-1.93.32-5.61-1.205-4.71-1.95-7.744-6.737-7.98-7.048-.227-.31-1.906-2.54-1.906-4.846s1.21-3.44 1.64-3.91c.353-.388.94-.565 1.5-.565.182 0 .345.01.49.017.43.018.646.044.93.724.354.84 1.205 2.91 1.306 3.12.103.21.172.456.034.766-.13.31-.244.448-.456.69-.212.243-.4.43-.612.69-.195.23-.414.48-.17.9.244.42 1.084 1.787 2.327 2.894 1.606 1.43 2.923 1.874 3.396 2.085.353.157.772.122 1.05-.183.353-.388.788-1.03 1.23-1.662.31-.45.704-.505 1.11-.353.42.152 2.655 1.252 3.108 1.478.453.226.754.336.867.525.11.19.11 1.09-.276 2.18z"/></svg>
+  </a>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox__close" id="lbClose" aria-label="Fechar">&times;</button>
