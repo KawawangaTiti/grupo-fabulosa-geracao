@@ -8,41 +8,34 @@
   <link rel="icon" type="image/png" href="assets/logo/favicon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- ===== Barra superior discreta ===== -->
   <div class="topbar">
     <div class="container topbar__inner">
       <div class="topbar__contacts">
-        <a href="tel:+351213529212">213 529 212</a>
-        <span class="sep">·</span>
-        <a href="tel:+351936054233">936 054 233</a>
-        <span class="sep">·</span>
+        <a href="tel:+351213529212">213 529 212</a><span class="sep">·</span>
+        <a href="tel:+351936054233">936 054 233</a><span class="sep">·</span>
         <a href="mailto:fabulosageracao@gfg.pt">fabulosageracao@gfg.pt</a>
       </div>
       <div class="topbar__meta">Lisboa · Setúbal — Cuidados 24h</div>
     </div>
   </div>
 
-  <!-- ===== Cabeçalho ===== -->
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="#home" class="brand" aria-label="Grupo Fabulosa Geração — início">
         <img src="assets/logo/fabulosa-geracao-simbolo.png" alt="Grupo Fabulosa Geração" class="brand__mark" />
         <span class="brand__name">Grupo Fabulosa<br />Geração</span>
       </a>
-
       <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-
       <nav class="nav" id="nav">
         <ul class="nav__list">
           <li><a href="#home" class="nav__link is-active">Home</a></li>
-
           <li class="has-sub">
             <a href="#sobre" class="nav__link">Sobre Nós <i class="caret"></i></a>
             <ul class="submenu">
@@ -52,7 +45,6 @@
               <li><a href="#valores">Valores</a></li>
             </ul>
           </li>
-
           <li class="has-sub">
             <a href="#grupo" class="nav__link">Grupo Fabulosa Geração <i class="caret"></i></a>
             <ul class="submenu">
@@ -64,7 +56,6 @@
               <li><a href="instituicoes/lasc.html">LASC</a></li>
             </ul>
           </li>
-
           <li><a href="#servicos" class="nav__link">Serviços</a></li>
           <li><a href="#galeria" class="nav__link">Galeria</a></li>
           <li><a href="#contactos" class="nav__link nav__cta">Contacte-nos</a></li>
@@ -75,39 +66,36 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="home">
-    <video class="hero__video" autoplay muted loop playsinline poster="assets/img/hero-poster.svg">
-      <!-- Colocar aqui o vídeo institucional (~12s) das residências: assets/video/hero.mp4 -->
-      <source src="assets/video/hero.mp4" type="video/mp4" />
-    </video>
+    <div class="hero__media"><img src="assets/img/stock/p-7551583.jpg" alt="Equipa e utente do Grupo Fabulosa Geração" /></div>
     <div class="hero__overlay"></div>
-    <div class="container hero__content">
-      <p class="hero__eyebrow">Grupo Fabulosa Geração</p>
-      <h1 class="hero__title">Cuidar, acompanhar e proporcionar<br />qualidade de vida em todas as etapas.</h1>
-      <p class="hero__sub">Há mais de 12 anos ao lado das famílias, na região de Lisboa e Setúbal.</p>
-      <a href="#grupo" class="btn btn--light">Conheça o nosso grupo</a>
+    <div class="container">
+      <div class="hero__content">
+        <span class="hero__eyebrow">Grupo Fabulosa Geração</span>
+        <h1 class="hero__title">Cuidar, acompanhar e proporcionar qualidade de vida em todas as etapas.</h1>
+        <p class="hero__sub">Há mais de 12 anos ao lado das famílias, na região de Lisboa e Setúbal, com cuidados humanos e disponíveis 24 horas por dia.</p>
+        <div class="hero__actions">
+          <a href="#grupo" class="btn btn--light">Conheça o nosso grupo</a>
+          <a href="#contactos" class="btn btn--ghost">Fale connosco</a>
+        </div>
+      </div>
     </div>
+    <a href="#blocos" class="hero__scroll" aria-label="Ver mais">&#8595;</a>
   </section>
 
   <!-- ===== 3 BLOCOS ===== -->
-  <section class="blocks">
+  <section class="blocks" id="blocos">
     <div class="container blocks__grid">
       <a href="#grupo" class="card">
-        <div class="card__media card__media--1"></div>
-        <h3 class="card__title">O Grupo</h3>
-        <p class="card__text">Conheça a nossa história e as instituições.</p>
-        <span class="card__link">Saber mais →</span>
+        <div class="card__media"><img src="assets/img/stock/p-5790824.jpg" alt="O Grupo" loading="lazy" /></div>
+        <div class="card__body"><h3 class="card__title">O Grupo</h3><p class="card__text">Conheça a nossa história e as instituições que nos formam.</p><span class="card__link">Saber mais →</span></div>
       </a>
       <a href="#servicos" class="card">
-        <div class="card__media card__media--2"></div>
-        <h3 class="card__title">Os nossos serviços</h3>
-        <p class="card__text">Descubra as nossas respostas e cuidados.</p>
-        <span class="card__link">Saber mais →</span>
+        <div class="card__media"><img src="assets/img/stock/p-8413336.jpg" alt="Os nossos serviços" loading="lazy" /></div>
+        <div class="card__body"><h3 class="card__title">Os nossos serviços</h3><p class="card__text">Descubra as nossas respostas e cuidados especializados.</p><span class="card__link">Saber mais →</span></div>
       </a>
       <a href="#equipa" class="card">
-        <div class="card__media card__media--3"></div>
-        <h3 class="card__title">A nossa equipa</h3>
-        <p class="card__text">Conheça os profissionais que nos acompanham.</p>
-        <span class="card__link">Saber mais →</span>
+        <div class="card__media"><img src="assets/img/stock/p-7551686.jpg" alt="A nossa equipa" loading="lazy" /></div>
+        <div class="card__body"><h3 class="card__title">A nossa equipa</h3><p class="card__text">Conheça os profissionais que cuidam e acompanham.</p><span class="card__link">Saber mais →</span></div>
       </a>
     </div>
   </section>
@@ -115,14 +103,17 @@
   <!-- ===== SOBRE NÓS ===== -->
   <section class="section" id="sobre">
     <div class="container">
-      <p class="eyebrow">Sobre Nós</p>
-
-      <div class="about" id="quem-somos">
-        <div class="about__img ph" data-ph="Fotografia institucional"></div>
-        <div class="about__text">
-          <h2>Quem Somos</h2>
+      <div class="split" id="quem-somos">
+        <div class="split__media">
+          <img src="assets/img/stock/p-7345450.jpg" alt="Acompanhamento de um utente" loading="lazy" />
+          <div class="badge"><b>+12</b><span>anos a cuidar</span></div>
+        </div>
+        <div class="split__text">
+          <p class="eyebrow">Quem Somos</p>
+          <h2>Uma geração dedicada a cuidar de quem mais importa</h2>
           <p>Há mais de 12 anos, o <strong>Grupo Fabulosa Geração</strong> dedica-se ao cuidado e ao acompanhamento de pessoas idosas e dependentes na região metropolitana de Lisboa e Setúbal.</p>
           <p>Reunimos várias instituições e um serviço de apoio domiciliário, com uma equipa especializada em geriatria e cuidados disponíveis 24 horas por dia. O nosso compromisso é oferecer proximidade, segurança e qualidade de vida a cada pessoa que confia em nós.</p>
+          <a href="#grupo" class="btn btn--primary">As nossas instituições</a>
         </div>
       </div>
 
@@ -149,40 +140,35 @@
   <!-- ===== O GRUPO / INSTITUIÇÕES ===== -->
   <section class="section section--alt" id="grupo">
     <div class="container">
-      <p class="eyebrow">Grupo Fabulosa Geração</p>
-      <h2 class="section__title">As nossas instituições</h2>
-      <p class="section__lead">Seis respostas unidas pelo mesmo propósito: cuidar bem, com proximidade e profissionalismo.</p>
-
-      <div class="inst-grid inst-grid--6">
+      <div class="section__head">
+        <p class="eyebrow">Grupo Fabulosa Geração</p>
+        <h2 class="section__title">As nossas instituições</h2>
+        <p class="section__lead">Seis respostas unidas pelo mesmo propósito: cuidar bem, com proximidade e profissionalismo.</p>
+      </div>
+      <div class="inst-grid">
         <a class="inst" href="instituicoes/fabulosa-geracao.html">
-          <div class="inst__img ph" data-ph="Fabulosa Geração"></div>
-          <div class="inst__body"><span class="inst__n">01</span><h3>Fabulosa Geração</h3>
-          <p>A instituição que dá nome e identidade ao grupo.</p><span class="inst__link">Ver mais →</span></div>
+          <div class="inst__img"><span class="inst__n">01</span><img src="assets/img/stock/p-7345476.jpg" alt="Fabulosa Geração" loading="lazy" /></div>
+          <div class="inst__body"><h3>Fabulosa Geração</h3><p>A instituição que dá nome e identidade ao grupo.</p><span class="inst__link">Ver mais →</span></div>
         </a>
         <a class="inst" href="instituicoes/feliz-manjerico.html">
-          <div class="inst__img ph" data-ph="Feliz Manjerico"></div>
-          <div class="inst__body"><span class="inst__n">02</span><h3>Feliz Manjerico</h3>
-          <p>Residência de idosos com cuidado próximo e personalizado.</p><span class="inst__link">Ver mais →</span></div>
+          <div class="inst__img"><span class="inst__n">02</span><img src="assets/img/stock/p-18459210.jpg" alt="Feliz Manjerico" loading="lazy" /></div>
+          <div class="inst__body"><h3>Feliz Manjerico</h3><p>Residência de idosos com cuidado próximo e personalizado.</p><span class="inst__link">Ver mais →</span></div>
         </a>
         <a class="inst" href="instituicoes/casa-repouso-santa-sofia.html">
-          <div class="inst__img ph" data-ph="Casa de Repouso Santa Sofia"></div>
-          <div class="inst__body"><span class="inst__n">03</span><h3>Casa de Repouso Santa Sofia</h3>
-          <p>Estrutura residencial com acompanhamento permanente.</p><span class="inst__link">Ver mais →</span></div>
+          <div class="inst__img"><span class="inst__n">03</span><img src="assets/img/stock/p-5318119.jpg" alt="Casa de Repouso Santa Sofia" loading="lazy" /></div>
+          <div class="inst__body"><h3>Casa de Repouso Santa Sofia</h3><p>Estrutura residencial com acompanhamento permanente.</p><span class="inst__link">Ver mais →</span></div>
         </a>
         <a class="inst" href="instituicoes/recanto-anciao.html">
-          <div class="inst__img ph" data-ph="Recanto de Ancião"></div>
-          <div class="inst__body"><span class="inst__n">04</span><h3>Recanto de Ancião</h3>
-          <p>Um espaço de conforto, convívio e cuidados diferenciados.</p><span class="inst__link">Ver mais →</span></div>
+          <div class="inst__img"><span class="inst__n">04</span><img src="assets/img/stock/p-9893525.jpg" alt="Recanto de Ancião" loading="lazy" /></div>
+          <div class="inst__body"><h3>Recanto de Ancião</h3><p>Um espaço de conforto, convívio e cuidados diferenciados.</p><span class="inst__link">Ver mais →</span></div>
         </a>
         <a class="inst" href="instituicoes/apoio-domiciliario-santa-sofia.html">
-          <div class="inst__img ph" data-ph="Apoio Domiciliário Santa Sofia"></div>
-          <div class="inst__body"><span class="inst__n">05</span><h3>Apoio Domiciliário Santa Sofia</h3>
-          <p>Cuidados e apoio no conforto da própria casa.</p><span class="inst__link">Ver mais →</span></div>
+          <div class="inst__img"><span class="inst__n">05</span><img src="assets/img/stock/p-8088906.jpg" alt="Apoio Domiciliário Santa Sofia" loading="lazy" /></div>
+          <div class="inst__body"><h3>Apoio Domiciliário Santa Sofia</h3><p>Cuidados e apoio no conforto da própria casa.</p><span class="inst__link">Ver mais →</span></div>
         </a>
         <a class="inst" href="instituicoes/lasc.html">
-          <div class="inst__img ph" data-ph="LASC"></div>
-          <div class="inst__body"><span class="inst__n">06</span><h3>LASC</h3>
-          <p>Entidade integrante do Grupo Fabulosa Geração.</p><span class="inst__link">Ver mais →</span></div>
+          <div class="inst__img"><span class="inst__n">06</span><img src="assets/img/stock/p-6129646.jpg" alt="LASC" loading="lazy" /></div>
+          <div class="inst__body"><h3>LASC</h3><p>Entidade integrante do Grupo Fabulosa Geração.</p><span class="inst__link">Ver mais →</span></div>
         </a>
       </div>
     </div>
@@ -191,13 +177,14 @@
   <!-- ===== SERVIÇOS ===== -->
   <section class="section" id="servicos">
     <div class="container">
-      <p class="eyebrow">Serviços</p>
-      <h2 class="section__title">As nossas respostas</h2>
-      <p class="section__lead">Soluções de cuidado adaptadas a cada fase e a cada necessidade.</p>
-
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Serviços</p>
+        <h2 class="section__title">As nossas respostas</h2>
+        <p class="section__lead">Soluções de cuidado adaptadas a cada fase e a cada necessidade.</p>
+      </div>
       <div class="svc-grid">
         <div class="svc"><div class="svc__icon">🩺</div><h3>Enfermagem</h3><p>Acompanhamento e cuidados de enfermagem, com equipa especializada.</p></div>
-        <div class="svc"><div class="svc__icon">🧘</div><h3>Fisioterapia</h3><p>Apoio e reabilitação física para manter mobilidade e autonomia.</p></div>
+        <div class="svc"><div class="svc__icon">🧘</div><h3>Fisioterapia</h3><p>Apoio e reabilitação física para manter a mobilidade e a autonomia.</p></div>
         <div class="svc"><div class="svc__icon">🤝</div><h3>Serviço Social</h3><p>Acompanhamento e intervenção social junto do utente e da família.</p></div>
         <div class="svc"><div class="svc__icon">🏠</div><h3>Apoio Domiciliário</h3><p>Cuidados de higiene, alimentação e companhia no conforto de casa.</p></div>
         <div class="svc"><div class="svc__icon">🕐</div><h3>Cuidados 24 horas</h3><p>Equipa presente a qualquer hora, todos os dias do ano.</p></div>
@@ -207,24 +194,29 @@
   </section>
 
   <!-- ===== EQUIPA ===== -->
-  <section class="section section--alt" id="equipa">
-    <div class="container equipa">
-      <div class="equipa__text">
+  <section class="section section--warm" id="equipa">
+    <div class="container split split--rev">
+      <div class="split__media">
+        <img src="assets/img/stock/p-6129646.jpg" alt="A nossa equipa" loading="lazy" />
+      </div>
+      <div class="split__text">
         <p class="eyebrow">A nossa equipa</p>
-        <h2 class="section__title">Pessoas que cuidam de pessoas</h2>
-        <p>Enfermeiros, auxiliares, técnicos e profissionais de geriatria que fazem da dedicação uma missão diária. É a nossa equipa que transforma cuidado em confiança.</p>
+        <h2>Pessoas que cuidam de pessoas</h2>
+        <p>Enfermeiros, fisioterapeutas, auxiliares, técnicos de serviço social e profissionais de geriatria que fazem da dedicação uma missão diária.</p>
+        <p>É a nossa equipa que transforma cuidado em confiança — e cada dia numa oportunidade de bem-estar.</p>
         <a href="#contactos" class="btn btn--primary">Fale connosco</a>
       </div>
-      <div class="equipa__img ph" data-ph="Fotografia da equipa"></div>
     </div>
   </section>
 
   <!-- ===== GALERIA ===== -->
   <section class="section" id="galeria">
     <div class="container">
-      <p class="eyebrow">Galeria</p>
-      <h2 class="section__title">Os nossos espaços e momentos</h2>
-      <p class="section__lead">Instalações, atividades e o dia a dia das nossas instituições. Clique numa imagem para ampliar.</p>
+      <div class="section__head">
+        <p class="eyebrow">Galeria</p>
+        <h2 class="section__title">Os nossos espaços e momentos</h2>
+        <p class="section__lead">Instalações, atividades e o dia a dia das nossas instituições. Clique numa imagem para ampliar.</p>
+      </div>
 
       <div class="gallery-filters" id="galleryFilters">
         <button class="gfilter is-active" data-filter="all">Todas</button>
@@ -236,16 +228,25 @@
       </div>
 
       <div class="gallery" id="gallery">
-        <button class="gallery__item ph" data-cat="instalacoes" data-ph="Instalações · Feliz Manjerico" data-inst="Feliz Manjerico"></button>
-        <button class="gallery__item ph" data-cat="atividades" data-ph="Atividades · Casa de Repouso Santa Sofia" data-inst="Casa de Repouso Santa Sofia"></button>
-        <button class="gallery__item ph" data-cat="equipa" data-ph="Equipa · Apoio Domiciliário" data-inst="Apoio Domiciliário Santa Sofia"></button>
-        <button class="gallery__item ph" data-cat="momentos" data-ph="Momentos especiais · Recanto de Ancião" data-inst="Recanto de Ancião"></button>
-        <button class="gallery__item ph" data-cat="instalacoes" data-ph="Instalações · Fabulosa Geração" data-inst="Fabulosa Geração"></button>
-        <button class="gallery__item ph" data-cat="eventos" data-ph="Eventos · Grupo Fabulosa Geração" data-inst="Grupo Fabulosa Geração"></button>
-        <button class="gallery__item ph" data-cat="atividades" data-ph="Atividades · Feliz Manjerico" data-inst="Feliz Manjerico"></button>
-        <button class="gallery__item ph" data-cat="equipa" data-ph="Equipa · LASC" data-inst="LASC"></button>
-        <button class="gallery__item ph" data-cat="momentos" data-ph="Dia a dia · Casa de Repouso Santa Sofia" data-inst="Casa de Repouso Santa Sofia"></button>
+        <button class="gallery__item" data-cat="instalacoes" data-inst="Feliz Manjerico"><img src="assets/img/stock/p-18459210.jpg" alt="Instalações" loading="lazy" /></button>
+        <button class="gallery__item" data-cat="atividades" data-inst="Casa de Repouso Santa Sofia"><img src="assets/img/stock/p-5790824.jpg" alt="Atividades" loading="lazy" /></button>
+        <button class="gallery__item" data-cat="atividades" data-inst="Fabulosa Geração"><img src="assets/img/stock/p-7551686.jpg" alt="Atividades" loading="lazy" /></button>
+        <button class="gallery__item" data-cat="equipa" data-inst="Apoio Domiciliário Santa Sofia"><img src="assets/img/stock/p-7345450.jpg" alt="Equipa" loading="lazy" /></button>
+        <button class="gallery__item" data-cat="equipa" data-inst="Recanto de Ancião"><img src="assets/img/stock/p-9893525.jpg" alt="Equipa" loading="lazy" /></button>
+        <button class="gallery__item" data-cat="momentos" data-inst="Grupo Fabulosa Geração"><img src="assets/img/stock/p-10292621.jpg" alt="Momentos" loading="lazy" /></button>
+        <button class="gallery__item" data-cat="momentos" data-inst="Feliz Manjerico"><img src="assets/img/stock/p-8088861.jpg" alt="Momentos" loading="lazy" /></button>
+        <button class="gallery__item" data-cat="eventos" data-inst="Casa de Repouso Santa Sofia"><img src="assets/img/stock/p-7345474.jpg" alt="Eventos" loading="lazy" /></button>
+        <button class="gallery__item" data-cat="instalacoes" data-inst="Recanto de Ancião"><img src="assets/img/stock/p-7551683.jpg" alt="Instalações" loading="lazy" /></button>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>Quer conhecer melhor as nossas respostas?</h2>
+      <p>Fale connosco para esclarecer dúvidas ou agendar uma visita. Estamos aqui para ajudar.</p>
+      <a href="#contactos" class="btn btn--light">Pedir informações</a>
     </div>
   </section>
 
@@ -281,8 +282,7 @@
     </div>
     <div class="container">
       <div class="map">
-        <iframe
-          title="Localização — Grupo Fabulosa Geração"
+        <iframe title="Localização — Grupo Fabulosa Geração"
           src="https://www.google.com/maps?q=Rua%20Alves%20Torgo%2014%2C%201000-033%20Lisboa&output=embed"
           width="100%" height="380" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
@@ -294,6 +294,7 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <img src="assets/logo/fabulosa-geracao-logo.png" alt="Grupo Fabulosa Geração" />
+        <p>Cuidar, acompanhar e proporcionar qualidade de vida em todas as etapas.</p>
       </div>
       <div class="footer__col">
         <h4>Navegação</h4>
@@ -315,12 +316,12 @@
     </div>
   </footer>
 
-  <!-- Lightbox da galeria -->
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox__close" id="lbClose" aria-label="Fechar">&times;</button>
     <button class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="Anterior">&#8249;</button>
     <figure class="lightbox__figure">
-      <div class="lightbox__img ph" id="lbImg" data-ph=""></div>
+      <img id="lbImg" src="" alt="" />
       <figcaption class="lightbox__cap" id="lbCap"></figcaption>
     </figure>
     <button class="lightbox__nav lightbox__next" id="lbNext" aria-label="Seguinte">&#8250;</button>

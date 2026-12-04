@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="../assets/logo/favicon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
@@ -44,21 +44,21 @@
     </div>
   </header>
 
-  <!-- Banner da instituição -->
   <section class="inst-hero">
+    <div class="inst-hero__media"><img src="../assets/img/stock/p-5318119.jpg" alt="Casa de Repouso Santa Sofia" /></div>
+    <div class="inst-hero__ov"></div>
     <div class="container">
       <a href="../index.html#grupo" class="inst-hero__back">← Voltar ao Grupo</a>
-      <span class="inst-hero__n">03</span>
+      <span class="inst-hero__n">Instituição 03</span>
       <h1>Casa de Repouso Santa Sofia</h1>
       <p>Estrutura residencial com acompanhamento permanente.</p>
     </div>
   </section>
 
-  <!-- Apresentação + fotos -->
   <section class="section">
-    <div class="container about">
-      <div class="about__img ph" data-ph="Fotografia · Casa de Repouso Santa Sofia"></div>
-      <div class="about__text">
+    <div class="container split">
+      <div class="split__media"><img src="../assets/img/stock/p-18459210.jpg" alt="Casa de Repouso Santa Sofia" loading="lazy" /></div>
+      <div class="split__text">
         <p class="eyebrow">Apresentação</p>
         <h2>Sobre a instituição</h2>
         <p>A Casa de Repouso Santa Sofia proporciona uma resposta residencial completa, com equipa de saúde presente e um dia a dia tranquilo, ativo e cuidado. Conforto, proximidade e profissionalismo ao serviço de cada residente.</p>
@@ -67,38 +67,39 @@
     </div>
   </section>
 
-  <!-- Serviços disponíveis -->
   <section class="section section--alt">
     <div class="container">
-      <p class="eyebrow">Serviços</p>
-      <h2 class="section__title">Serviços disponíveis</h2>
+      <div class="section__head">
+        <p class="eyebrow">Serviços</p>
+        <h2 class="section__title">Serviços disponíveis</h2>
+      </div>
       <div class="svc-grid">
-        <div class="svc"><div class="svc__icon">✦</div><h3>Alojamento permanente</h3></div>
-        <div class="svc"><div class="svc__icon">✦</div><h3>Enfermagem</h3></div>
-        <div class="svc"><div class="svc__icon">✦</div><h3>Fisioterapia</h3></div>
-        <div class="svc"><div class="svc__icon">✦</div><h3>Cuidados 24 horas</h3></div>
+        <div class="svc"><div class="svc__icon">🏠</div><h3>Alojamento permanente</h3></div>
+        <div class="svc"><div class="svc__icon">🩺</div><h3>Enfermagem</h3></div>
+        <div class="svc"><div class="svc__icon">🧘</div><h3>Fisioterapia</h3></div>
+        <div class="svc"><div class="svc__icon">🕐</div><h3>Cuidados 24 horas</h3></div>
       </div>
     </div>
   </section>
 
-  <!-- Galeria -->
   <section class="section">
     <div class="container">
-      <p class="eyebrow">Galeria</p>
-      <h2 class="section__title">Espaços e momentos</h2>
-      <p class="section__lead">Clique numa imagem para ampliar.</p>
+      <div class="section__head">
+        <p class="eyebrow">Galeria</p>
+        <h2 class="section__title">Espaços e momentos</h2>
+        <p class="section__lead">Clique numa imagem para ampliar.</p>
+      </div>
       <div class="gallery" id="gallery">
-        <button class="gallery__item ph" data-ph="Instalações · Casa de Repouso Santa Sofia" data-inst="Casa de Repouso Santa Sofia"></button>
-        <button class="gallery__item ph" data-ph="Atividades · Casa de Repouso Santa Sofia" data-inst="Casa de Repouso Santa Sofia"></button>
-        <button class="gallery__item ph" data-ph="Equipa · Casa de Repouso Santa Sofia" data-inst="Casa de Repouso Santa Sofia"></button>
-        <button class="gallery__item ph" data-ph="Momentos · Casa de Repouso Santa Sofia" data-inst="Casa de Repouso Santa Sofia"></button>
-        <button class="gallery__item ph" data-ph="Convívio · Casa de Repouso Santa Sofia" data-inst="Casa de Repouso Santa Sofia"></button>
-        <button class="gallery__item ph" data-ph="Dia a dia · Casa de Repouso Santa Sofia" data-inst="Casa de Repouso Santa Sofia"></button>
+        <button class="gallery__item" data-inst="Casa de Repouso Santa Sofia"><img src="../assets/img/stock/p-18459210.jpg" alt="Casa de Repouso Santa Sofia" loading="lazy" /></button>
+        <button class="gallery__item" data-inst="Casa de Repouso Santa Sofia"><img src="../assets/img/stock/p-7345450.jpg" alt="Casa de Repouso Santa Sofia" loading="lazy" /></button>
+        <button class="gallery__item" data-inst="Casa de Repouso Santa Sofia"><img src="../assets/img/stock/p-7551686.jpg" alt="Casa de Repouso Santa Sofia" loading="lazy" /></button>
+        <button class="gallery__item" data-inst="Casa de Repouso Santa Sofia"><img src="../assets/img/stock/p-8088906.jpg" alt="Casa de Repouso Santa Sofia" loading="lazy" /></button>
+        <button class="gallery__item" data-inst="Casa de Repouso Santa Sofia"><img src="../assets/img/stock/p-10292621.jpg" alt="Casa de Repouso Santa Sofia" loading="lazy" /></button>
+        <button class="gallery__item" data-inst="Casa de Repouso Santa Sofia"><img src="../assets/img/stock/p-7345474.jpg" alt="Casa de Repouso Santa Sofia" loading="lazy" /></button>
       </div>
     </div>
   </section>
 
-  <!-- Contactos -->
   <section class="section section--alt">
     <div class="container contact">
       <div class="contact__info">
@@ -108,18 +109,19 @@
           <li><strong>Morada</strong>Rua Alves Torgo, nº 14 – r/c Dto.<br>1000-033 Lisboa</li>
           <li><strong>Telefone</strong><a href="tel:+351213529212">213 529 212</a></li>
           <li><strong>Email</strong><a href="mailto:casaderepousostasofia@gmail.com">casaderepousostasofia@gmail.com</a></li>
+          <li><strong>Horário</strong>Cuidados 24 horas · 7 dias por semana</li>
         </ul>
-        <a href="../index.html#contactos" class="btn btn--primary" style="margin-top:20px">Pedir informações</a>
+        <a href="../index.html#contactos" class="btn btn--primary" style="margin-top:22px">Pedir informações</a>
       </div>
       <div class="map">
-        <iframe title="Localização" src="https://www.google.com/maps?q=Rua%20Alves%20Torgo%2014%2C%201000-033%20Lisboa&output=embed" width="100%" height="340" style="border:0" loading="lazy"></iframe>
+        <iframe title="Localização" src="https://www.google.com/maps?q=Rua%20Alves%20Torgo%2014%2C%201000-033%20Lisboa&output=embed" width="100%" height="360" style="border:0" loading="lazy"></iframe>
       </div>
     </div>
   </section>
 
   <footer class="footer">
     <div class="container footer__inner">
-      <div class="footer__brand"><img src="../assets/logo/fabulosa-geracao-logo.png" alt="Grupo Fabulosa Geração" /></div>
+      <div class="footer__brand"><img src="../assets/logo/fabulosa-geracao-logo.png" alt="Grupo Fabulosa Geração" /><p>Cuidar, acompanhar e proporcionar qualidade de vida em todas as etapas.</p></div>
       <div class="footer__col">
         <h4>Navegação</h4>
         <a href="../index.html#sobre">Sobre Nós</a>
@@ -140,10 +142,7 @@
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox__close" id="lbClose" aria-label="Fechar">&times;</button>
     <button class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="Anterior">&#8249;</button>
-    <figure class="lightbox__figure">
-      <div class="lightbox__img ph" id="lbImg" data-ph=""></div>
-      <figcaption class="lightbox__cap" id="lbCap"></figcaption>
-    </figure>
+    <figure class="lightbox__figure"><img id="lbImg" src="" alt="" /><figcaption class="lightbox__cap" id="lbCap"></figcaption></figure>
     <button class="lightbox__nav lightbox__next" id="lbNext" aria-label="Seguinte">&#8250;</button>
   </div>
 

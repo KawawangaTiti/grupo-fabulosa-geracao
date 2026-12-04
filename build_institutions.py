@@ -1,49 +1,63 @@
 #!/usr/bin/env python3
-"""Gera as 6 paginas individuais das instituicoes do Grupo Fabulosa Geracao."""
+"""Gera as 6 paginas individuais das instituicoes (design v2, fotos reais)."""
 import os
 
 OUT = os.path.join(os.path.dirname(__file__), "instituicoes")
 os.makedirs(OUT, exist_ok=True)
-
+IMG = "../assets/img/stock/"
 GROUP_ADDR = "Rua Alves Torgo, nº 14 – r/c Dto.<br>1000-033 Lisboa"
 
-# slug, numero, nome, tagline, descricao, servicos[], telefone, email
+ICONS = {
+    "Enfermagem": "🩺", "Enfermagem ao domicílio": "🩺", "Fisioterapia": "🧘",
+    "Serviço Social": "🤝", "Cuidados 24 horas": "🕐", "Alojamento permanente": "🏠",
+    "Atividades e convívio": "🎶", "Apoio à família": "💬", "Higiene e conforto": "🧼",
+    "Apoio na alimentação": "🍽️", "Companhia e acompanhamento": "🤝",
+    "Apoio e acompanhamento": "🤝", "Articulação com as instituições": "🔗",
+}
+
+# slug, num, nome, tagline, desc, servicos[], tel, email, hero_img, galeria[]
 INSTS = [
     ("fabulosa-geracao", "01", "Fabulosa Geração",
      "A instituição que dá nome e identidade ao grupo.",
      "A Fabulosa Geração é o rosto do grupo: há mais de 12 anos a cuidar de pessoas idosas e dependentes na região de Lisboa e Setúbal, com uma equipa especializada e cuidados disponíveis 24 horas por dia. É daqui que nasce o compromisso que une todas as nossas respostas.",
      ["Enfermagem", "Fisioterapia", "Serviço Social", "Cuidados 24 horas"],
-     "213 529 212", "fabulosageracao@gfg.pt"),
+     "213 529 212", "fabulosageracao@gfg.pt", "p-7345476",
+     ["p-7551583", "p-7345450", "p-5790824", "p-7551686", "p-9893525", "p-10292621"]),
 
     ("feliz-manjerico", "02", "Feliz Manjerico",
      "Residência de idosos com cuidado próximo e personalizado.",
      "A Residência Feliz Manjerico oferece um ambiente acolhedor e familiar, com acompanhamento permanente e cuidados personalizados a cada utente. Um espaço pensado para o bem-estar, a segurança e a dignidade de quem nele vive.",
      ["Alojamento permanente", "Enfermagem", "Atividades e convívio", "Apoio à família"],
-     "925 820 850", "felizmanjerico@gfg.pt"),
+     "925 820 850", "felizmanjerico@gfg.pt", "p-18459210",
+     ["p-5318119", "p-7345474", "p-8088861", "p-7551683", "p-5790824", "p-9893525"]),
 
     ("casa-repouso-santa-sofia", "03", "Casa de Repouso Santa Sofia",
      "Estrutura residencial com acompanhamento permanente.",
      "A Casa de Repouso Santa Sofia proporciona uma resposta residencial completa, com equipa de saúde presente e um dia a dia tranquilo, ativo e cuidado. Conforto, proximidade e profissionalismo ao serviço de cada residente.",
      ["Alojamento permanente", "Enfermagem", "Fisioterapia", "Cuidados 24 horas"],
-     "213 529 212", "casaderepousostasofia@gmail.com"),
+     "213 529 212", "casaderepousostasofia@gmail.com", "p-5318119",
+     ["p-18459210", "p-7345450", "p-7551686", "p-8088906", "p-10292621", "p-7345474"]),
 
     ("recanto-anciao", "04", "Recanto de Ancião",
      "Um espaço de conforto, convívio e cuidados diferenciados.",
      "O Recanto de Ancião é um espaço dedicado ao conforto e ao convívio, com cuidados diferenciados e uma atenção verdadeiramente centrada na pessoa. Um lugar onde cada dia é vivido com qualidade e tranquilidade.",
      ["Alojamento permanente", "Enfermagem", "Atividades e convívio", "Serviço Social"],
-     "213 529 212", "fabulosageracao@gfg.pt"),
+     "213 529 212", "fabulosageracao@gfg.pt", "p-9893525",
+     ["p-7551683", "p-5790824", "p-8088861", "p-7345476", "p-7551686", "p-7345450"]),
 
     ("apoio-domiciliario-santa-sofia", "05", "Apoio Domiciliário Santa Sofia",
      "Cuidados e apoio no conforto da própria casa.",
      "O Apoio Domiciliário Santa Sofia leva o cuidado a casa de quem dele precisa: higiene, alimentação, acompanhamento e companhia, com a mesma qualidade e profissionalismo de todas as respostas do grupo — sem o utente ter de sair do seu ambiente.",
      ["Higiene e conforto", "Apoio na alimentação", "Enfermagem ao domicílio", "Companhia e acompanhamento"],
-     "936 054 233", "fabulosageracao@gfg.pt"),
+     "936 054 233", "fabulosageracao@gfg.pt", "p-8088906",
+     ["p-7345450", "p-10292621", "p-8088861", "p-9893525", "p-5790824", "p-7345476"]),
 
     ("lasc", "06", "LASC",
      "Entidade integrante do Grupo Fabulosa Geração.",
      "A LASC integra o Grupo Fabulosa Geração, reforçando a nossa capacidade de resposta no apoio e acompanhamento sénior. Partilha os mesmos valores de humanidade, respeito e proximidade que orientam todo o grupo.",
      ["Apoio e acompanhamento", "Serviço Social", "Articulação com as instituições", "Apoio à família"],
-     "213 529 212", "fabulosageracao@gfg.pt"),
+     "213 529 212", "fabulosageracao@gfg.pt", "p-6129646",
+     ["p-7551686", "p-7345450", "p-9893525", "p-7345474", "p-5790824", "p-7551583"]),
 ]
 
 TEMPLATE = """<!DOCTYPE html>
@@ -56,7 +70,7 @@ TEMPLATE = """<!DOCTYPE html>
   <link rel="icon" type="image/png" href="../assets/logo/favicon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
@@ -92,21 +106,21 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
   </header>
 
-  <!-- Banner da instituição -->
   <section class="inst-hero">
+    <div class="inst-hero__media"><img src="{IMG}{hero}.jpg" alt="{name}" /></div>
+    <div class="inst-hero__ov"></div>
     <div class="container">
       <a href="../index.html#grupo" class="inst-hero__back">← Voltar ao Grupo</a>
-      <span class="inst-hero__n">{num}</span>
+      <span class="inst-hero__n">Instituição {num}</span>
       <h1>{name}</h1>
       <p>{tagline}</p>
     </div>
   </section>
 
-  <!-- Apresentação + fotos -->
   <section class="section">
-    <div class="container about">
-      <div class="about__img ph" data-ph="Fotografia · {name}"></div>
-      <div class="about__text">
+    <div class="container split">
+      <div class="split__media"><img src="{IMG}{gal0}.jpg" alt="{name}" loading="lazy" /></div>
+      <div class="split__text">
         <p class="eyebrow">Apresentação</p>
         <h2>Sobre a instituição</h2>
         <p>{desc}</p>
@@ -115,35 +129,31 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- Serviços disponíveis -->
   <section class="section section--alt">
     <div class="container">
-      <p class="eyebrow">Serviços</p>
-      <h2 class="section__title">Serviços disponíveis</h2>
+      <div class="section__head">
+        <p class="eyebrow">Serviços</p>
+        <h2 class="section__title">Serviços disponíveis</h2>
+      </div>
       <div class="svc-grid">
         {services}
       </div>
     </div>
   </section>
 
-  <!-- Galeria -->
   <section class="section">
     <div class="container">
-      <p class="eyebrow">Galeria</p>
-      <h2 class="section__title">Espaços e momentos</h2>
-      <p class="section__lead">Clique numa imagem para ampliar.</p>
+      <div class="section__head">
+        <p class="eyebrow">Galeria</p>
+        <h2 class="section__title">Espaços e momentos</h2>
+        <p class="section__lead">Clique numa imagem para ampliar.</p>
+      </div>
       <div class="gallery" id="gallery">
-        <button class="gallery__item ph" data-ph="Instalações · {name}" data-inst="{name}"></button>
-        <button class="gallery__item ph" data-ph="Atividades · {name}" data-inst="{name}"></button>
-        <button class="gallery__item ph" data-ph="Equipa · {name}" data-inst="{name}"></button>
-        <button class="gallery__item ph" data-ph="Momentos · {name}" data-inst="{name}"></button>
-        <button class="gallery__item ph" data-ph="Convívio · {name}" data-inst="{name}"></button>
-        <button class="gallery__item ph" data-ph="Dia a dia · {name}" data-inst="{name}"></button>
+        {gallery}
       </div>
     </div>
   </section>
 
-  <!-- Contactos -->
   <section class="section section--alt">
     <div class="container contact">
       <div class="contact__info">
@@ -153,18 +163,19 @@ TEMPLATE = """<!DOCTYPE html>
           <li><strong>Morada</strong>{address}</li>
           <li><strong>Telefone</strong><a href="tel:+351{phone_raw}">{phone}</a></li>
           <li><strong>Email</strong><a href="mailto:{email}">{email}</a></li>
+          <li><strong>Horário</strong>Cuidados 24 horas · 7 dias por semana</li>
         </ul>
-        <a href="../index.html#contactos" class="btn btn--primary" style="margin-top:20px">Pedir informações</a>
+        <a href="../index.html#contactos" class="btn btn--primary" style="margin-top:22px">Pedir informações</a>
       </div>
       <div class="map">
-        <iframe title="Localização" src="https://www.google.com/maps?q=Rua%20Alves%20Torgo%2014%2C%201000-033%20Lisboa&output=embed" width="100%" height="340" style="border:0" loading="lazy"></iframe>
+        <iframe title="Localização" src="https://www.google.com/maps?q=Rua%20Alves%20Torgo%2014%2C%201000-033%20Lisboa&output=embed" width="100%" height="360" style="border:0" loading="lazy"></iframe>
       </div>
     </div>
   </section>
 
   <footer class="footer">
     <div class="container footer__inner">
-      <div class="footer__brand"><img src="../assets/logo/fabulosa-geracao-logo.png" alt="Grupo Fabulosa Geração" /></div>
+      <div class="footer__brand"><img src="../assets/logo/fabulosa-geracao-logo.png" alt="Grupo Fabulosa Geração" /><p>Cuidar, acompanhar e proporcionar qualidade de vida em todas as etapas.</p></div>
       <div class="footer__col">
         <h4>Navegação</h4>
         <a href="../index.html#sobre">Sobre Nós</a>
@@ -185,10 +196,7 @@ TEMPLATE = """<!DOCTYPE html>
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox__close" id="lbClose" aria-label="Fechar">&times;</button>
     <button class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="Anterior">&#8249;</button>
-    <figure class="lightbox__figure">
-      <div class="lightbox__img ph" id="lbImg" data-ph=""></div>
-      <figcaption class="lightbox__cap" id="lbCap"></figcaption>
-    </figure>
+    <figure class="lightbox__figure"><img id="lbImg" src="" alt="" /><figcaption class="lightbox__cap" id="lbCap"></figcaption></figure>
     <button class="lightbox__nav lightbox__next" id="lbNext" aria-label="Seguinte">&#8250;</button>
   </div>
 
@@ -197,22 +205,25 @@ TEMPLATE = """<!DOCTYPE html>
 </html>
 """
 
-for slug, num, name, tagline, desc, services, phone, email in INSTS:
+for slug, num, name, tagline, desc, services, phone, email, hero, gallery in INSTS:
     svc_html = "\n        ".join(
-        f'<div class="svc"><div class="svc__icon">✦</div><h3>{s}</h3></div>' for s in services
+        f'<div class="svc"><div class="svc__icon">{ICONS.get(s,"✦")}</div><h3>{s}</h3></div>'
+        for s in services
+    )
+    gal_html = "\n        ".join(
+        f'<button class="gallery__item" data-inst="{name}"><img src="{IMG}{g}.jpg" alt="{name}" loading="lazy" /></button>'
+        for g in gallery
     )
     page = (TEMPLATE
-            .replace("{name}", name)
-            .replace("{num}", num)
-            .replace("{tagline}", tagline)
-            .replace("{desc}", desc)
-            .replace("{services}", svc_html)
+            .replace("{IMG}", IMG).replace("{name}", name).replace("{num}", num)
+            .replace("{tagline}", tagline).replace("{desc}", desc)
+            .replace("{services}", svc_html).replace("{gallery}", gal_html)
+            .replace("{hero}", hero).replace("{gal0}", gallery[0])
             .replace("{address}", GROUP_ADDR)
-            .replace("{phone_raw}", phone.replace(" ", ""))
-            .replace("{phone}", phone)
+            .replace("{phone_raw}", phone.replace(" ", "")).replace("{phone}", phone)
             .replace("{email}", email))
     with open(os.path.join(OUT, slug + ".html"), "w") as f:
         f.write(page)
     print("gerado:", slug + ".html")
 
-print("\n6 páginas criadas em instituicoes/")
+print("\n6 páginas (design v2) criadas.")

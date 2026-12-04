@@ -87,10 +87,12 @@
 
     const visible = () => gItems.filter((it) => !it.classList.contains("is-hidden"));
 
+    const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
     const show = (item) => {
-      const label = item.dataset.ph || "";
-      lbImg.setAttribute("data-ph", label);
-      lbCap.textContent = (item.dataset.inst ? item.dataset.inst + " — " : "") + label;
+      const img = item.querySelector("img");
+      if (img) { lbImg.src = img.src; lbImg.alt = img.alt || ""; }
+      const cat = cap(item.dataset.cat);
+      lbCap.textContent = (item.dataset.inst || "") + (item.dataset.inst && cat ? " · " : "") + cat;
     };
     const open = (item) => {
       const list = visible();
