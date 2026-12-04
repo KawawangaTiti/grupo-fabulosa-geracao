@@ -12,6 +12,31 @@ body{background:#fff}
 .btn--outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn--outline:hover{background:var(--ink);color:#fff}
 
+/* Barra de topo clara (estilo Ofélia) */
+.topbar--light{background:#fff;color:var(--muted);border-bottom:1px solid var(--line)}
+.topbar--light a{color:var(--muted)}
+.topbar--light a:hover{color:var(--ink)}
+.topbar--light .sep{opacity:.4}
+.topbar__social{display:flex;gap:16px;align-items:center}
+.topbar__social a{color:var(--muted);display:flex}
+.topbar__social a:hover{color:var(--cyan)}
+.topbar__social svg{width:16px;height:16px;fill:currentColor}
+
+/* ===== HERO estilo Ofélia — imagem grande full-width, título centrado ===== */
+.hero-of{position:relative;min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-of__media{position:absolute;inset:0;z-index:0}
+.hero-of__media img{width:100%;height:100%;object-fit:cover}
+.hero-of__ov{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,46,52,.42) 0%,rgba(10,46,52,.5) 100%)}
+.hero-of__inner{position:relative;z-index:2;color:#fff;padding:40px 20px;max-width:960px;margin:0 auto}
+.hero-of__title{color:#fff;font-size:clamp(2.6rem,8vw,6rem);font-weight:600;letter-spacing:.06em;line-height:1.02;text-transform:uppercase;margin-bottom:18px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero-of__sub{color:#CFF4EE;font-size:clamp(1rem,2.4vw,1.7rem);letter-spacing:.32em;text-transform:uppercase;font-weight:300;margin-bottom:34px;text-shadow:0 2px 16px rgba(0,0,0,.3)}
+.hero-of__actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@media (max-width:760px){
+  .hero-of{min-height:76vh}
+  .hero-of__title{letter-spacing:.03em}
+  .hero-of__sub{letter-spacing:.2em}
+}
+
 /* ===== HERO B — split claro com imagem arredondada ===== */
 .hero-b{background:linear-gradient(180deg,#F3FAF9 0%,#fff 100%);padding:70px 0 90px;overflow:hidden}
 .hero-b__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
@@ -100,4 +125,45 @@ body{background:#fff}
   .news{padding:34px 22px;border-radius:18px}
   .news form{flex-direction:column}
   .news input{text-align:center}
+}
+
+/* ===== Serviços em cards grandes com hover (estilo Ofélia) ===== */
+.svc-of{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.svc-of__card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);text-align:center;transition:box-shadow .35s}
+.svc-of__card:hover{box-shadow:var(--shadow)}
+.svc-of__img{position:relative;height:300px;overflow:hidden}
+.svc-of__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.svc-of__card:hover .svc-of__img img{transform:scale(1.06)}
+.svc-of__img::after{content:"";position:absolute;inset:0;background:rgba(18,74,84,0);transition:background .35s}
+.svc-of__card:hover .svc-of__img::after{background:rgba(69,190,194,.55)}
+.svc-of__cam{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .35s}
+.svc-of__card:hover .svc-of__cam{opacity:1}
+.svc-of__cam span{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.svc-of__body{padding:28px 28px 34px}
+.svc-of__body h3{font-size:1.35rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+.svc-of__body p{color:var(--muted)}
+
+/* ===== Newsletter em banda (estilo Ofélia) ===== */
+.news-band{background:var(--grad);color:#fff}
+.news-band__inner{padding:66px 0;text-align:center;max-width:720px;margin:0 auto}
+.news-band h2{color:#fff;font-size:clamp(1.8rem,3.2vw,2.4rem);margin-bottom:12px}
+.news-band p{opacity:.95;margin-bottom:26px}
+.news-band form{display:flex;gap:12px;max-width:480px;margin:0 auto}
+.news-band input{flex:1;padding:15px 20px;border:none;border-radius:999px;font:inherit;font-size:1rem}
+.news-band input:focus{outline:none}
+
+/* ===== Rodapé estilo Ofélia (com galeria) ===== */
+.footer--of .footer__inner{grid-template-columns:1.4fr 1fr .9fr 1.1fr}
+.foot-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.foot-gallery img{width:100%;height:56px;object-fit:cover;border-radius:6px;transition:opacity .2s}
+.foot-gallery img:hover{opacity:.8}
+
+@media (max-width:1000px){
+  .svc-of{grid-template-columns:1fr}
+  .footer--of .footer__inner{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .svc-of__img{height:230px}
+  .news-band form{flex-direction:column}
+  .footer--of .footer__inner{grid-template-columns:1fr}
 }
