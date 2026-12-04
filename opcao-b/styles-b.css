@@ -24,8 +24,9 @@ body{background:#fff}
 
 /* ===== HERO estilo Ofélia — imagem grande full-width, título centrado ===== */
 .hero-of{position:relative;min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.hero-of__media{position:absolute;inset:0;z-index:0}
-.hero-of__media img{width:100%;height:100%;object-fit:cover}
+.hero-of__media{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-of__media img{width:100%;height:100%;object-fit:cover;object-position:center top;transform-origin:center top;animation:kenburns-of 22s ease-in-out infinite alternate}
+@keyframes kenburns-of{from{transform:scale(1.04)}to{transform:scale(1.14)}}
 .hero-of__ov{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,46,52,.42) 0%,rgba(10,46,52,.5) 100%)}
 .hero-of__inner{position:relative;z-index:2;color:#fff;padding:40px 20px;max-width:960px;margin:0 auto}
 .hero-of__title{color:#fff;font-size:clamp(2.6rem,8vw,6rem);font-weight:600;letter-spacing:.06em;line-height:1.02;text-transform:uppercase;margin-bottom:18px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
