@@ -35,6 +35,8 @@
   // Fechar menu mobile ao clicar num link
   nav.querySelectorAll("a[href^='#']").forEach((a) => {
     a.addEventListener("click", () => {
+      // os itens com submenu abrem/fecham a lista — não fecham o menu
+      if (a.parentElement.classList.contains("has-sub") && a.classList.contains("nav__link")) return;
       if (window.innerWidth <= 760) {
         nav.classList.remove("open");
         navToggle.classList.remove("open");
@@ -75,10 +77,26 @@
     const matches = (it, st) =>
       Object.keys(st).every((k) => st[k] === "all" || it.dataset[attr[k]] === st[k]);
 
+    // Telemóvel: com "todas" selecionado, mostrar só as primeiras fotos + botão "Ver todas"
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const LIMIT = 8;
+    let expanded = false;
+    const gal = document.getElementById("gallery");
+    const more = document.createElement("p");
+    more.className = "gallery-more";
+    more.innerHTML = '<button type="button" class="btn btn--outline-ink"></button>';
+    gal.after(more);
+    more.querySelector("button").addEventListener("click", () => {
+      expanded = true; apply(true);
+    });
+
     const apply = (animate) => {
       let shown = 0;
+      const all = Object.values(state).every((v) => v === "all");
+      const collapse = mobile.matches && all && !expanded;
       gItems.forEach((it) => {
-        const ok = matches(it, state);
+        let ok = matches(it, state);
+        if (ok && collapse && shown >= LIMIT) { ok = false; }
         it.classList.toggle("is-hidden", !ok);
         if (ok && animate) {
           it.classList.add("in");
@@ -98,6 +116,8 @@
         });
       });
       if (empty) empty.hidden = shown > 0;
+      more.hidden = !collapse || gItems.length <= LIMIT;
+      more.querySelector("button").textContent = "Ver todas as fotos (" + gItems.length + ")";
       if (houseLink) {
         const active = document.querySelector('[data-filter-group="inst"] .gfilter.is-active');
         const href = active && active.dataset.href;
@@ -121,6 +141,7 @@
       })
     );
     apply(false);
+    mobile.addEventListener("change", () => apply(false));
   }
 
   // ===== Lightbox =====
@@ -271,4 +292,32 @@
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();
   }
+
+  // ===== Carrosséis no telemóvel (deslizar com o dedo) + pontos indicadores =====
+  document.querySelectorAll("[data-carousel]").forEach((track) => {
+    const items = [...track.children];
+    const dots = document.createElement("div");
+    dots.className = "car-dots";
+    items.forEach((it, n) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Ir para o cartão " + (n + 1));
+      b.addEventListener("click", () =>
+        track.scrollTo({ left: it.offsetLeft - track.offsetLeft - (track.clientWidth - it.clientWidth) / 2, behavior: "smooth" })
+      );
+      dots.appendChild(b);
+    });
+    track.after(dots);
+    const sync = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bd = Infinity;
+      items.forEach((it, n) => {
+        const c = it.offsetLeft - track.offsetLeft + it.clientWidth / 2;
+        if (Math.abs(c - mid) < bd) { bd = Math.abs(c - mid); best = n; }
+      });
+      [...dots.children].forEach((d, n) => d.classList.toggle("is-active", n === best));
+    };
+    track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    sync();
+  });
 })();

@@ -358,4 +358,81 @@ img{max-width:100%;display:block}
   .faces__row figure{width:170px;height:225px}
 }
 
+/* =====================================================================
+   v4 — afinação para telemóvel
+   ===================================================================== */
+.header-call{display:none}
+.car-dots{display:none}
+.btn--outline-ink{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn--outline-ink:hover{background:var(--ink);color:#fff}
+.gallery-more{text-align:center;margin-top:26px}
+
+@media (max-width:760px){
+  /* Cabeçalho: botão Ligar sempre à mão */
+  .header-call{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:10px 16px;border-radius:999px;background:var(--grad);color:#fff;font-weight:600;font-size:.9rem;box-shadow:0 8px 18px -10px rgba(30,191,220,.9)}
+  .header-call svg{width:17px;height:17px}
+  .header__inner{gap:10px}
+  .brand__name{font-size:.95rem}
+
+  /* Hero: botões do mesmo tamanho, texto mais compacto */
+  .hero{min-height:calc(100svh - 72px)}
+  .hero__content{padding:84px 0 150px}
+  .hero__title{font-size:2.05rem}
+  .hero__sub{font-size:1rem;margin-bottom:28px}
+  .hero__actions{display:grid;grid-template-columns:1fr;gap:10px;max-width:340px}
+  .hero__actions .btn{justify-content:center;padding:14px 16px;font-size:.95rem}
+  .slides__dots{bottom:72px}
+  .hero__scroll{display:none}
+
+  /* Carrosséis: deslizar em vez de empilhar */
+  [data-carousel]{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:6px 20px 26px;scroll-padding:0 20px}
+  [data-carousel]::-webkit-scrollbar{display:none}
+  [data-carousel]>*{flex:0 0 84%;scroll-snap-align:center;min-width:0}
+  .blocks__grid[data-carousel]{margin-left:0;margin-right:0;padding-left:20px;padding-right:20px}
+  .car-dots{display:flex;justify-content:center;gap:8px;margin-top:2px}
+  .car-dots button{width:8px;height:8px;border-radius:999px;border:none;padding:0;background:#cfd8d6;cursor:pointer;transition:width .35s var(--ease),background .3s}
+  .car-dots button.is-active{width:26px;background:var(--cyan)}
+  .card__media{height:180px}
+  .card__body{padding:20px 22px 24px}
+  .inst__img{height:200px}
+
+  /* Serviços em grelha compacta de 2 colunas */
+  .svc-grid{grid-template-columns:1fr 1fr!important;gap:12px}
+  .svc{padding:20px 16px;border-radius:16px}
+  .svc__icon{width:46px;height:46px;font-size:1.3rem;border-radius:12px;margin-bottom:12px}
+  .svc h3{font-size:1.02rem;margin-bottom:6px}
+  .svc p{font-size:.84rem;line-height:1.5}
+
+  /* Missão / Visão / Valores mais leves */
+  .pillars{gap:14px;margin-top:44px}
+  .pillar{padding:24px 22px}
+
+  /* Secções e títulos */
+  .section{padding:60px 0}
+  .section__title{font-size:1.75rem}
+  .split__media img{height:320px}
+  .split{gap:28px}
+
+  /* Galeria: grelha limpa 2x2 no telemóvel (sem buracos) */
+  .gallery{grid-auto-rows:165px;gap:10px}
+  .gallery__item.is-tall,.gallery__item.is-wide{grid-row:auto;grid-column:auto}
+  .gallery__item::before{display:none}
+  .gallery-filters--houses{margin-bottom:8px}
+  .gallery-house-link .btn{width:100%;justify-content:center;text-align:center}
+  .lightbox{padding:12px;gap:6px}
+  .lightbox__nav{position:absolute;bottom:22px;width:48px;height:48px}
+  .lightbox__prev{left:calc(50% - 60px)}
+  .lightbox__next{right:calc(50% - 60px)}
+  .lightbox__figure img{max-height:70vh}
+
+  /* Formulário: campos maiores para o toque (evita zoom no iPhone) */
+  .contact__form{padding:26px 20px}
+  .contact__form input,.contact__form textarea,.contact__form select{font-size:16px}
+  .map iframe{height:280px}
+
+  /* Faixa CTA */
+  .cta-band{padding:60px 0}
+  .faces .section__head{padding:0 4px}
+}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

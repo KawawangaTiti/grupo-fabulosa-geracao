@@ -173,3 +173,11 @@ body{background:#fff}
 .gallery-filters--center{justify-content:center;margin-bottom:30px}
 .mini-gallery .gallery__item{height:170px}
 @media (max-width:760px){.gallery-filters--center{justify-content:flex-start}}
+@media (max-width:760px){
+  .switch{font-size:.72rem;padding:7px 12px}
+  .news-band__inner{padding:54px 20px}
+  .hero-of__actions{flex-direction:column;align-items:center}
+  .hero-of__actions .btn{width:100%;max-width:300px;justify-content:center}
+  .svc-of__body{padding:22px 20px 26px}
+  .svc-of__body h3{font-size:1.15rem}
+}
