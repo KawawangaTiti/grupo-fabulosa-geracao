@@ -168,3 +168,8 @@ body{background:#fff}
   .news-band form{flex-direction:column}
   .footer--of .footer__inner{grid-template-columns:1fr}
 }
+
+/* ===== Galeria B: filtro por casa ===== */
+.gallery-filters--center{justify-content:center;margin-bottom:30px}
+.mini-gallery .gallery__item{height:170px}
+@media (max-width:760px){.gallery-filters--center{justify-content:flex-start}}

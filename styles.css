@@ -295,6 +295,29 @@ img{max-width:100%;display:block}
 .gallery-filters .gfilter{transition:all .25s var(--ease)}
 .gallery-filters .gfilter:hover{transform:translateY(-2px)}
 
+/* ----- Filtros por casa + tema ----- */
+.gallery-filters{align-items:center}
+.gallery-filters--houses{margin-bottom:14px}
+.gfilter-label{flex:none;width:86px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+.gfilter{display:inline-flex;align-items:center;gap:8px}
+.gfilter .dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent);flex:none}
+.gallery-filters--houses .gfilter{padding:11px 20px;font-weight:600}
+.gallery-filters--houses .gfilter.is-active{background:var(--ink);color:#fff}
+.gallery-filters--houses .gfilter.is-active .dot{box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.gfilter__n{font-size:.72rem;font-weight:700;min-width:22px;height:22px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--bg-alt);color:var(--ink)}
+.gfilter.is-active .gfilter__n{background:rgba(255,255,255,.25);color:#fff}
+.gfilter.is-empty{opacity:.45}
+.gallery-empty{text-align:center;color:var(--muted);padding:40px 0}
+.gallery-house-link{text-align:center;margin-top:34px;animation:pop .5s var(--ease)}
+.gallery__item.pop{animation:pop .55s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+  .gallery-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+  .gallery-filters::-webkit-scrollbar{display:none}
+  .gfilter{flex:none}
+  .gfilter-label{width:auto;margin-right:4px}
+}
+
 /* ----- Faixa "Rostos" (marquee) ----- */
 .faces{position:relative;padding:96px 0 110px;overflow:hidden;background:
   radial-gradient(600px 300px at 8% 20%,rgba(244,196,48,.22),transparent 70%),

@@ -64,18 +64,63 @@
 
   // ===== Galeria: filtros =====
   const gItems = [...document.querySelectorAll(".gallery__item")];
-  const filters = document.getElementById("galleryFilters");
-  if (filters) {
-    filters.addEventListener("click", (e) => {
-      const btn = e.target.closest(".gfilter");
-      if (!btn) return;
-      filters.querySelectorAll(".gfilter").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      const f = btn.dataset.filter;
+  // Filtros combináveis: por casa (data-inst) e por tema (data-cat)
+  const groups = [...document.querySelectorAll("[data-filter-group]")];
+  if (groups.length) {
+    const state = {};
+    groups.forEach((g) => (state[g.dataset.filterGroup] = "all"));
+    const attr = { inst: "inst", cat: "cat" };
+    const houseLink = document.getElementById("galleryHouseLink");
+    const empty = document.getElementById("galleryEmpty");
+    const matches = (it, st) =>
+      Object.keys(st).every((k) => st[k] === "all" || it.dataset[attr[k]] === st[k]);
+
+    const apply = (animate) => {
+      let shown = 0;
       gItems.forEach((it) => {
-        it.classList.toggle("is-hidden", f !== "all" && it.dataset.cat !== f);
+        const ok = matches(it, state);
+        it.classList.toggle("is-hidden", !ok);
+        if (ok && animate) {
+          it.classList.add("in");
+          it.classList.remove("pop"); void it.offsetWidth; it.classList.add("pop");
+        }
+        if (ok) shown++;
       });
-    });
+      // contadores: quantas fotos cada botão mostraria com o resto da seleção
+      groups.forEach((g) => {
+        const key = g.dataset.filterGroup;
+        g.querySelectorAll(".gfilter").forEach((b) => {
+          const n = gItems.filter((it) => matches(it, { ...state, [key]: b.dataset.filter })).length;
+          let badge = b.querySelector(".gfilter__n");
+          if (!badge) { badge = document.createElement("span"); badge.className = "gfilter__n"; b.appendChild(badge); }
+          badge.textContent = n;
+          b.classList.toggle("is-empty", n === 0);
+        });
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (houseLink) {
+        const active = document.querySelector('[data-filter-group="inst"] .gfilter.is-active');
+        const href = active && active.dataset.href;
+        houseLink.hidden = !href;
+        if (href) {
+          const a = houseLink.querySelector("a");
+          a.href = href;
+          a.textContent = "Ver a página completa — " + active.dataset.filter + " →";
+        }
+      }
+    };
+
+    groups.forEach((g) =>
+      g.addEventListener("click", (e) => {
+        const btn = e.target.closest(".gfilter");
+        if (!btn) return;
+        g.querySelectorAll(".gfilter").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        state[g.dataset.filterGroup] = btn.dataset.filter;
+        apply(true);
+      })
+    );
+    apply(false);
   }
 
   // ===== Lightbox =====
