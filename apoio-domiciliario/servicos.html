@@ -20,6 +20,7 @@
 </head>
 <body>
 
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
   <div class="topbar">
     <div class="container topbar__inner">
       <div class="topbar__contacts"><a href="tel:+351213529212">213 529 212</a><span class="sep">·</span><a href="tel:+351936054233">936 054 233</a><span class="sep">·</span><a href="mailto:fabulosageracao@gfg.pt">fabulosageracao@gfg.pt</a></div>
@@ -50,10 +51,11 @@
     <div class="inst-hero__media"><img src="../assets/img/real/fg-fisioterapia-2.jpg" alt="" style="object-position:center 40%" /></div>
     <div class="inst-hero__ov"></div>
     <div class="container">
-      <span class="inst-hero__n">Serviços</span>
+      <nav class="crumbs" aria-label="Estou em"><a href="index.html">Início</a><span>›</span>Serviços</nav>
       <h1>Cuidados completos, sem sair de casa</h1>
       <p>Escolha os serviços de que precisa — nós adaptamos o plano a cada pessoa.</p>
     </div>
+    <svg class="inst-hero__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V40c240 30 480 40 720 20S1200 0 1440 30v50z"/></svg>
   </section>
 
   <section class="section section--alt">
@@ -63,49 +65,51 @@
         <h2 class="section__title">Conheça as nossas respostas</h2>
       </div>
       
-      <div class="svc-car" data-svc-car>
+      <div class="svc-car " data-svc-car data-autoplay="6000">
         <button class="svc-car__btn svc-car__side svc-car__side--prev" data-prev aria-label="Serviço anterior">&#8249;</button>
         <div class="svc-car__track" aria-label="Serviços">
           <article class="svc-slide">
             <div class="svc-slide__img"><span class="svc-slide__n">01</span><img src="../assets/img/real/fg-atividade-utente-sm.jpg" alt="Estimulação Cognitiva" loading="lazy" style="object-position:center 30%" /></div>
-            <div class="svc-slide__body"><h3>Estimulação Cognitiva</h3><p>Atividades orientadas para estimular a memória, a atenção e o raciocínio, no conforto de casa.</p><a class="svc-slide__link" href="#estimulacao-cognitiva">Saber mais →</a></div>
+            <div class="svc-slide__body"><span class="svc-slide__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5A3 3 0 0 0 6.6 6 3 3 0 0 0 4.5 9a3 3 0 0 0 .6 4.6A3 3 0 0 0 7.5 18a2.5 2.5 0 0 0 4.5 1.5V5a2.5 2.5 0 0 0-2.5-1.5z"/><path d="M14.5 3.5A3 3 0 0 1 17.4 6a3 3 0 0 1 2.1 3 3 3 0 0 1-.6 4.6A3 3 0 0 1 16.5 18a2.5 2.5 0 0 1-4.5 1.5"/></svg></span><h3>Estimulação Cognitiva</h3><p>Atividades orientadas para estimular a memória, a atenção e o raciocínio, no conforto de casa.</p><a class="svc-slide__link" href="#estimulacao-cognitiva">Saber mais <svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
           <article class="svc-slide">
             <div class="svc-slide__img"><span class="svc-slide__n">02</span><img src="../assets/img/real/fg-fisioterapia-2-sm.jpg" alt="Fisioterapia" loading="lazy" style="object-position:center 35%" /></div>
-            <div class="svc-slide__body"><h3>Fisioterapia</h3><p>Acompanhamento e reabilitação física para manter a mobilidade, o equilíbrio e a autonomia.</p><a class="svc-slide__link" href="#fisioterapia">Saber mais →</a></div>
+            <div class="svc-slide__body"><span class="svc-slide__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-7 3 2v5"/><path d="M6 11l3-3h4l3 4 3 1"/><path d="M10 14l1-6"/></svg></span><h3>Fisioterapia</h3><p>Acompanhamento e reabilitação física para manter a mobilidade, o equilíbrio e a autonomia.</p><a class="svc-slide__link" href="#fisioterapia">Saber mais <svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
           <article class="svc-slide">
             <div class="svc-slide__img"><span class="svc-slide__n">03</span><img src="../assets/img/real/fg-cuidados-sm.jpg" alt="Médico ao Domicílio" loading="lazy" style="object-position:center 35%" /></div>
-            <div class="svc-slide__body"><h3>Médico ao Domicílio</h3><p>Consultas médicas e cuidados de enfermagem em casa, sem deslocações nem esperas.</p><a class="svc-slide__link" href="#medico-ao-domicilio">Saber mais →</a></div>
+            <div class="svc-slide__body"><span class="svc-slide__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10" r="2"/></svg></span><h3>Médico ao Domicílio</h3><p>Consultas médicas e cuidados de enfermagem em casa, sem deslocações nem esperas.</p><a class="svc-slide__link" href="#medico-ao-domicilio">Saber mais <svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
           <article class="svc-slide">
             <div class="svc-slide__img"><span class="svc-slide__n">04</span><img src="../assets/img/real/fg-apoio-refeicao-sm.jpg" alt="Nutrição" loading="lazy" style="object-position:center 30%" /></div>
-            <div class="svc-slide__body"><h3>Nutrição</h3><p>Acompanhamento nutricional e apoio nas refeições, para uma alimentação equilibrada e segura.</p><a class="svc-slide__link" href="#nutricao">Saber mais →</a></div>
+            <div class="svc-slide__body"><span class="svc-slide__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.5-1.8-8-1.5-8 4.5C4 16 7 21 10 21c1 0 1.4-.5 2-.5s1 .5 2 .5c3 0 6-5 6-9.5C20 5.5 14.5 5.2 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg></span><h3>Nutrição</h3><p>Acompanhamento nutricional e apoio nas refeições, para uma alimentação equilibrada e segura.</p><a class="svc-slide__link" href="#nutricao">Saber mais <svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
           <article class="svc-slide">
             <div class="svc-slide__img"><span class="svc-slide__n">05</span><img src="../assets/img/real/fg-maos-sm.jpg" alt="Higiene e Conforto" loading="lazy" style="object-position:center 40%" /></div>
-            <div class="svc-slide__body"><h3>Higiene e Conforto</h3><p>Apoio na higiene pessoal, no vestir e no conforto diário, com respeito e dignidade.</p><a class="svc-slide__link" href="#higiene-e-conforto">Saber mais →</a></div>
+            <div class="svc-slide__body"><span class="svc-slide__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></span><h3>Higiene e Conforto</h3><p>Apoio na higiene pessoal, no vestir e no conforto diário, com respeito e dignidade.</p><a class="svc-slide__link" href="#higiene-e-conforto">Saber mais <svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
           <article class="svc-slide">
             <div class="svc-slide__img"><span class="svc-slide__n">06</span><img src="../assets/img/real/fg-caminhada-sm.jpg" alt="Acompanhamento ao Exterior" loading="lazy" style="object-position:center 30%" /></div>
-            <div class="svc-slide__body"><h3>Acompanhamento ao Exterior</h3><p>Companhia em consultas, exames, compras e passeios — para que ninguém fique sozinho.</p><a class="svc-slide__link" href="#acompanhamento-exterior">Saber mais →</a></div>
+            <div class="svc-slide__body"><span class="svc-slide__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h14v-4l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/></svg></span><h3>Acompanhamento ao Exterior</h3><p>Companhia em consultas, exames, compras e passeios — para que ninguém fique sozinho.</p><a class="svc-slide__link" href="#acompanhamento-exterior">Saber mais <svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
         </div>
         <button class="svc-car__btn svc-car__side svc-car__side--next" data-next aria-label="Serviço seguinte">&#8250;</button>
         <div class="svc-car__nav">
           <div class="svc-car__dots"></div>
+          <div class="svc-car__progress" aria-hidden="true"><i></i></div>
           <div class="svc-car__arrows"><button class="svc-car__btn" data-prev aria-label="Serviço anterior">&#8249;</button><button class="svc-car__btn" data-next aria-label="Serviço seguinte">&#8250;</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:40px">
+  <nav class="svc-subnav" aria-label="Ir para o serviço"><div class="container"><a href="#estimulacao-cognitiva"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5A3 3 0 0 0 6.6 6 3 3 0 0 0 4.5 9a3 3 0 0 0 .6 4.6A3 3 0 0 0 7.5 18a2.5 2.5 0 0 0 4.5 1.5V5a2.5 2.5 0 0 0-2.5-1.5z"/><path d="M14.5 3.5A3 3 0 0 1 17.4 6a3 3 0 0 1 2.1 3 3 3 0 0 1-.6 4.6A3 3 0 0 1 16.5 18a2.5 2.5 0 0 1-4.5 1.5"/></svg>Estimulação Cognitiva</a><a href="#fisioterapia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-7 3 2v5"/><path d="M6 11l3-3h4l3 4 3 1"/><path d="M10 14l1-6"/></svg>Fisioterapia</a><a href="#medico-ao-domicilio"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10" r="2"/></svg>Médico ao Domicílio</a><a href="#nutricao"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.5-1.8-8-1.5-8 4.5C4 16 7 21 10 21c1 0 1.4-.5 2-.5s1 .5 2 .5c3 0 6-5 6-9.5C20 5.5 14.5 5.2 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg>Nutrição</a><a href="#higiene-e-conforto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg>Higiene e Conforto</a><a href="#acompanhamento-exterior"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h14v-4l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/></svg>Acompanhamento ao Exterior</a></div></nav>
+  <section class="section" style="padding-top:20px">
     <div class="container">
       <article class="svc-detail" id="estimulacao-cognitiva">
         <div class="svc-detail__media"><img src="../assets/img/real/fg-atividade-utente.jpg" alt="Estimulação Cognitiva" loading="lazy" style="object-position:center 30%" /></div>
         <div>
-          <span class="svc-detail__n">01</span>
+          <span class="svc-detail__n"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5A3 3 0 0 0 6.6 6 3 3 0 0 0 4.5 9a3 3 0 0 0 .6 4.6A3 3 0 0 0 7.5 18a2.5 2.5 0 0 0 4.5 1.5V5a2.5 2.5 0 0 0-2.5-1.5z"/><path d="M14.5 3.5A3 3 0 0 1 17.4 6a3 3 0 0 1 2.1 3 3 3 0 0 1-.6 4.6A3 3 0 0 1 16.5 18a2.5 2.5 0 0 1-4.5 1.5"/></svg></i>01</span>
           <h2>Estimulação Cognitiva</h2>
           <p>Sessões individuais e personalizadas, planeadas por técnicos, que ajudam a manter as capacidades cognitivas, a autonomia e a autoestima — sempre ao ritmo de cada pessoa.</p>
           <ul><li>Exercícios de memória, linguagem e atenção</li><li>Jogos, leitura, música e reminiscência</li><li>Plano adaptado ao perfil e à evolução do utente</li><li>Partilha regular de progressos com a família</li></ul>
@@ -115,7 +119,7 @@
       <article class="svc-detail" id="fisioterapia">
         <div class="svc-detail__media"><img src="../assets/img/real/fg-fisioterapia-2.jpg" alt="Fisioterapia" loading="lazy" style="object-position:center 35%" /></div>
         <div>
-          <span class="svc-detail__n">02</span>
+          <span class="svc-detail__n"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-7 3 2v5"/><path d="M6 11l3-3h4l3 4 3 1"/><path d="M10 14l1-6"/></svg></i>02</span>
           <h2>Fisioterapia</h2>
           <p>O fisioterapeuta desloca-se a casa do utente para avaliar, tratar e prevenir — recuperação após internamento, dor, perda de mobilidade ou prevenção de quedas.</p>
           <ul><li>Avaliação inicial e plano de tratamento</li><li>Reabilitação pós-cirúrgica e pós-internamento</li><li>Treino de marcha, equilíbrio e prevenção de quedas</li><li>Apoio a utentes acamados e mobilizações</li></ul>
@@ -125,7 +129,7 @@
       <article class="svc-detail" id="medico-ao-domicilio">
         <div class="svc-detail__media"><img src="../assets/img/real/fg-cuidados.jpg" alt="Médico ao Domicílio" loading="lazy" style="object-position:center 35%" /></div>
         <div>
-          <span class="svc-detail__n">03</span>
+          <span class="svc-detail__n"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10" r="2"/></svg></i>03</span>
           <h2>Médico ao Domicílio</h2>
           <p>Acompanhamento médico e de enfermagem no domicílio, em articulação com a família e com o médico de família, para mais segurança e tranquilidade.</p>
           <ul><li>Consultas médicas ao domicílio</li><li>Cuidados de enfermagem e tratamentos</li><li>Administração e gestão da medicação</li><li>Monitorização de sinais vitais</li></ul>
@@ -135,7 +139,7 @@
       <article class="svc-detail" id="nutricao">
         <div class="svc-detail__media"><img src="../assets/img/real/fg-apoio-refeicao.jpg" alt="Nutrição" loading="lazy" style="object-position:center 30%" /></div>
         <div>
-          <span class="svc-detail__n">04</span>
+          <span class="svc-detail__n"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.5-1.8-8-1.5-8 4.5C4 16 7 21 10 21c1 0 1.4-.5 2-.5s1 .5 2 .5c3 0 6-5 6-9.5C20 5.5 14.5 5.2 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg></i>04</span>
           <h2>Nutrição</h2>
           <p>Planos alimentares adequados à idade, à saúde e aos gostos de cada pessoa, com apoio na confeção e na toma das refeições.</p>
           <ul><li>Avaliação e plano nutricional</li><li>Confeção de refeições em casa</li><li>Apoio na alimentação e hidratação</li><li>Dietas adaptadas (diabetes, disfagia, etc.)</li></ul>
@@ -145,7 +149,7 @@
       <article class="svc-detail" id="higiene-e-conforto">
         <div class="svc-detail__media"><img src="../assets/img/real/fg-maos.jpg" alt="Higiene e Conforto" loading="lazy" style="object-position:center 40%" /></div>
         <div>
-          <span class="svc-detail__n">05</span>
+          <span class="svc-detail__n"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></i>05</span>
           <h2>Higiene e Conforto</h2>
           <p>Cuidados de higiene e conforto prestados com discrição e carinho, respeitando os hábitos e a privacidade de cada utente.</p>
           <ul><li>Higiene pessoal e banho assistido</li><li>Apoio a utentes acamados</li><li>Cuidados com a pele e posicionamentos</li><li>Arrumação e higiene do espaço do utente</li></ul>
@@ -155,7 +159,7 @@
       <article class="svc-detail" id="acompanhamento-exterior">
         <div class="svc-detail__media"><img src="../assets/img/real/fg-caminhada.jpg" alt="Acompanhamento ao Exterior" loading="lazy" style="object-position:center 30%" /></div>
         <div>
-          <span class="svc-detail__n">06</span>
+          <span class="svc-detail__n"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h14v-4l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/></svg></i>06</span>
           <h2>Acompanhamento ao Exterior</h2>
           <p>Acompanhamos o utente fora de casa com viatura própria do serviço, em segurança, para consultas, exames, recados ou simplesmente um passeio.</p>
           <ul><li>Consultas, exames e tratamentos</li><li>Compras e recados</li><li>Passeios e convívio</li><li>Transporte em viatura do serviço</li></ul>

@@ -75,6 +75,8 @@ ICON_FB = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" a
 ICON_IG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
 
 C = CONFIG
+from sad_sections import make, ico, SVC_ICON
+S = make(C, SERVICOS, IMG)
 TEL = lambda t: f'<a href="tel:{t[1]}">{t[0]}</a>'
 
 
@@ -103,17 +105,19 @@ def head(title, desc, og_img):
 """
 
 
-def header(active):
+def header(active, home="index.html", light=False, switch=""):
     items = []
     for href, label, sub in NAV:
+        if href == "index.html": href = home
         cls = "nav__link" + (" is-active" if href == active else "") + (" nav__cta" if href == "contactos.html" else "")
         if sub:
             subs = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in sub)
             items.append(f'<li class="has-sub"><a href="{href}" class="{cls}">{label} <i class="caret"></i></a><ul class="submenu"><li><a href="{href}"><strong>{label}</strong></a></li>{subs}</ul></li>')
         else:
             items.append(f'<li><a href="{href}" class="{cls}">{label}</a></li>')
-    return f"""
-  <div class="topbar">
+    return f"""{switch}
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  <div class="topbar{' topbar--light' if light else ''}">
     <div class="container topbar__inner">
       <div class="topbar__contacts">{TEL(C['tel1'])}<span class="sep">·</span>{TEL(C['tel2'])}<span class="sep">·</span><a href="mailto:{C['email']}">{C['email']}</a></div>
       <div class="topbar__social">
@@ -125,7 +129,7 @@ def header(active):
 
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="index.html" class="brand" aria-label="Grupo Fabulosa Geração — Apoio Domiciliário — início">
+      <a href="{home}" class="brand" aria-label="Grupo Fabulosa Geração — Apoio Domiciliário — início">
         <img src="assets/sad-simbolo.png" alt="" class="brand__mark" />
         <span class="brand__name">Grupo Fabulosa<br />Geração<small>{C['sub']}</small></span>
       </a>
@@ -194,31 +198,16 @@ def page_hero(kicker, title, text, img, pos="center"):
     <div class="inst-hero__media"><img src="{IMG}{img}.jpg" alt="" style="object-position:{pos}" /></div>
     <div class="inst-hero__ov"></div>
     <div class="container">
-      <span class="inst-hero__n">{kicker}</span>
+      <nav class="crumbs" aria-label="Estou em"><a href="index.html">Início</a><span>›</span>{kicker}</nav>
       <h1>{title}</h1>
       <p>{text}</p>
     </div>
+    <svg class="inst-hero__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V40c240 30 480 40 720 20S1200 0 1440 30v50z"/></svg>
   </section>
 """
 
 
-def carousel(link_prefix="servicos.html#"):
-    slides = "".join(f"""
-          <article class="svc-slide">
-            <div class="svc-slide__img"><span class="svc-slide__n">{n}</span><img src="{IMG}{img}-sm.jpg" alt="{t}" loading="lazy" style="object-position:{pos}" /></div>
-            <div class="svc-slide__body"><h3>{t}</h3><p>{short}</p><a class="svc-slide__link" href="{link_prefix}{sid}">Saber mais →</a></div>
-          </article>""" for sid, n, t, short, img, pos, *_ in SERVICOS)
-    return f"""
-      <div class="svc-car" data-svc-car>
-        <button class="svc-car__btn svc-car__side svc-car__side--prev" data-prev aria-label="Serviço anterior">&#8249;</button>
-        <div class="svc-car__track" aria-label="Serviços">{slides}
-        </div>
-        <button class="svc-car__btn svc-car__side svc-car__side--next" data-next aria-label="Serviço seguinte">&#8250;</button>
-        <div class="svc-car__nav">
-          <div class="svc-car__dots"></div>
-          <div class="svc-car__arrows"><button class="svc-car__btn" data-prev aria-label="Serviço anterior">&#8249;</button><button class="svc-car__btn" data-next aria-label="Serviço seguinte">&#8250;</button></div>
-        </div>
-      </div>"""
+carousel = S["carousel"]
 
 
 CTA = f"""
@@ -247,56 +236,52 @@ def p_index():
       <img src="{IMG}ad-utente-sorriso.jpg" alt="Utente do Apoio Domiciliário a sorrir" style="object-position:60% 30%" loading="lazy" />
     </div>
     <div class="hero__overlay"></div>
-    <div class="container">
+    <div class="container hero__grid">
       <div class="hero__content">
         <span class="hero__eyebrow">Grupo Fabulosa Geração · Apoio Domiciliário</span>
         <h1 class="hero__title">Cuidar de quem mais gosta, <span class="hl">no conforto da sua casa.</span></h1>
-        <p class="hero__sub">Uma equipa de profissionais que leva cuidados de saúde, bem-estar e companhia até casa de cada pessoa — com mais de 12 anos de experiência do Grupo Fabulosa Geração.</p>
+        <p class="hero__sub">Uma equipa de profissionais que leva cuidados de saúde, bem-estar e companhia até casa de cada pessoa.</p>
         <div class="hero__actions">
-          <a href="contactos.html" class="btn btn--peach">Pedir informações</a>
+          <a href="#plano" class="btn btn--peach">Montar o meu plano</a>
           <a href="servicos.html" class="btn btn--ghost">Conhecer os serviços</a>
         </div>
       </div>
+      {S["hero_card"]()}
     </div>
-    <a href="#apresentacao" class="hero__scroll" aria-label="Ver mais">&#8595;</a>
   </section>
+  {S["trust"]()}
 
   <section class="section" id="apresentacao">
     <div class="container split">
       <div class="split__media">
         <img src="{IMG}ad-utente-sorriso.jpg" alt="Utente do serviço a sorrir em casa" loading="lazy" data-parallax style="object-position:center 30%" />
-        <div class="badge"><b>24h</b><span>contacto disponível</span></div>
+        <div class="badge"><b data-count="12" data-prefix="+">+12</b><span>anos de experiência do grupo</span></div>
       </div>
       <div class="split__text">
         <p class="eyebrow">O Serviço de Apoio Domiciliário</p>
         <h2>Ficar em casa, com toda a segurança</h2>
         <p>O <strong>Apoio Domiciliário do Grupo Fabulosa Geração</strong> presta cuidados personalizados a pessoas idosas e dependentes, sem que tenham de sair do seu ambiente, dos seus hábitos e das suas memórias.</p>
         <p>Cada plano de cuidados é pensado com a família: da higiene e alimentação à fisioterapia, à estimulação cognitiva e ao acompanhamento médico.</p>
+        <ul class="ticks"><li>{ico('check')}Avaliação inicial em casa do utente</li><li>{ico('check')}Equipa multidisciplinar e qualificada</li><li>{ico('check')}Família sempre informada</li></ul>
         <a href="sobre.html" class="btn btn--primary">Saber mais sobre nós</a>
-      </div>
-    </div>
-    <div class="container">
-      <div class="stats">
-        <div class="stat"><b data-count="12" data-prefix="+">+12</b><span>anos de experiência do grupo</span></div>
-        <div class="stat"><b>7/7</b><span>dias por semana</span></div>
-        <div class="stat"><b data-count="6">6</b><span>áreas de cuidado</span></div>
-        <div class="stat"><b>100%</b><span>planos personalizados</span></div>
       </div>
     </div>
   </section>
 
   <section class="section section--alt" id="servicos">
     <div class="container">
-      <div class="section__head">
-        <p class="eyebrow">Serviços</p>
-        <h2 class="section__title">Cuidados à medida de cada pessoa</h2>
-        <p class="section__lead">Deslize ou use as setas para conhecer os nossos serviços.</p>
+      <div class="section__head section__head--split">
+        <div><p class="eyebrow">Serviços</p>
+        <h2 class="section__title">Cuidados à medida de cada pessoa</h2></div>
+        <p class="section__lead">Deslize, use as setas ou deixe avançar sozinho.</p>
       </div>
       {carousel()}
     </div>
   </section>
+  {S["steps"]()}
+  {S["plano"]()}
 
-  <section class="section section--warm" id="equipa">
+  <section class="section" id="equipa">
     <div class="container split split--rev">
       <div class="split__media"><img src="{IMG}ad-tecnica.jpg" alt="Técnica do Apoio Domiciliário" loading="lazy" data-parallax style="object-position:center 25%" /></div>
       <div class="split__text">
@@ -309,12 +294,11 @@ def p_index():
     </div>
   </section>
 
-  <section class="section" id="galeria">
+  <section class="section section--alt" id="galeria">
     <div class="container">
-      <div class="section__head section__head--center">
-        <p class="eyebrow">Galeria</p>
-        <h2 class="section__title">O nosso dia a dia</h2>
-        <p class="section__lead">Momentos reais de proximidade, cuidado e convívio.</p>
+      <div class="section__head section__head--split">
+        <div><p class="eyebrow">Galeria</p><h2 class="section__title">O nosso dia a dia</h2></div>
+        <a href="galeria.html" class="btn btn--outline-ink">Ver toda a galeria →</a>
       </div>
       <div class="gallery" id="gallery">
         <button class="gallery__item is-wide" data-inst="Apoio Domiciliário"><img src="{IMG}ad-sala-sm.jpg" data-full="{IMG}ad-sala.jpg" alt="Visita ao domicílio" loading="lazy" /></button>
@@ -322,14 +306,117 @@ def p_index():
         <button class="gallery__item" data-inst="Apoio Domiciliário"><img src="{IMG}fg-fisioterapia-1-sm.jpg" data-full="{IMG}fg-fisioterapia-1.jpg" alt="Fisioterapia" loading="lazy" /></button>
         <button class="gallery__item" data-inst="Apoio Domiciliário"><img src="{IMG}ad-carrinha-lateral-sm.jpg" data-full="{IMG}ad-carrinha-lateral.jpg" alt="Viatura do Apoio Domiciliário" loading="lazy" /></button>
       </div>
-      <p style="text-align:center;margin-top:34px"><a href="galeria.html" class="btn btn--outline-ink">Ver toda a galeria →</a></p>
     </div>
   </section>
+  {S["faq"]()}
 """ + CTA + f"""
   <div class="container umbrella">
     <img src="../assets/logo/fabulosa-geracao-simbolo.png" alt="Grupo Fabulosa Geração" />
     <span>O Apoio Domiciliário é uma das respostas do <a href="../index.html">Grupo Fabulosa Geração</a>, junto com as nossas residências sénior, há mais de 12 anos a cuidar na região de Lisboa e Setúbal.</span>
   </div>
+""" + footer()
+
+
+def p_opcao_b():
+    switch = '<div class="switch">Proposta B · visual claro e arejado, inspirado na Ofélia — <a href="index.html">ver Proposta A ›</a></div>'
+    why = [("home", "Em sua casa", "Cuidados no ambiente que a pessoa conhece, com os seus hábitos, objetos e memórias."),
+           ("team", "Equipa especializada", "Enfermagem, fisioterapia, nutrição, serviço social e ajudantes com formação em geriatria."),
+           ("shield", "A confiança de um grupo", "Mais de 12 anos de experiência do Grupo Fabulosa Geração a cuidar de pessoas.")]
+    why_html = "".join(f'<div class="why-b__item"><span>{ico(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i, t, d in why)
+    strip = ["ad-sala", "fg-fisioterapia-2", "ad-utente-sorriso", "fg-caminhada", "ad-visita", "fg-apoio-refeicao"]
+    strip_html = "".join(f'<button class="gallery__item" data-inst="Apoio Domiciliário"><img src="{IMG}{f}-sm.jpg" data-full="{IMG}{f}.jpg" alt="Apoio Domiciliário" loading="lazy" /></button>' for f in strip)
+    return head("Apoio Domiciliário — Grupo Fabulosa Geração | Proposta B",
+                "Serviço de Apoio Domiciliário do Grupo Fabulosa Geração — cuidados no conforto de casa.", "ad-visita").replace("<body>", '<body class="theme-b">') + header("opcao-b.html", home="opcao-b.html", light=True, switch=switch) + f"""
+  <section class="hb" id="home">
+    <div class="container hb__grid">
+      <div class="hb__text">
+        <span class="hb__tag">{ico('home')} Apoio Domiciliário · Lisboa e Setúbal</span>
+        <h1>O cuidado de que precisa, <em>no conforto de casa.</em></h1>
+        <p>Profissionais de saúde e bem-estar que vão até casa de quem mais gosta — com a experiência e a confiança do Grupo Fabulosa Geração.</p>
+        <div class="hb__actions">
+          <a href="#plano" class="btn btn--primary">Montar o meu plano</a>
+          <a href="tel:{C['tel2'][1]}" class="btn btn--outline-ink">{ico('phone','ico ico--sm')} {C['tel2'][0]}</a>
+        </div>
+        <ul class="hb__trust"><li>{ico('check')}Avaliação em casa</li><li>{ico('check')}Plano à medida</li><li>{ico('check')}Equipa qualificada</li></ul>
+      </div>
+      <div class="hb__media">
+        <div class="hb__blob" aria-hidden="true"></div>
+        <div class="hb__img slides" data-slides>
+          <img src="{IMG}ad-visita.jpg" alt="Técnica do Apoio Domiciliário em visita a uma utente" style="object-position:45% 30%" />
+          <img src="{IMG}ad-utente-sorriso.jpg" alt="Utente a sorrir em casa" style="object-position:60% 30%" loading="lazy" />
+          <img src="{IMG}fg-fisioterapia-2.jpg" alt="Fisioterapia ao domicílio" style="object-position:50% 40%" loading="lazy" />
+        </div>
+        <div class="hb__badge hb__badge--1"><b data-count="12" data-prefix="+">+12</b><span>anos a cuidar</span></div>
+        <div class="hb__badge hb__badge--2"><i>{ico('companhia')}</i><span>Cuidar como<br />em família</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sbar">
+    <div class="container sbar__grid">
+      <div><b data-count="12" data-prefix="+">+12</b><span>anos de experiência do grupo</span></div>
+      <div><b data-count="6">6</b><span>áreas de cuidado</span></div>
+      <div><b>7/7</b><span>dias da semana</span></div>
+      <div><b>100%</b><span>planos personalizados</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="servicos">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Os nossos serviços</p>
+        <h2 class="section__title">Tudo o que precisa, sem sair de casa</h2>
+      </div>
+      {carousel(variant="svc-car--focus")}
+    </div>
+  </section>
+
+  <section class="section section--alt" id="sobre">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Porquê nós</p>
+        <h2 class="section__title">Proximidade, confiança e cuidado</h2>
+      </div>
+      <div class="why-b">{why_html}</div>
+    </div>
+  </section>
+  {S["steps"]()}
+  {S["plano"]()}
+
+  <section class="section" id="galeria">
+    <div class="container">
+      <div class="section__head section__head--split">
+        <div><p class="eyebrow">Galeria</p><h2 class="section__title">Momentos de proximidade</h2></div>
+        <a href="galeria.html" class="btn btn--outline-ink">Ver galeria completa →</a>
+      </div>
+    </div>
+    <div class="strip-b" id="gallery">{strip_html}</div>
+  </section>
+
+  <section class="rec-b">
+    <div class="container rec-b__grid">
+      <div class="rec-b__img"><img src="{IMG}ad-tecnica.jpg" alt="Técnica do Apoio Domiciliário" loading="lazy" style="object-position:center 25%" /></div>
+      <div class="rec-b__text">
+        <p class="eyebrow">Recrutamento</p>
+        <h2>Faça parte da nossa equipa</h2>
+        <p>Procuramos pessoas com vocação para cuidar. Envie-nos o seu CV — formação contínua, equipa próxima e um grupo sólido.</p>
+        <a href="recrutamento.html" class="btn btn--peach">Candidatar-me</a>
+      </div>
+    </div>
+  </section>
+  {S["faq"]("section--alt")}
+
+  <section class="section" id="contactos">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Contacte-nos</p>
+        <h2 class="section__title">Estamos aqui para ajudar</h2>
+        <p class="section__lead">Escolha a forma mais simples para si.</p>
+      </div>
+      {S["contact_cards"]()}
+      <p style="text-align:center;margin-top:34px"><a href="contactos.html" class="btn btn--primary">Enviar pedido de informação</a></p>
+    </div>
+  </section>
 """ + footer()
 
 
@@ -399,13 +486,14 @@ def p_servicos():
       <article class="svc-detail" id="{sid}">
         <div class="svc-detail__media"><img src="{IMG}{img}.jpg" alt="{t}" loading="lazy" style="object-position:{pos}" /></div>
         <div>
-          <span class="svc-detail__n">{n}</span>
+          <span class="svc-detail__n"><i>{ico(SVC_ICON[sid])}</i>{n}</span>
           <h2>{t}</h2>
           <p>{longd}</p>
           <ul>{''.join(f'<li>{x}</li>' for x in pts)}</ul>
           <a href="contactos.html?assunto={quote(t)}" class="btn btn--primary">Pedir informações</a>
         </div>
       </article>""" for sid, n, t, short, img, pos, longd, pts in SERVICOS)
+    subnav = "".join(f'<a href="#{s[0]}">{ico(SVC_ICON[s[0]])}{s[2]}</a>' for s in SERVICOS)
     return head("Serviços — Apoio Domiciliário | Grupo Fabulosa Geração", "Estimulação cognitiva, fisioterapia, médico ao domicílio, nutrição, higiene e conforto, acompanhamento ao exterior.", "fg-fisioterapia-2") + header("servicos.html") + page_hero(
         "Serviços", "Cuidados completos, sem sair de casa", "Escolha os serviços de que precisa — nós adaptamos o plano a cada pessoa.", "fg-fisioterapia-2", "center 40%") + f"""
   <section class="section section--alt">
@@ -418,7 +506,8 @@ def p_servicos():
     </div>
   </section>
 
-  <section class="section" style="padding-top:40px">
+  <nav class="svc-subnav" aria-label="Ir para o serviço"><div class="container">{subnav}</div></nav>
+  <section class="section" style="padding-top:20px">
     <div class="container">{blocks}
       <div class="section__head section__head--center" style="margin:70px auto 26px">
         <p class="eyebrow">E ainda</p>
@@ -486,10 +575,10 @@ def p_recrutamento():
         <h2 class="section__title">Cuidar é a nossa profissão — e a nossa vocação</h2>
         <p>No Apoio Domiciliário do Grupo Fabulosa Geração, cada profissional faz a diferença na vida de uma pessoa e da sua família. Se se identifica com os nossos valores de humanidade, respeito e profissionalismo, gostávamos de o conhecer.</p>
         <ul class="rec-perks">
-          <li><i>🤝</i><div><b>Equipa próxima</b><span>Integração acompanhada e espírito de entreajuda.</span></div></li>
-          <li><i>🎓</i><div><b>Formação contínua</b><span>Formação em geriatria e cuidados ao domicílio.</span></div></li>
-          <li><i>🚗</i><div><b>Meios próprios</b><span>Viaturas do serviço para as deslocações.</span></div></li>
-          <li><i>💚</i><div><b>Um grupo sólido</b><span>Mais de 12 anos de experiência do Grupo Fabulosa Geração.</span></div></li>
+          <li><i>{ico("team")}</i><div><b>Equipa próxima</b><span>Integração acompanhada e espírito de entreajuda.</span></div></li>
+          <li><i>{ico("cap")}</i><div><b>Formação contínua</b><span>Formação em geriatria e cuidados ao domicílio.</span></div></li>
+          <li><i>{ico("car")}</i><div><b>Meios próprios</b><span>Viaturas do serviço para as deslocações.</span></div></li>
+          <li><i>{ico("companhia")}</i><div><b>Um grupo sólido</b><span>Mais de 12 anos de experiência do Grupo Fabulosa Geração.</span></div></li>
         </ul>
       </div>
 
@@ -522,6 +611,7 @@ def p_contactos():
     return head("Contacte-nos — Apoio Domiciliário | Grupo Fabulosa Geração", "Contactos, morada e formulário de pedido de informação do Serviço de Apoio Domiciliário — Grupo Fabulosa Geração.", "ad-carrinha-lateral") + header("contactos.html") + page_hero(
         "Contacte-nos", "Estamos aqui para ajudar", "Fale connosco para esclarecer dúvidas ou pedir uma avaliação sem compromisso.", "ad-carro-logo", "center 45%") + f"""
   <section class="section section--alt" id="contactos">
+    <div class="container" style="margin-bottom:56px">{S["contact_cards"]()}</div>
     <div class="container contact">
       <div class="contact__info">
         <p class="eyebrow">Contactos</p>
@@ -557,7 +647,7 @@ def p_contactos():
   </section>
   <script>
     // pré-selecionar o assunto vindo de "Pedir informações" num serviço
-    (function(){{var a=new URLSearchParams(location.search).get("assunto"),s=document.getElementById("assunto");if(a&&s){{[].forEach.call(s.options,function(o){{if(o.text===a)s.value=a;}});}}}})();
+    (function(){{var q=new URLSearchParams(location.search),a=q.get("assunto"),pl=q.get("plano"),s=document.getElementById("assunto"),m=document.querySelector("textarea[name=mensagem]");if(pl){{a="Pedido de avaliação / orçamento";if(m)m.value=pl;}}if(a&&s){{[].forEach.call(s.options,function(o){{if(o.text===a)s.value=a;}});}}}})();
   </script>
 """ + footer()
 
@@ -602,6 +692,7 @@ LEGAL = f"""
 
 PAGES = {
     "index.html": p_index,
+    "opcao-b.html": p_opcao_b,
     "sobre.html": p_sobre,
     "servicos.html": p_servicos,
     "galeria.html": p_galeria,

@@ -63,6 +63,15 @@ Responsivo · painel de administração · gestão autónoma de fotos/textos/ser
 - **Cores oficiais** (medidas no logótipo): petróleo `#005B6E` · verde-azulado do texto `#147080` · pêssego `#FBBDAE` · creme `#F1EDE4`.
 - Páginas geradas por `build_sad.py` (editar CONFIG/SERVICOS e correr `python build_sad.py`). Páginas: index, sobre, servicos, galeria, recrutamento, contactos, privacidade, cookies, informacao-legal.
 
+## Versão 2 (09/12/2026 à noite) — mais acabamento + Proposta B
+- **Proposta A** (`index.html`): hero com cartão de contacto rápido, faixa de confiança, carrossel com autoplay/barra de progresso/ícones,
+  "Como funciona" (4 passos animados), **"Monte o seu plano"** interativo (envia o pedido pré-preenchido para o formulário ou WhatsApp),
+  FAQ, barra de leitura, ícones SVG próprios (sem emojis), banners interiores com migalhas e onda, atalhos fixos na página Serviços.
+- **Proposta B** (`opcao-b.html`): visual claro e arejado ao estilo Ofélia (mais pêssego/creme), hero dividido com imagem orgânica,
+  faixa de números, carrossel "em destaque" (slide central grande), "Porquê nós", galeria em faixa, banda de recrutamento, contactos em cartões.
+  As páginas interiores são partilhadas pelas duas propostas.
+- Textos das FAQ e dos passos são PROVISÓRIOS — validar com o cliente (ex.: fins de semana/feriados, zonas).
+
 ## PENDENTE — pedir ao cliente
 1. ~~Logótipo e cores~~ — RECEBIDO 09/12. Pedir versão vetorial (SVG/PDF/AI) para máxima nitidez, se existir.
 2. Link do site **Ofélia Residências Sénior** (referência).
