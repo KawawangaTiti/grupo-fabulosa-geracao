@@ -512,3 +512,72 @@ body:has(.cookie.show) .wa-float{bottom:22px}
 .prop-c .hero__grid .hero__content{padding:120px 0}
 .prop-c .hero .slides__dots{bottom:110px}
 @media (max-width:760px){.prop-c .hero__grid .hero__content{padding:84px 0 150px}.prop-c .hero .slides__dots{bottom:72px}}
+
+/* =====================================================================
+   PROPOSTA B — identidade própria: clara e quente (pêssego/creme)
+   A = escura (petróleo) · B = clara (creme/pêssego)
+   ===================================================================== */
+.prop-b{background:#FFFCFA}
+.prop-b .topbar{background:var(--peach-soft);color:var(--ink)}
+.prop-b .topbar a{color:var(--ink)}
+.prop-b .header{background:rgba(255,252,250,.94);border-bottom:1px solid #F3E4DC}
+.prop-b .nav__cta{background:var(--grad-peach);color:var(--ink)!important;box-shadow:0 10px 22px -12px rgba(243,160,141,.9)}
+.prop-b .nav__link.is-active::after{background:var(--peach-2)}
+.prop-b .btn--primary{background:var(--ink);box-shadow:0 14px 28px -14px rgba(0,91,110,.8)}
+.prop-b .eyebrow{color:var(--peach-2);letter-spacing:.24em}
+.prop-b .section__head--center .section__title::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--grad-peach);margin:18px auto 0}
+.prop-b .section--alt{background:var(--bg-warm)}
+
+/* Hero: foto com véu quente e título nítido */
+.prop-b .hero-of{min-height:86vh}
+.prop-b .hero-of__ov{background:linear-gradient(180deg,rgba(40,24,18,.25) 0%,rgba(40,24,18,.45) 60%,rgba(0,52,64,.6) 100%)}
+.prop-b .hero-of__title{color:#fff;letter-spacing:.04em;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.prop-b .hero-of__sub{color:var(--peach);opacity:1;letter-spacing:.34em;font-weight:500}
+.prop-b .hero-of .btn--light{background:var(--grad-peach);color:var(--ink)}
+
+/* Serviços: cartões-fotografia com o texto por cima */
+.prop-b .svc-slide{position:relative;border-radius:28px;min-height:440px;background:var(--ink);box-shadow:var(--shadow)}
+.prop-b .svc-slide__img{position:absolute;inset:0;aspect-ratio:auto}
+.prop-b .svc-slide__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,40,50,0) 35%,rgba(0,40,50,.88) 100%)}
+.prop-b .svc-slide__body{position:relative;z-index:2;margin-top:auto;background:none;padding:28px 26px 28px;color:#fff;flex:none}
+.prop-b .svc-slide{display:flex;flex-direction:column;justify-content:flex-end}
+.prop-b .svc-slide__body h3{color:#fff;font-size:1.5rem}
+.prop-b .svc-slide__body p{color:rgba(255,255,255,.85);flex:none}
+.prop-b .svc-slide__link{color:var(--peach)}
+.prop-b .svc-slide__ico{position:static;margin-bottom:14px;width:48px;height:48px;background:var(--grad-peach);color:var(--ink);box-shadow:none}
+.prop-b .svc-slide__n{z-index:2}
+.prop-b .svc-car__btn{border-color:var(--peach-2);color:var(--ink)}
+.prop-b .svc-car__btn:hover:not(:disabled){background:var(--peach);border-color:var(--peach);color:var(--ink)}
+.prop-b .svc-car__dots button.is-active{background:var(--peach-2)}
+
+/* Porquê nós: cartões brancos sobre creme */
+.prop-b .why__item{background:#fff;border-radius:24px;padding:38px 30px;box-shadow:var(--shadow-sm);transition:transform .35s var(--ease)}
+.prop-b .why__item:hover{transform:translateY(-6px)}
+
+/* CTA: faixa escura com botão pêssego (na A é pêssego) */
+.prop-b .cta-band{background:var(--ink);color:#e3f1f4}
+.prop-b .cta-band h2{color:#fff}
+.prop-b .cta-band .btn--light{background:var(--grad-peach);color:var(--ink)}
+
+/* Recrutamento: faixa creme */
+.prop-b .news-band{background:var(--peach-soft);color:var(--ink)}
+.prop-b .news-band h2{color:var(--ink)}
+.prop-b .news-band .btn--light{background:var(--ink);color:#fff}
+
+/* Contactos: fundo branco, formulário creme */
+.prop-b #contactos{background:#FFFCFA}
+.prop-b .contact__form{background:var(--bg-warm);border-color:#EADFD4}
+.prop-b .contact__form input,.prop-b .contact__form textarea,.prop-b .contact__form select{background:#fff}
+
+/* Rodapé claro (na A é petróleo) */
+.prop-b .footer{background:var(--bg-warm);color:var(--ink)}
+.prop-b .footer__col h4{color:var(--ink)}
+.prop-b .footer__col a,.prop-b .footer__col span,.prop-b .footer__brand p,.prop-b .footer__legal a{color:#3d5d66}
+.prop-b .footer__col a:hover,.prop-b .footer__legal a:hover{color:var(--ink)}
+.prop-b .footer__bar{border-top-color:#E3D8CC;color:var(--ink)}
+.prop-b .footer__ids{color:#3d5d66}
+
+@media (max-width:760px){
+  .prop-b .svc-slide{min-height:380px}
+  .prop-b .hero-of{min-height:72vh}
+}

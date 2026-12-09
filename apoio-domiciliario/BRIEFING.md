@@ -81,6 +81,12 @@ Responsivo · painel de administração · gestão autónoma de fotos/textos/ser
 - Fotos: todas reais. "ad-*" = do Apoio Domiciliário; fisioterapia/refeições/estimulação/caminhada = fotos reais de OUTRAS casas do grupo
   → pedir ao cliente fotos destes serviços feitos em casa.
 
+## Versão 4 — 3 propostas para o cliente
+- A (index.html): gémea da A do grupo — tons escuros (petróleo), slideshow com legendas.
+- B (opcao-b.html): estrutura da B do grupo mas identidade própria CLARA e QUENTE (creme/pêssego): cartões de serviço
+  com texto sobre a foto, CTA escura, rodapé claro, galeria em movimento.
+- C (opcao-c.html): cópia exata da versão A anterior (commit df1d393), de que o utilizador gostou.
+
 ## PENDENTE — pedir ao cliente
 1. ~~Logótipo e cores~~ — RECEBIDO 09/12. Pedir versão vetorial (SVG/PDF/AI) para máxima nitidez, se existir.
 2. Link do site **Ofélia Residências Sénior** (referência).
