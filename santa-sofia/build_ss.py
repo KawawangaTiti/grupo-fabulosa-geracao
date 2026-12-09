@@ -187,8 +187,8 @@ def header(active, home="index.html", light=False):
 """
 
 
-SS_FOTOS = ["ssv-quarto-2", "ss-carinho", "ssv-jardim", "ss-convivio", "ssv-fisioterapia", "ss-refeicao", "ss-retrato", "ssv-vista"]
-FOOT_GAL = '<div class="foot-gallery">' + "".join(f'<a href="galeria.html"><img src="{IMG}{f}-sm.jpg" alt="" loading="lazy" /></a>' for f in SS_FOTOS) + '</div>'
+SS_FOTOS = ["ss-equipa-jardim", "ssv-quarto-2", "ss-abraco", "ss-carinho", "ssv-jardim", "ss-convivio", "ssv-fisioterapia", "ss-refeicao", "ss-retrato", "ssv-vista"]
+FOOT_GAL = '<div class="foot-gallery">' + "".join(f'<a href="galeria.html"><img src="{IMG}{f}-sm.jpg" alt="" loading="lazy" /></a>' for f in SS_FOTOS[:8]) + '</div>'
 
 
 def footer(of=False):
@@ -345,7 +345,7 @@ def video(eyebrow=True):
 
 GAL = [
     ("ss-fachada", "instalacoes", "Fachada da Casa de Repouso Santa Sofia", "is-wide"),
-    ("ss-retrato", "momentos", "Residente a sorrir", "is-tall"),
+    ("ss-equipa-jardim", "equipa", "A equipa da Santa Sofia", "is-tall"),
     ("ssv-quarto-2", "quartos", "Quarto duplo", ""),
     ("ssv-jardim", "espacos", "Festa no jardim", ""),
     ("ss-carinho", "momentos", "Momento de carinho", ""),
@@ -356,6 +356,8 @@ GAL = [
     ("ss-convivio", "espacos", "Sala de convívio", ""),
     ("ssv-atividade", "atividades", "Atividade no quarto", ""),
     ("ss-passeio", "momentos", "Residente e cuidadora", "is-tall"),
+    ("ss-abraco", "momentos", "Um abraço", "is-tall"),
+    ("ss-retrato", "momentos", "Residente a sorrir", "is-tall"),
     ("ssv-wc", "quartos", "Casa de banho adaptada", ""),
     ("ssv-corredor", "instalacoes", "Corredor com corrimão", ""),
     ("ssv-carinho-2", "momentos", "Cuidado e proximidade", ""),
@@ -439,6 +441,7 @@ def p_index():
       <img src="{IMG}ss-carinho.jpg" alt="Cuidadora abraça uma residente" data-caption="Carinho todos os dias" style="object-position:40% 30%" loading="lazy" />
       <img src="{IMG}ssv-jardim.jpg" alt="Festa no jardim" data-caption="O nosso jardim" style="object-position:50% 45%" loading="lazy" />
       <img src="{IMG}ssv-vista.jpg" alt="Vista sobre Lisboa" data-caption="No coração de Lisboa" style="object-position:50% 50%" loading="lazy" />
+      <img src="{IMG}ss-abraco.jpg" alt="Abraço entre familiares" data-caption="As famílias sempre por perto" style="object-position:50% 32%" loading="lazy" />
       <img src="{IMG}ss-retrato.jpg" alt="Residente a sorrir" data-caption="Os nossos residentes" style="object-position:50% 30%" loading="lazy" />
     </div>
     <div class="hero__overlay"></div>
@@ -469,7 +472,7 @@ def p_index():
         <div class="card__body"><h3 class="card__title">Os nossos serviços</h3><p class="card__text">Saúde, conforto e alegria em cada dia.</p><span class="card__link">Saber mais →</span></div>
       </a>
       <a href="testemunhos.html" class="card">
-        <div class="card__media"><img src="{IMG}ss-carinho-sm.jpg" alt="Testemunhos" loading="lazy" style="object-position:center 30%" /></div>
+        <div class="card__media"><img src="{IMG}ss-abraco-sm.jpg" alt="Testemunhos" loading="lazy" style="object-position:center 35%" /></div>
         <div class="card__body"><h3 class="card__title">Testemunhos</h3><p class="card__text">O que dizem as famílias que nos conhecem.</p><span class="card__link">Saber mais →</span></div>
       </a>
     </div>
@@ -526,7 +529,7 @@ def p_index():
   <!-- ===== EQUIPA ===== -->
   <section class="section section--warm" id="equipa">
     <div class="container split split--rev">
-      <div class="split__media"><img src="{IMG}ssv-equipa-hd.jpg" alt="Equipa da Casa de Repouso Santa Sofia" loading="lazy" data-parallax /></div>
+      <div class="split__media"><img src="{IMG}ss-equipa-jardim.jpg" alt="Equipa da Casa de Repouso Santa Sofia no jardim" loading="lazy" data-parallax style="object-position:center 30%" /></div>
       <div class="split__text">
         <p class="eyebrow">A nossa equipa</p>
         <h2>Pessoas que cuidam de pessoas</h2>
@@ -699,6 +702,7 @@ def p_sobre():
         <span>Direção técnica</span><span>Medicina</span><span>Enfermagem</span><span>Fisioterapia</span><span>Animação sociocultural</span><span>Auxiliares de ação direta</span><span>Cozinha</span>
       </div>
       <div class="gallery" style="margin-top:46px">
+        <button class="gallery__item is-tall" data-inst="Equipa"><img src="{IMG}ss-equipa-jardim-sm.jpg" data-full="{IMG}ss-equipa-jardim.jpg" alt="A equipa da Santa Sofia" loading="lazy" /></button>
         <button class="gallery__item is-wide" data-inst="Equipa"><img src="{IMG}ss-equipa-sm.jpg" data-full="{IMG}ss-equipa.jpg" alt="Equipa no jardim" loading="lazy" /></button>
         <button class="gallery__item is-tall" data-inst="Equipa"><img src="{IMG}ss-passeio-sm.jpg" data-full="{IMG}ss-passeio.jpg" alt="Cuidadora com residente" loading="lazy" /></button>
         <button class="gallery__item" data-inst="Equipa"><img src="{IMG}ssv-equipa-hd-sm.jpg" data-full="{IMG}ssv-equipa-hd.jpg" alt="Equipa na sala" loading="lazy" /></button>
@@ -760,7 +764,7 @@ def p_galeria():
 
 def p_testemunhos():
     return head("Testemunhos — " + SITE, "O que dizem as famílias e os residentes da Casa de Repouso Santa Sofia.", "ss-carinho") + header("testemunhos.html") + page_hero(
-        "Testemunhos", "O que dizem as famílias", "A confiança de quem nos conhece é o nosso maior orgulho.", "ss-carinho", "center 30%") + testemunhos_page(
+        "Testemunhos", "O que dizem as famílias", "A confiança de quem nos conhece é o nosso maior orgulho.", "ss-abraco", "center 35%") + testemunhos_page(
         TESTEMUNHOS, IMG, C["endpoint_testemunhos"], CONSENT.format(fim="efeitos de gestão deste testemunho"), HONEYPOT, "Casa de Repouso Santa Sofia") + CTA + footer()
 
 

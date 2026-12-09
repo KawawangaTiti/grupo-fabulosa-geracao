@@ -27,8 +27,14 @@ Testemunhos (inserir também no promo e diretrizes do SAD)." + documento "BRIEFI
 - Textos baseados no site atual: +40 anos, nova gerência desde 2021, 3 pisos, 2 salas, quartos duplos/triplos, elevador, jardim com relva,
   equipa com +15 anos de experiência, missão/visão/valores, lista de serviços, Alvará nº 14/2011.
 
+## Recebido do cliente (09/12/2026, 2.ª entrega)
+- Logótipo oficial (círculo ciano com escudo + "Grupo Fabulosa Geração / Santa Sofia") → assets/logo-santa-sofia-oficial.png, usado no rodapé.
+- Foto da equipa completa no jardim → ss-equipa-jardim (secção Equipa, galeria, Sobre Nós).
+- Foto de um abraço → ss-abraco (Testemunhos, slideshow, galeria).
+- Foto da equipa na sala (já tínhamos, do site atual).
+
 ## PENDENTE — pedir ao cliente
-- Logótipo oficial (ideal vetorial). Fotos novas (prometidas), sobretudo quartos e atividades em boa resolução.
+- Logótipo em vetorial (SVG/PDF), se existir. Mais fotos, sobretudo quartos e atividades em boa resolução.
 - Email oficial: o site atual mostra santasofia@gfg.pt e casaderepousostasofia@gmail.com — qual usar? (provisório: santasofia@gfg.pt)
 - Testemunhos REAIS e autorizados (os atuais são exemplos ilustrativos, assinalados no site).
 - Confirmar lista final de serviços e textos (ex.: Terapia Assistida por Animais — sem foto própria).
