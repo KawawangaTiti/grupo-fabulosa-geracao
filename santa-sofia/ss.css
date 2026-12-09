@@ -1,0 +1,45 @@
+/* =====================================================================
+   Casa de Repouso Santa Sofia — cores próprias sobre a estrutura-base do SAD
+   (../apoio-domiciliario/sad.css). Logótipo: ciano #1AC0E2 + petróleo #157280.
+   ===================================================================== */
+:root{
+  --teal-1:#1AAFD3;
+  --teal-2:#157280;
+  --cyan:#0E7F9C;          /* texto de destaque (contraste AA em branco) */
+  --ink:#0D4654;           /* títulos, topo, rodapé */
+  --ink-2:#157280;
+  --brand-cyan:#1AC0E2;    /* escudo do logótipo */
+  --peach:#F9BFAE;
+  --peach-2:#EF8F72;
+  --peach-soft:#FDEDE7;
+  --grad:linear-gradient(135deg,#1AAFD3 0%,#1590B0 45%,#157280 100%);
+  --grad-peach:linear-gradient(135deg,#FBD0C3 0%,#F7B19C 55%,#EF8F72 100%);
+  --sun:#F9BFAE;
+  --coral:#EF8F72;
+  --bg:#FAFBFB;
+  --bg-warm:#F3EFE9;
+  --bg-alt:#EAF6F9;
+  --shadow-sm:0 6px 20px -12px rgba(13,70,84,.28);
+  --shadow:0 24px 60px -30px rgba(13,70,84,.5);
+}
+.btn--primary{box-shadow:0 14px 30px -12px rgba(21,114,128,.75)}
+.hero__title .hl{background:linear-gradient(90deg,#9BE6F7,#1AC0E2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand__name small{color:var(--brand-cyan)}
+.topbar{background:var(--ink)}
+.eyebrow::before{background:var(--brand-cyan)}
+.hero__eyebrow::before{background:var(--brand-cyan)}
+.badge b{color:var(--teal-2)}
+.prop-b .topbar{background:#E6F7FB;color:var(--ink)}
+.prop-b .topbar a{color:var(--ink)}
+.prop-b .hero-of__sub{color:#9BE6F7}
+
+/* "A casa" — lista de características */
+.ss-feats{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0}
+.ss-feats li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:500;color:var(--ink);font-size:.95rem}
+.ss-feats span{flex:none;width:36px;height:36px;border-radius:10px;background:var(--bg-alt);color:var(--teal-2);display:flex;align-items:center;justify-content:center}
+.ss-feats .ico{width:20px;height:20px}
+@media (max-width:640px){.ss-feats{grid-template-columns:minmax(0,1fr)}}
+
+/* Proposta B — vídeo real da casa em fundo */
+.hero-of__media--video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.hero-of__media--video video{display:none}.hero-of__media--video{background:url(assets/video/hero-poster.jpg) center/cover}}

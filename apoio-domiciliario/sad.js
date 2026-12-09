@@ -244,3 +244,16 @@
     });
   }
 })();
+
+/* ===== Vídeo institucional: reproduz na página (mp4 ou YouTube) ===== */
+document.querySelectorAll("[data-video]").forEach(function (v) {
+  var btn = v.querySelector(".video__play");
+  btn && btn.addEventListener("click", function () {
+    var src = v.getAttribute("data-video");
+    if (!src) { v.classList.add("show-msg"); setTimeout(function () { v.classList.remove("show-msg"); }, 3000); return; }
+    var yt = src.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/), el;
+    if (yt) { el = document.createElement("iframe"); el.src = "https://www.youtube-nocookie.com/embed/" + yt[1] + "?autoplay=1&rel=0"; el.allow = "autoplay; encrypted-media; picture-in-picture"; el.allowFullscreen = true; el.title = "Vídeo institucional"; }
+    else { el = document.createElement("video"); el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true; }
+    v.appendChild(el); v.classList.add("is-playing");
+  });
+});

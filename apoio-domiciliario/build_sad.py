@@ -24,6 +24,7 @@ CONFIG = {
     "instagram": "#",  # PENDENTE — link real
     "endpoint_contacto": "",     # ex.: https://formspree.io/f/XXXX  (vazio = modo demonstração)
     "endpoint_recrutamento": "",
+    "endpoint_testemunhos": "",
 }
 
 SERVICOS = [
@@ -65,6 +66,7 @@ NAV = [
     ("sobre.html", "Sobre Nós", [("sobre.html#quem-somos", "Quem Somos"), ("sobre.html#missao", "Missão, Visão e Valores"), ("sobre.html#o-servico", "O Serviço"), ("sobre.html#equipa", "A Equipa")]),
     ("servicos.html", "Serviços", [("servicos.html#" + s[0], s[2]) for s in SERVICOS]),
     ("galeria.html", "Galeria", []),
+    ("testemunhos.html", "Testemunhos", []),
     ("recrutamento.html", "Recrutamento", []),
     ("contactos.html", "Contacte-nos", []),
 ]
@@ -75,7 +77,16 @@ ICON_FB = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" a
 ICON_IG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
 
 C = CONFIG
-from sad_sections import make, ico, SVC_ICON
+
+# Testemunhos — EXEMPLOS ILUSTRATIVOS: substituir por testemunhos reais e autorizados (texto, nome, relação, foto opcional)
+TESTEMUNHOS = [
+    ("A minha mãe pôde continuar em casa, com as coisas dela, e nós ficámos muito mais descansados. A equipa é de uma enorme delicadeza.", "Ana M.", "Filha de utente"),
+    ("Depois da operação, a fisioterapia em casa fez toda a diferença. Hoje o meu pai já anda sozinho pelo bairro.", "Ricardo S.", "Filho de utente"),
+    ("São pontuais, carinhosas e explicam-nos sempre tudo. Sentimos que não estamos sozinhos.", "Teresa L.", "Familiar de utente"),
+    ("Gosto muito das senhoras que me vêm ajudar. Conversamos, rimo-nos e o dia passa melhor.", "D. Rosa", "Utente do serviço"),
+    ("O acompanhamento às consultas tirou-nos um peso enorme. Profissionais e muito humanos.", "Paulo C.", "Neto de utente"),
+]
+from sad_sections import make, ico, SVC_ICON, testemunhos, testemunhos_page
 S = make(C, SERVICOS, IMG)
 TEL = lambda t: f'<a href="tel:{t[1]}">{t[0]}</a>'
 
@@ -385,6 +396,8 @@ def p_index():
     <div class="faces__track"><div class="faces__row">{faces}</div></div>
   </section>
 
+  {testemunhos(TESTEMUNHOS)}
+
   <!-- ===== EQUIPA ===== -->
   <section class="section section--warm" id="equipa">
     <div class="container split split--rev">
@@ -483,6 +496,8 @@ def p_opcao_b():
       <div class="why">{why_html}</div>
     </div>
   </section>
+
+  {testemunhos(TESTEMUNHOS)}
 
   <!-- CTA -->
   <section class="cta-band">
@@ -754,6 +769,12 @@ def p_galeria():
 """ + CTA + footer()
 
 
+def p_testemunhos():
+    return head("Testemunhos — Apoio Domiciliário | Grupo Fabulosa Geração", "O que dizem as famílias e os utentes do Serviço de Apoio Domiciliário do Grupo Fabulosa Geração.", "ad-utente-sorriso") + header("testemunhos.html") + page_hero(
+        "Testemunhos", "O que dizem as famílias", "A confiança de quem nos conhece é o nosso maior orgulho.", "ad-utente-sorriso", "center 30%") + testemunhos_page(
+        TESTEMUNHOS, IMG, C["endpoint_testemunhos"], CONSENT.format(fim="efeitos de gestão deste testemunho"), HONEYPOT, "Apoio Domiciliário") + CTA + footer()
+
+
 def p_recrutamento():
     funcoes = ["Ajudante familiar / Auxiliar de ação direta", "Enfermeiro(a)", "Fisioterapeuta", "Nutricionista", "Técnico(a) de serviço social", "Animador(a) / Estimulação cognitiva", "Motorista", "Candidatura espontânea"]
     opts = "".join(f"<option>{f}</option>" for f in funcoes)
@@ -888,6 +909,7 @@ PAGES = {
     "sobre.html": p_sobre,
     "servicos.html": p_servicos,
     "galeria.html": p_galeria,
+    "testemunhos.html": p_testemunhos,
     "recrutamento.html": p_recrutamento,
     "contactos.html": p_contactos,
     "privacidade.html": lambda: legal("privacidade.html", "Política de Privacidade", PRIV),

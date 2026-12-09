@@ -605,3 +605,40 @@ body:has(.cookie.show) .wa-float{bottom:22px}
 }
 
 html,body{overflow-x:clip}
+
+/* =====================================================================
+   Testemunhos (partilhado SAD + Santa Sofia) e vídeo institucional
+   ===================================================================== */
+.tcar .svc-car__track{padding-bottom:18px}
+.tcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 30px 28px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px}
+.tcar .tcard{flex:0 0 calc((100% - 2*24px)/3)}
+.tcard__q{position:absolute;top:-18px;right:26px;width:48px;height:48px;border-radius:50%;background:var(--grad-peach);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -12px rgba(0,0,0,.35)}
+.tcard__q .ico{width:24px;height:24px}
+.tcard__stars{color:#F2B544;display:flex;gap:2px}
+.tcard__txt{font-family:"Fraunces",serif;font-size:1.08rem;line-height:1.6;color:var(--ink);flex:1;margin:0}
+.tcard__by{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.tcard__av{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;font-size:.95rem}
+.tcard__av img{width:100%;height:100%;object-fit:cover}
+.tcard__by b{color:var(--ink);font-weight:600;line-height:1.25}
+.tcard__by small{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
+.tnote{text-align:center;margin-top:18px}
+.tnote--demo{font-size:.8rem;color:var(--muted);font-style:italic}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;padding-top:18px}
+@media (max-width:1000px){.tcar .tcard{flex-basis:calc((100% - 24px)/2)}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tcar .tcard{flex-basis:86%}.tgrid{grid-template-columns:minmax(0,1fr)}.tcard{padding:30px 22px 22px}}
+
+.video{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/9;background:var(--ink)}
+.video img,.video video,.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.video__ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,30,40,.55))}
+.video__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.95);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:vpulse 2.4s infinite;transition:transform .3s var(--ease)}
+.video__play:hover{transform:translate(-50%,-50%) scale(1.07)}
+.video__play .ico{width:36px;height:36px;margin-left:5px;fill:currentColor}
+@keyframes vpulse{70%{box-shadow:0 0 0 22px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.video__cap{position:absolute;left:28px;bottom:24px;right:28px;color:#fff;font-family:"Fraunces",serif;font-size:1.25rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.video__tag{font-family:"Inter",sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
+.video.is-playing .video__ov,.video.is-playing .video__play,.video.is-playing .video__cap{display:none}
+.video__msg{position:absolute;left:50%;top:calc(50% + 70px);transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 18px;border-radius:999px;font-size:.88rem;white-space:nowrap;opacity:0;transition:opacity .3s}
+.video.show-msg .video__msg{opacity:1}
+@media (max-width:640px){.video{border-radius:20px}.video__play{width:68px;height:68px}.video__cap{font-size:1rem;left:18px;bottom:16px}.video__msg{white-space:normal;width:80%;text-align:center}}
+/* testemunhos na Proposta B: não herdam o cartão-fotografia dos serviços */
+.prop-b .svc-slide.tcard{background:#fff;min-height:0;justify-content:flex-start;color:var(--text)}

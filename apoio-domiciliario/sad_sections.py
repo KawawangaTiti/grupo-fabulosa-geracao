@@ -24,6 +24,11 @@ P = {
     "cap": '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
     "plan": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "paw": '<circle cx="5.5" cy="10" r="1.8"/><circle cx="9" cy="5.5" r="1.8"/><circle cx="15" cy="5.5" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/><path d="M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.2c1.6-.6 3.4-.6 5 0A2.5 2.5 0 0 0 18 18c0-2.5-3-7-6-7z"/>',
+    "music": '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+    "hand": '<path d="M7 11V6a1.5 1.5 0 0 1 3 0v4"/><path d="M10 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M16 11V8a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.5-1.7L7 14"/>',
+    "quote": '<path d="M7 7h4v4c0 3-1.5 5-4 6"/><path d="M14 7h4v4c0 3-1.5 5-4 6"/>',
+    "play": '<path d="M8 5l11 7-11 7z"/>',
     "car": '<path d="M5 16h14v-4l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/>',
 }
 SVC_ICON = {"estimulacao-cognitiva": "cognitiva", "fisioterapia": "fisioterapia", "medico-ao-domicilio": "medico",
@@ -33,6 +38,84 @@ SVC_ICON = {"estimulacao-cognitiva": "cognitiva", "fisioterapia": "fisioterapia"
 def ico(name, cls="ico"):
     return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>')
+
+
+STAR = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3L2.8 9.5l6.4-.9z"/></svg>'
+
+
+def testemunho_card(t, IMG=""):
+    """t = (texto, nome, relação, foto opcional)."""
+    texto, nome, rel, foto = (list(t) + [""])[:4]
+    ini = "".join(w[0] for w in nome.replace("—", "").split()[:2]).upper()
+    av = f'<img src="{IMG}{foto}-sm.jpg" alt="" loading="lazy" />' if foto else f"<span>{ini}</span>"
+    return f"""
+          <article class="svc-slide tcard">
+            <span class="tcard__q">{ico('quote')}</span>
+            <div class="tcard__stars" aria-label="5 estrelas">{STAR * 5}</div>
+            <p class="tcard__txt">{texto}</p>
+            <div class="tcard__by"><i class="tcard__av">{av}</i><b>{nome}<small>{rel}</small></b></div>
+          </article>"""
+
+
+def testemunhos(items, IMG="", alt="", link="testemunhos.html", title="O que dizem as famílias", lead="A confiança de quem nos conhece é o nosso maior orgulho."):
+    cards = "".join(testemunho_card(t, IMG) for t in items)
+    more = f'<p class="tnote"><a href="{link}" class="btn btn--outline-ink">Ver todos os testemunhos</a></p>' if link else ""
+    return f"""
+  <section class="section {alt}" id="testemunhos">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Testemunhos</p>
+        <h2 class="section__title">{title}</h2>
+        <p class="section__lead">{lead}</p>
+      </div>
+      <div class="svc-car tcar" data-svc-car data-autoplay="7000">
+        <button class="svc-car__btn svc-car__side svc-car__side--prev" data-prev aria-label="Testemunho anterior">&#8249;</button>
+        <div class="svc-car__track" aria-label="Testemunhos">{cards}
+        </div>
+        <button class="svc-car__btn svc-car__side svc-car__side--next" data-next aria-label="Testemunho seguinte">&#8250;</button>
+        <div class="svc-car__nav">
+          <div class="svc-car__dots"></div>
+          <div class="svc-car__progress" aria-hidden="true"><i></i></div>
+          <div class="svc-car__arrows"><button class="svc-car__btn" data-prev aria-label="Testemunho anterior">&#8249;</button><button class="svc-car__btn" data-next aria-label="Testemunho seguinte">&#8250;</button></div>
+        </div>
+      </div>
+      <p class="tnote tnote--demo">Exemplos ilustrativos — a substituir por testemunhos reais e autorizados.</p>
+      {more}
+    </div>
+  </section>"""
+
+
+def testemunhos_page(items, IMG, form_endpoint, consent, honeypot, inst):
+    cards = "".join(testemunho_card(t, IMG).replace('class="svc-slide tcard"', 'class="tcard"') for t in items)
+    return f"""
+  <section class="section">
+    <div class="container">
+      <div class="tgrid">{cards}
+      </div>
+      <p class="tnote tnote--demo">Exemplos ilustrativos — a substituir por testemunhos reais e autorizados.</p>
+    </div>
+  </section>
+  <section class="section section--alt" id="deixar-testemunho">
+    <div class="container contact">
+      <div class="contact__info">
+        <p class="eyebrow">Partilhe a sua experiência</p>
+        <h2 class="section__title">Deixe o seu testemunho</h2>
+        <p class="section__lead">A sua opinião ajuda outras famílias a decidir com confiança. Os testemunhos só são publicados depois de revistos e com a sua autorização.</p>
+      </div>
+      <form class="contact__form" data-sad-form data-endpoint="{form_endpoint}" novalidate
+            data-ok-title="Obrigado pelo seu testemunho" data-ok-text="Recebemos a sua mensagem. Depois de revista, e com a sua autorização, poderá ser publicada no site.">
+        <input type="hidden" name="_subject" value="Novo testemunho — {inst}" />
+        <label>Nome *<input type="text" name="nome" required autocomplete="name" /></label>
+        <label>Relação com a instituição *<select name="relacao" required><option value="">Selecione</option><option>Familiar de utente</option><option>Utente</option><option>Amigo / visita</option><option>Outro</option></select></label>
+        <label>Email *<input type="email" name="email" required autocomplete="email" /></label>
+        <label>O seu testemunho *<textarea name="testemunho" rows="5" required></textarea></label>
+        {honeypot}
+        <label class="consent"><input type="checkbox" name="publicacao" required /> <span>Autorizo a publicação deste testemunho no site, identificado pelo meu primeiro nome e relação com a instituição.</span></label>
+        <label class="consent"><input type="checkbox" name="consentimento" required /> <span>{consent}</span></label>
+        <button type="submit" class="btn btn--primary">Enviar testemunho</button>
+      </form>
+    </div>
+  </section>"""
 
 
 def make(C, SERVICOS, IMG):
