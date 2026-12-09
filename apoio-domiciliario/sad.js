@@ -134,6 +134,15 @@
     document.querySelectorAll(".svc-detail").forEach((d) => io.observe(d));
   }
 
+  // ===== Galeria em movimento: fotos sempre visíveis e cópias clicáveis =====
+  document.querySelectorAll(".gal-run .gallery__item").forEach((el) => { el.classList.remove("reveal"); el.style.transitionDelay = ""; });
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest(".gal-run .gallery__item[aria-hidden='true']");
+    if (!c) return;
+    const row = c.parentElement, all = [...row.children], half = all.length / 2;
+    all[all.indexOf(c) - half].click();
+  });
+
   // ===== Formulários =====
   // Para enviar de verdade, pôr o endereço do serviço de formulários em data-endpoint
   // (ex.: https://formspree.io/f/XXXX). Sem endpoint, mostra só a confirmação (modo demonstração).

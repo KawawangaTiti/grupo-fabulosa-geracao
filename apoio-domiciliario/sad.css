@@ -472,3 +472,39 @@ body:has(.cookie.show) .wa-float{bottom:92px}
   .pchip span{padding:11px 10px;font-size:.8rem;gap:7px;line-height:1.25;height:100%}
   .pchip .ico{width:18px;height:18px}
 }
+
+/* =====================================================================
+   v3 — gémeo do site do grupo (A e B) + limpeza
+   ===================================================================== */
+/* slideshow do hero igual ao site do grupo */
+.hero .slides__dots{right:28px;left:auto;transform:none;bottom:128px}
+.hero__grid .hero__content{padding:120px 0 170px}
+/* sem etiqueta por cima das fotos (é tudo Apoio Domiciliário) */
+.gallery__item::before{display:none!important}
+/* aviso de cookies discreto */
+.cookie{left:20px;right:auto;bottom:20px;max-width:380px;border-radius:16px;border:1px solid var(--line);display:block;padding:16px 18px;font-size:.8rem}
+.cookie p{margin:0 0 12px}
+.cookie .btn{padding:8px 16px;font-size:.8rem}
+body:has(.cookie.show) .wa-float{bottom:22px}
+@media (max-width:760px){
+  .cookie{left:10px;right:10px;bottom:10px;max-width:none;padding:12px 14px;font-size:.76rem}
+  .cookie__actions{flex-direction:row}
+  .hero .slides__dots{right:50%;transform:translateX(50%);bottom:72px}
+  .hero__grid .hero__content{padding:84px 0 150px}
+  body:has(.cookie.show) .wa-float{bottom:120px}
+}
+/* galeria em movimento (Proposta B) */
+.gal-run .faces__row{animation-duration:60s}
+.gal-run .gallery__item{flex:none;width:300px;height:380px;border-radius:24px;box-shadow:var(--shadow)}
+.gal-run .gallery__item:nth-child(even){height:320px;margin-top:30px}
+@media (max-width:760px){.gal-run .gallery__item{width:210px;height:270px}.gal-run .gallery__item:nth-child(even){height:230px}}
+/* Proposta B */
+.prop-b .hero-of__ov{background:linear-gradient(180deg,rgba(0,52,64,.45),rgba(0,52,64,.55))}
+.prop-b .why__ico{background:var(--grad-peach);color:var(--ink)}
+.prop-b .why__ico .ico{width:34px;height:34px}
+.prop-b .news-band{background:var(--grad)}
+.prop-b .news-band__inner{text-align:center}
+.prop-b .footer__brand img{height:110px}
+.prop-b .foot-gallery a{display:block}
+.hero .slides__dots{right:50%;left:auto;transform:translateX(50%)}
+@media (max-width:760px){body:has(.cookie.show) .wa-float{bottom:150px}}

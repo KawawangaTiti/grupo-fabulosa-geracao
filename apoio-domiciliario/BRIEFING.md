@@ -72,6 +72,15 @@ Responsivo · painel de administração · gestão autónoma de fotos/textos/ser
   As páginas interiores são partilhadas pelas duas propostas.
 - Textos das FAQ e dos passos são PROVISÓRIOS — validar com o cliente (ex.: fins de semana/feriados, zonas).
 
+## Versão 3 (09/12/2026) — feedback: "está muito diferente do site do grupo"
+- A e B passam a ser GÉMEAS das Propostas A e B do site do grupo (mesma estrutura, mesmas animações), só com cores/conteúdo do SAD.
+- A: slideshow com legendas, 3 cartões, Quem Somos + Missão/Visão/Valores, carrossel de serviços, Como funciona + Monte o seu plano
+  (o utilizador gostou), faixa de sorrisos em movimento, equipa, galeria com filtros, CTA, contactos com formulário e mapa.
+- B: igual à B do grupo (hero com título por cima da foto, Porquê nós, CTA, galeria em MOVIMENTO, banda de recrutamento, contactos, rodapé com mini-galeria).
+  Sem faixa "ver Proposta A". FAQ passou para Sobre Nós; plano também em Contacte-nos.
+- Fotos: todas reais. "ad-*" = do Apoio Domiciliário; fisioterapia/refeições/estimulação/caminhada = fotos reais de OUTRAS casas do grupo
+  → pedir ao cliente fotos destes serviços feitos em casa.
+
 ## PENDENTE — pedir ao cliente
 1. ~~Logótipo e cores~~ — RECEBIDO 09/12. Pedir versão vetorial (SVG/PDF/AI) para máxima nitidez, se existir.
 2. Link do site **Ofélia Residências Sénior** (referência).

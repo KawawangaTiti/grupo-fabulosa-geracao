@@ -116,7 +116,6 @@ def header(active, home="index.html", light=False, switch=""):
         else:
             items.append(f'<li><a href="{href}" class="{cls}">{label}</a></li>')
     return f"""{switch}
-  <div class="scroll-progress" aria-hidden="true"><i></i></div>
   <div class="topbar{' topbar--light' if light else ''}">
     <div class="container topbar__inner">
       <div class="topbar__contacts">{TEL(C['tel1'])}<span class="sep">·</span>{TEL(C['tel2'])}<span class="sep">·</span><a href="mailto:{C['email']}">{C['email']}</a></div>
@@ -145,18 +144,21 @@ def header(active, home="index.html", light=False, switch=""):
 """
 
 
-def footer():
+FOOT_GAL = '<div class="foot-gallery">' + "".join(f'<a href="galeria.html"><img src="{IMG}{f}-sm.jpg" alt="" loading="lazy" /></a>' for f in ["ad-sala","fg-fisioterapia-1","ad-utente-sorriso","fg-caminhada","ad-carro-logo","fg-maos","ad-tecnica","fg-apoio-refeicao"]) + '</div>'
+
+
+def footer(of=False):
     quick = "".join(f'<a href="{h}">{l}</a>' for h, l, _ in NAV)
     svcs = "".join(f'<a href="servicos.html#{s[0]}">{s[2]}</a>' for s in SERVICOS[:4])
     return f"""
-  <footer class="footer">
+  <footer class="footer{' footer--of' if of else ''}">
     <div class="container footer__inner">
       <div class="footer__brand">
         <img src="assets/sad-logo-circulo.png" alt="Grupo Fabulosa Geração — Apoio Domiciliário" />
         <p>Cuidados de proximidade, no conforto de casa. Conheça também o <a href="../index.html" style="text-decoration:underline">Grupo Fabulosa Geração</a>.</p>
       </div>
       <div class="footer__col"><h4>Navegação</h4>{quick}</div>
-      <div class="footer__col"><h4>Serviços</h4>{svcs}<a href="servicos.html">Todos os serviços →</a></div>
+      <div class="footer__col"><h4>{'Galeria' if of else 'Serviços'}</h4>{FOOT_GAL if of else svcs + '<a href="servicos.html">Todos os serviços →</a>'}</div>
       <div class="footer__col">
         <h4>Contactos</h4>
         <span>{C['morada']}</span>
@@ -225,199 +227,295 @@ HONEYPOT = '<label class="hp" aria-hidden="true">Não preencher<input type="text
 
 # ------------------------------------------------------------------ páginas
 
+FACES = ["ad-utente-sorriso","fg-fisioterapia-1","ad-tecnica","fg-atividade-sorriso","ad-visita","fg-apoio-refeicao","fg-auxiliar-sorriso","fg-caminhada","ss-passeio","fg-maos","ad-sala","fg-atividade-utente"]
+GAL_HOME = [
+    ("ad-sala", "momentos", "Visita ao domicílio", "is-wide"),
+    ("ad-visita", "momentos", "Técnica e utente", "is-tall"),
+    ("fg-fisioterapia-1", "servicos", "Fisioterapia", ""),
+    ("ad-utente-sorriso", "momentos", "Utente a sorrir", ""),
+    ("fg-fisioterapia-2", "servicos", "Fisioterapia ao domicílio", "is-tall"),
+    ("ad-tecnica", "equipa", "Técnica do serviço", ""),
+    ("ad-carrinha-lateral", "institucional", "Viatura do Apoio Domiciliário", "is-wide"),
+    ("fg-atividade-utente", "servicos", "Estimulação e exercício", "is-tall"),
+    ("fg-apoio-refeicao", "servicos", "Apoio na alimentação", ""),
+    ("fg-cuidados", "equipa", "Cuidados de saúde", ""),
+    ("fg-caminhada", "momentos", "Acompanhamento ao exterior", ""),
+    ("ad-carro-logo", "institucional", "Viatura do serviço", ""),
+]
+
+
+def gal_items(fotos):
+    return "".join(f'\n        <button class="gallery__item {cls}" data-cat="{cat}" data-inst="{alt}"><img src="{IMG}{f}-sm.jpg" data-full="{IMG}{f}.jpg" alt="{alt}" loading="lazy" /></button>' for f, cat, alt, cls in fotos)
+
+
+def contact_block(alt="section--alt", h=380):
+    assuntos = ["Pedido de informações", "Pedido de avaliação / orçamento"] + [s[2] for s in SERVICOS] + ["Outro assunto"]
+    opts = "".join(f"<option>{a}</option>" for a in assuntos)
+    return f"""
+  <section class="section {alt}" id="contactos">
+    <div class="container contact">
+      <div class="contact__info">
+        <p class="eyebrow">Contacte-nos</p>
+        <h2 class="section__title">Estamos aqui para ajudar</h2>
+        <p class="section__lead">Fale connosco para esclarecer dúvidas ou pedir uma avaliação em casa, sem compromisso.</p>
+        <ul class="contact__list">
+          <li><strong>Morada</strong>{C['morada']}</li>
+          <li><strong>Telefones</strong>{TEL(C['tel1'])} · {TEL(C['tel2'])} · {TEL(C['tel3'])}</li>
+          <li><strong>Email</strong><a href="mailto:{C['email']}">{C['email']}</a></li>
+          <li><strong>WhatsApp</strong><a href="https://wa.me/{C['whatsapp']}?text={quote(C['wa_msg'])}" target="_blank" rel="noopener">Enviar mensagem →</a></li>
+        </ul>
+      </div>
+      <form class="contact__form" data-sad-form data-endpoint="{C['endpoint_contacto']}" novalidate
+            data-ok-title="Pedido enviado" data-ok-text="Obrigado pelo seu contacto! A nossa equipa irá responder-lhe com a maior brevidade possível.">
+        <input type="hidden" name="_subject" value="Pedido de informação — Apoio Domiciliário" />
+        <label>Nome completo *<input type="text" name="nome" required autocomplete="name" /></label>
+        <label>Email *<input type="email" name="email" required autocomplete="email" /></label>
+        <label>Telefone<input type="tel" name="telefone" autocomplete="tel" /></label>
+        <label>Assunto *<select name="assunto" required><option value="">Selecione</option>{opts}</select></label>
+        <label>Mensagem *<textarea name="mensagem" rows="4" required></textarea></label>
+        {HONEYPOT}
+        <label class="consent"><input type="checkbox" name="consentimento" required /> <span>{CONSENT.format(fim="efeitos de resposta a este pedido")}</span></label>
+        <button type="submit" class="btn btn--primary">Enviar pedido de informação</button>
+      </form>
+    </div>
+    <div class="container">
+      <div class="map">
+        <iframe title="Localização — Apoio Domiciliário" src="https://www.google.com/maps?q={quote(C['mapa'])}&output=embed" width="100%" height="{h}" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>"""
+
+
 def p_index():
+    faces = "".join(f'<figure><img src="{IMG}{f}-sm.jpg" alt="" loading="lazy" /></figure>' for f in FACES)
     return head("Apoio Domiciliário — Grupo Fabulosa Geração | Cuidados no conforto de casa",
                 "Serviço de Apoio Domiciliário do Grupo Fabulosa Geração: estimulação cognitiva, fisioterapia, médico ao domicílio, nutrição, higiene e acompanhamento. Lisboa e Setúbal.",
                 "ad-sala") + header("index.html") + f"""
+  <!-- ===== HERO (igual ao site do grupo: slideshow com legendas) ===== -->
   <section class="hero" id="home">
-    <div class="hero__media slides" data-slides>
-      <img src="{IMG}ad-visita.jpg" alt="Técnica do Apoio Domiciliário em visita a uma utente em sua casa" style="object-position:50% 30%" />
-      <img src="{IMG}ad-sala.jpg" alt="Equipa do Apoio Domiciliário à conversa com uma utente na sala" style="object-position:70% 50%" loading="lazy" />
-      <img src="{IMG}ad-utente-sorriso.jpg" alt="Utente do Apoio Domiciliário a sorrir" style="object-position:60% 30%" loading="lazy" />
+    <div class="hero__media slides" data-slides data-captions>
+      <img src="{IMG}ad-visita.jpg" alt="Técnica do Apoio Domiciliário em visita a uma utente" data-caption="Visita ao domicílio" style="object-position:50% 30%" />
+      <img src="{IMG}fg-fisioterapia-2.jpg" alt="Fisioterapia ao domicílio" data-caption="Fisioterapia" style="object-position:60% 40%" loading="lazy" />
+      <img src="{IMG}ad-sala.jpg" alt="Equipa do Apoio Domiciliário à conversa com uma utente" data-caption="Acompanhamento em casa" style="object-position:70% 50%" loading="lazy" />
+      <img src="{IMG}fg-apoio-refeicao.jpg" alt="Apoio na alimentação" data-caption="Nutrição e refeições" style="object-position:50% 30%" loading="lazy" />
+      <img src="{IMG}ad-utente-sorriso.jpg" alt="Utente do Apoio Domiciliário a sorrir" data-caption="Proximidade" style="object-position:60% 30%" loading="lazy" />
     </div>
     <div class="hero__overlay"></div>
     <div class="container hero__grid">
       <div class="hero__content">
         <span class="hero__eyebrow">Grupo Fabulosa Geração · Apoio Domiciliário</span>
         <h1 class="hero__title">Cuidar de quem mais gosta, <span class="hl">no conforto da sua casa.</span></h1>
-        <p class="hero__sub">Uma equipa de profissionais que leva cuidados de saúde, bem-estar e companhia até casa de cada pessoa.</p>
+        <p class="hero__sub">Cuidados de saúde, bem-estar e companhia em casa de cada pessoa, com a experiência de mais de 12 anos do Grupo Fabulosa Geração.</p>
         <div class="hero__actions">
-          <a href="#plano" class="btn btn--peach">Montar o meu plano</a>
-          <a href="servicos.html" class="btn btn--ghost">Conhecer os serviços</a>
+          <a href="servicos.html" class="btn btn--light">Conheça os nossos serviços</a>
+          <a href="contactos.html" class="btn btn--ghost">Fale connosco</a>
         </div>
       </div>
       {S["hero_card"]()}
     </div>
+    <a href="#blocos" class="hero__scroll" aria-label="Ver mais">&#8595;</a>
   </section>
-  {S["trust"]()}
 
-  <section class="section" id="apresentacao">
-    <div class="container split">
-      <div class="split__media">
-        <img src="{IMG}ad-utente-sorriso.jpg" alt="Utente do serviço a sorrir em casa" loading="lazy" data-parallax style="object-position:center 30%" />
-        <div class="badge"><b data-count="12" data-prefix="+">+12</b><span>anos de experiência do grupo</span></div>
+  <!-- ===== 3 BLOCOS ===== -->
+  <section class="blocks" id="blocos">
+    <div class="container blocks__grid" data-carousel>
+      <a href="sobre.html" class="card">
+        <div class="card__media"><img src="{IMG}ad-sala-sm.jpg" alt="Sobre nós" loading="lazy" /></div>
+        <div class="card__body"><h3 class="card__title">Sobre Nós</h3><p class="card__text">Conheça o serviço e a forma como cuidamos.</p><span class="card__link">Saber mais →</span></div>
+      </a>
+      <a href="servicos.html" class="card">
+        <div class="card__media"><img src="{IMG}fg-fisioterapia-2-sm.jpg" alt="Os nossos serviços" loading="lazy" /></div>
+        <div class="card__body"><h3 class="card__title">Os nossos serviços</h3><p class="card__text">Cuidados de saúde e bem-estar levados até casa.</p><span class="card__link">Saber mais →</span></div>
+      </a>
+      <a href="recrutamento.html" class="card">
+        <div class="card__media"><img src="{IMG}ad-tecnica-sm.jpg" alt="Trabalhe connosco" loading="lazy" style="object-position:center 25%" /></div>
+        <div class="card__body"><h3 class="card__title">Trabalhe connosco</h3><p class="card__text">Faça parte de uma equipa que cuida de pessoas.</p><span class="card__link">Saber mais →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE NÓS ===== -->
+  <section class="section" id="sobre">
+    <div class="container">
+      <div class="split" id="quem-somos">
+        <div class="split__media">
+          <img src="{IMG}ad-visita.jpg" alt="Técnica em visita a uma utente em sua casa" loading="lazy" data-parallax style="object-position:center 30%" />
+          <div class="badge"><b data-count="12" data-prefix="+">+12</b><span>anos a cuidar</span></div>
+        </div>
+        <div class="split__text">
+          <p class="eyebrow">Quem Somos</p>
+          <h2>Ficar em casa, com toda a segurança</h2>
+          <p>O <strong>Apoio Domiciliário do Grupo Fabulosa Geração</strong> presta cuidados personalizados a pessoas idosas e dependentes, sem que tenham de sair do seu ambiente, dos seus hábitos e das suas memórias.</p>
+          <p>Cada plano de cuidados é pensado com a família — da higiene e alimentação à fisioterapia, à estimulação cognitiva e ao acompanhamento médico — com uma equipa especializada e viaturas próprias.</p>
+          <a href="sobre.html" class="btn btn--primary">Saber mais sobre nós</a>
+        </div>
       </div>
-      <div class="split__text">
-        <p class="eyebrow">O Serviço de Apoio Domiciliário</p>
-        <h2>Ficar em casa, com toda a segurança</h2>
-        <p>O <strong>Apoio Domiciliário do Grupo Fabulosa Geração</strong> presta cuidados personalizados a pessoas idosas e dependentes, sem que tenham de sair do seu ambiente, dos seus hábitos e das suas memórias.</p>
-        <p>Cada plano de cuidados é pensado com a família: da higiene e alimentação à fisioterapia, à estimulação cognitiva e ao acompanhamento médico.</p>
-        <ul class="ticks"><li>{ico('check')}Avaliação inicial em casa do utente</li><li>{ico('check')}Equipa multidisciplinar e qualificada</li><li>{ico('check')}Família sempre informada</li></ul>
-        <a href="sobre.html" class="btn btn--primary">Saber mais sobre nós</a>
+      <div class="pillars">
+        <div class="pillar" id="missao"><span class="pillar__kicker">Missão</span><p>Prestar cuidados domiciliários humanos, seguros e de qualidade, promovendo o bem-estar, a autonomia e a dignidade de cada pessoa no seu próprio lar.</p></div>
+        <div class="pillar" id="visao"><span class="pillar__kicker">Visão</span><p>Ser uma referência em apoio domiciliário, reconhecida pela proximidade, pela confiança das famílias e por um cuidado centrado na pessoa.</p></div>
+        <div class="pillar" id="valores"><span class="pillar__kicker">Valores</span><ul class="pillar__values"><li>Humanidade</li><li>Respeito</li><li>Proximidade</li><li>Profissionalismo</li><li>Confiança</li><li>Dignidade</li></ul></div>
       </div>
     </div>
   </section>
 
+  <!-- ===== SERVIÇOS — CARROSSEL ===== -->
   <section class="section section--alt" id="servicos">
     <div class="container">
-      <div class="section__head section__head--split">
-        <div><p class="eyebrow">Serviços</p>
-        <h2 class="section__title">Cuidados à medida de cada pessoa</h2></div>
-        <p class="section__lead">Deslize, use as setas ou deixe avançar sozinho.</p>
+      <div class="section__head">
+        <p class="eyebrow">Serviços</p>
+        <h2 class="section__title">Os nossos serviços</h2>
+        <p class="section__lead">Cuidados à medida de cada pessoa, no conforto de casa. Deslize ou use as setas.</p>
       </div>
       {carousel()}
     </div>
   </section>
+
   {S["steps"]()}
   {S["plano"]()}
 
-  <section class="section" id="equipa">
+  <!-- ===== ROSTOS (faixa animada) ===== -->
+  <section class="faces" aria-label="Os rostos do nosso cuidado">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Proximidade</p>
+        <h2 class="section__title">Cada sorriso é a razão do que fazemos</h2>
+        <p class="section__lead">O dia a dia de quem cuidamos — e de quem cuida.</p>
+      </div>
+    </div>
+    <div class="faces__track"><div class="faces__row">{faces}</div></div>
+  </section>
+
+  <!-- ===== EQUIPA ===== -->
+  <section class="section section--warm" id="equipa">
     <div class="container split split--rev">
       <div class="split__media"><img src="{IMG}ad-tecnica.jpg" alt="Técnica do Apoio Domiciliário" loading="lazy" data-parallax style="object-position:center 25%" /></div>
       <div class="split__text">
         <p class="eyebrow">A nossa equipa</p>
-        <h2>Profissionais que entram em sua casa como família</h2>
-        <p>Técnicos de serviço social, enfermeiros, fisioterapeutas, nutricionistas e ajudantes familiares com formação em geriatria — escolhidos pela competência e pela forma como cuidam.</p>
-        <p class="team-quote">“O nosso trabalho é que cada pessoa se sinta segura, acompanhada e respeitada em sua casa.”</p>
+        <h2>Pessoas que cuidam de pessoas</h2>
+        <p>Enfermeiros, fisioterapeutas, nutricionistas, técnicos de serviço social e ajudantes familiares com formação em geriatria, que fazem da dedicação uma missão diária.</p>
+        <p>É a nossa equipa que transforma cuidado em confiança — em casa de cada pessoa.</p>
         <a href="recrutamento.html" class="btn btn--primary">Faça parte da equipa</a>
       </div>
     </div>
   </section>
 
-  <section class="section section--alt" id="galeria">
+  <!-- ===== GALERIA ===== -->
+  <section class="section" id="galeria">
     <div class="container">
-      <div class="section__head section__head--split">
-        <div><p class="eyebrow">Galeria</p><h2 class="section__title">O nosso dia a dia</h2></div>
-        <a href="galeria.html" class="btn btn--outline-ink">Ver toda a galeria →</a>
+      <div class="section__head">
+        <p class="eyebrow">Galeria</p>
+        <h2 class="section__title">O nosso dia a dia</h2>
+        <p class="section__lead">Momentos reais de proximidade e cuidado. Clique numa imagem para ampliar.</p>
       </div>
-      <div class="gallery" id="gallery">
-        <button class="gallery__item is-wide" data-inst="Apoio Domiciliário"><img src="{IMG}ad-sala-sm.jpg" data-full="{IMG}ad-sala.jpg" alt="Visita ao domicílio" loading="lazy" /></button>
-        <button class="gallery__item is-tall" data-inst="Apoio Domiciliário"><img src="{IMG}ad-visita-sm.jpg" data-full="{IMG}ad-visita.jpg" alt="Técnica e utente" loading="lazy" /></button>
-        <button class="gallery__item" data-inst="Apoio Domiciliário"><img src="{IMG}fg-fisioterapia-1-sm.jpg" data-full="{IMG}fg-fisioterapia-1.jpg" alt="Fisioterapia" loading="lazy" /></button>
-        <button class="gallery__item" data-inst="Apoio Domiciliário"><img src="{IMG}ad-carrinha-lateral-sm.jpg" data-full="{IMG}ad-carrinha-lateral.jpg" alt="Viatura do Apoio Domiciliário" loading="lazy" /></button>
+      <div class="gallery-filters" data-filter-group="cat" role="group" aria-label="Filtrar por tema">
+        <span class="gfilter-label">Por tema</span>
+        <button class="gfilter is-active" data-filter="all">Todos</button>
+        <button class="gfilter" data-filter="servicos">Serviços</button>
+        <button class="gfilter" data-filter="equipa">Equipa</button>
+        <button class="gfilter" data-filter="momentos">Momentos</button>
+        <button class="gfilter" data-filter="institucional">Institucional</button>
       </div>
+      <div class="gallery" id="gallery">{gal_items(GAL_HOME)}
+      </div>
+      <p class="gallery-empty" id="galleryEmpty" hidden>Ainda não há fotos neste tema.</p>
     </div>
   </section>
-  {S["faq"]()}
-""" + CTA + f"""
-  <div class="container umbrella">
-    <img src="../assets/logo/fabulosa-geracao-simbolo.png" alt="Grupo Fabulosa Geração" />
-    <span>O Apoio Domiciliário é uma das respostas do <a href="../index.html">Grupo Fabulosa Geração</a>, junto com as nossas residências sénior, há mais de 12 anos a cuidar na região de Lisboa e Setúbal.</span>
-  </div>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>Precisa de apoio para um familiar?</h2>
+      <p>Fale connosco sem compromisso. Avaliamos as necessidades em casa e propomos um plano de cuidados à medida.</p>
+      <a href="contactos.html" class="btn btn--light">Pedir informações</a>
+    </div>
+  </section>
+  {contact_block()}
 """ + footer()
 
 
 def p_opcao_b():
-    switch = '<div class="switch">Proposta B · visual claro e arejado, inspirado na Ofélia — <a href="index.html">ver Proposta A ›</a></div>'
-    why = [("home", "Em sua casa", "Cuidados no ambiente que a pessoa conhece, com os seus hábitos, objetos e memórias."),
-           ("team", "Equipa especializada", "Enfermagem, fisioterapia, nutrição, serviço social e ajudantes com formação em geriatria."),
-           ("shield", "A confiança de um grupo", "Mais de 12 anos de experiência do Grupo Fabulosa Geração a cuidar de pessoas.")]
-    why_html = "".join(f'<div class="why-b__item"><span>{ico(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i, t, d in why)
-    strip = ["ad-sala", "fg-fisioterapia-2", "ad-utente-sorriso", "fg-caminhada", "ad-visita", "fg-apoio-refeicao"]
-    strip_html = "".join(f'<button class="gallery__item" data-inst="Apoio Domiciliário"><img src="{IMG}{f}-sm.jpg" data-full="{IMG}{f}.jpg" alt="Apoio Domiciliário" loading="lazy" /></button>' for f in strip)
-    return head("Apoio Domiciliário — Grupo Fabulosa Geração | Proposta B",
-                "Serviço de Apoio Domiciliário do Grupo Fabulosa Geração — cuidados no conforto de casa.", "ad-visita").replace("<body>", '<body class="theme-b">') + header("opcao-b.html", home="opcao-b.html", light=True, switch=switch) + f"""
-  <section class="hb" id="home">
-    <div class="container hb__grid">
-      <div class="hb__text">
-        <span class="hb__tag">{ico('home')} Apoio Domiciliário · Lisboa e Setúbal</span>
-        <h1>O cuidado de que precisa, <em>no conforto de casa.</em></h1>
-        <p>Profissionais de saúde e bem-estar que vão até casa de quem mais gosta — com a experiência e a confiança do Grupo Fabulosa Geração.</p>
-        <div class="hb__actions">
-          <a href="#plano" class="btn btn--primary">Montar o meu plano</a>
-          <a href="tel:{C['tel2'][1]}" class="btn btn--outline-ink">{ico('phone','ico ico--sm')} {C['tel2'][0]}</a>
-        </div>
-        <ul class="hb__trust"><li>{ico('check')}Avaliação em casa</li><li>{ico('check')}Plano à medida</li><li>{ico('check')}Equipa qualificada</li></ul>
-      </div>
-      <div class="hb__media">
-        <div class="hb__blob" aria-hidden="true"></div>
-        <div class="hb__img slides" data-slides>
-          <img src="{IMG}ad-visita.jpg" alt="Técnica do Apoio Domiciliário em visita a uma utente" style="object-position:45% 30%" />
-          <img src="{IMG}ad-utente-sorriso.jpg" alt="Utente a sorrir em casa" style="object-position:60% 30%" loading="lazy" />
-          <img src="{IMG}fg-fisioterapia-2.jpg" alt="Fisioterapia ao domicílio" style="object-position:50% 40%" loading="lazy" />
-        </div>
-        <div class="hb__badge hb__badge--1"><b data-count="12" data-prefix="+">+12</b><span>anos a cuidar</span></div>
-        <div class="hb__badge hb__badge--2"><i>{ico('companhia')}</i><span>Cuidar como<br />em família</span></div>
+    why = [("home", "Em sua casa", "Cuidados no ambiente que a pessoa conhece, com os seus hábitos e as suas memórias."),
+           ("team", "Equipa especializada", "Enfermagem, fisioterapia, nutrição e geriatria dedicadas a cada utente."),
+           ("shield", "A confiança de um grupo", "Mais de 12 anos de experiência do Grupo Fabulosa Geração.")]
+    why_html = "".join(f'<div class="why__item"><div class="why__ico">{ico(i)}</div><h3>{t}</h3><p>{d}</p></div>' for i, t, d in why)
+    fotos = ["ad-sala", "fg-fisioterapia-2", "ad-utente-sorriso", "fg-caminhada", "ad-visita", "fg-apoio-refeicao", "ad-tecnica", "fg-maos", "fg-atividade-utente", "ad-carrinha-lateral"]
+    run = "".join(f'<button class="gallery__item" data-inst="Apoio Domiciliário"><img src="{IMG}{f}-sm.jpg" data-full="{IMG}{f}.jpg" alt="Apoio Domiciliário" loading="lazy" /></button>' for f in fotos)
+    h = head("Apoio Domiciliário — Grupo Fabulosa Geração", "Serviço de Apoio Domiciliário do Grupo Fabulosa Geração — cuidados no conforto de casa.", "ad-visita")
+    h = h.replace('<link rel="stylesheet" href="sad.css" />', '<link rel="stylesheet" href="../opcao-b/styles-b.css" />\n  <link rel="stylesheet" href="sad.css" />').replace("<body>", '<body class="prop-b">')
+    return h + header("opcao-b.html", home="opcao-b.html", light=True) + f"""
+  <!-- HERO estilo Ofélia: imagem grande + título centrado (igual à Proposta B do grupo) -->
+  <section class="hero-of" id="home">
+    <div class="hero-of__media slides" data-slides>
+      <img src="{IMG}ad-visita.jpg" alt="Visita do Apoio Domiciliário" style="object-position:50% 30%" />
+      <img src="{IMG}ad-sala.jpg" alt="Equipa em casa de uma utente" loading="lazy" />
+      <img src="{IMG}fg-fisioterapia-2.jpg" alt="Fisioterapia ao domicílio" loading="lazy" />
+      <img src="{IMG}ad-utente-sorriso.jpg" alt="Utente a sorrir" loading="lazy" />
+    </div>
+    <div class="hero-of__ov"></div>
+    <div class="hero-of__inner">
+      <h1 class="hero-of__title">Apoio Domiciliário</h1>
+      <p class="hero-of__sub">Grupo Fabulosa Geração</p>
+      <div class="hero-of__actions">
+        <a href="contactos.html" class="btn btn--light">Pedir avaliação</a>
+        <a href="#servicos" class="btn btn--ghost">Os nossos serviços</a>
       </div>
     </div>
   </section>
 
-  <section class="sbar">
-    <div class="container sbar__grid">
-      <div><b data-count="12" data-prefix="+">+12</b><span>anos de experiência do grupo</span></div>
-      <div><b data-count="6">6</b><span>áreas de cuidado</span></div>
-      <div><b>7/7</b><span>dias da semana</span></div>
-      <div><b>100%</b><span>planos personalizados</span></div>
-    </div>
-  </section>
-
+  <!-- SERVIÇOS — carrossel -->
   <section class="section" id="servicos">
     <div class="container">
       <div class="section__head section__head--center">
-        <p class="eyebrow">Os nossos serviços</p>
-        <h2 class="section__title">Tudo o que precisa, sem sair de casa</h2>
+        <p class="eyebrow">Serviços</p>
+        <h2 class="section__title">Respostas pensadas para cada necessidade</h2>
       </div>
-      {carousel(variant="svc-car--focus")}
+      {carousel()}
     </div>
   </section>
 
+  <!-- PORQUÊ NÓS -->
   <section class="section section--alt" id="sobre">
     <div class="container">
       <div class="section__head section__head--center">
-        <p class="eyebrow">Porquê nós</p>
-        <h2 class="section__title">Proximidade, confiança e cuidado</h2>
+        <p class="eyebrow">Sobre Nós</p>
+        <h2 class="section__title">Porquê o nosso Apoio Domiciliário</h2>
       </div>
-      <div class="why-b">{why_html}</div>
+      <div class="why">{why_html}</div>
     </div>
   </section>
-  {S["steps"]()}
-  {S["plano"]()}
 
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>Peça uma avaliação em casa</h2>
+      <p>Visitamos o utente, conhecemos as suas necessidades e propomos um plano de cuidados à medida.</p>
+      <a href="contactos.html" class="btn btn--light">Pedir avaliação</a>
+    </div>
+  </section>
+
+  <!-- GALERIA — faixa em movimento -->
   <section class="section" id="galeria">
     <div class="container">
-      <div class="section__head section__head--split">
-        <div><p class="eyebrow">Galeria</p><h2 class="section__title">Momentos de proximidade</h2></div>
-        <a href="galeria.html" class="btn btn--outline-ink">Ver galeria completa →</a>
-      </div>
-    </div>
-    <div class="strip-b" id="gallery">{strip_html}</div>
-  </section>
-
-  <section class="rec-b">
-    <div class="container rec-b__grid">
-      <div class="rec-b__img"><img src="{IMG}ad-tecnica.jpg" alt="Técnica do Apoio Domiciliário" loading="lazy" style="object-position:center 25%" /></div>
-      <div class="rec-b__text">
-        <p class="eyebrow">Recrutamento</p>
-        <h2>Faça parte da nossa equipa</h2>
-        <p>Procuramos pessoas com vocação para cuidar. Envie-nos o seu CV — formação contínua, equipa próxima e um grupo sólido.</p>
-        <a href="recrutamento.html" class="btn btn--peach">Candidatar-me</a>
-      </div>
-    </div>
-  </section>
-  {S["faq"]("section--alt")}
-
-  <section class="section" id="contactos">
-    <div class="container">
       <div class="section__head section__head--center">
-        <p class="eyebrow">Contacte-nos</p>
-        <h2 class="section__title">Estamos aqui para ajudar</h2>
-        <p class="section__lead">Escolha a forma mais simples para si.</p>
+        <p class="eyebrow">Galeria</p>
+        <h2 class="section__title">Momentos do nosso dia a dia</h2>
+        <p class="section__lead">Passe o rato para parar. Clique numa imagem para ampliar.</p>
       </div>
-      {S["contact_cards"]()}
-      <p style="text-align:center;margin-top:34px"><a href="contactos.html" class="btn btn--primary">Enviar pedido de informação</a></p>
+    </div>
+    <div class="faces__track gal-run"><div class="faces__row" id="gallery">{run}</div></div>
+    <p style="text-align:center;margin-top:10px"><a href="galeria.html" class="btn btn--outline-ink">Ver galeria completa</a></p>
+  </section>
+
+  <!-- RECRUTAMENTO (banda) -->
+  <section class="news-band">
+    <div class="container news-band__inner">
+      <h2>Faça parte da nossa equipa</h2>
+      <p>Procuramos pessoas com vocação para cuidar. Envie-nos o seu CV e venha trabalhar connosco.</p>
+      <a href="recrutamento.html" class="btn btn--light">Candidatar-me</a>
     </div>
   </section>
-""" + footer()
+  {contact_block("", 360)}
+""" + footer(of=True)
 
 
 def p_sobre():
@@ -478,6 +576,7 @@ def p_sobre():
       </div>
     </div>
   </section>
+  {S["faq"]("section--alt")}
 """ + CTA + footer()
 
 
@@ -611,7 +710,6 @@ def p_contactos():
     return head("Contacte-nos — Apoio Domiciliário | Grupo Fabulosa Geração", "Contactos, morada e formulário de pedido de informação do Serviço de Apoio Domiciliário — Grupo Fabulosa Geração.", "ad-carrinha-lateral") + header("contactos.html") + page_hero(
         "Contacte-nos", "Estamos aqui para ajudar", "Fale connosco para esclarecer dúvidas ou pedir uma avaliação sem compromisso.", "ad-carro-logo", "center 45%") + f"""
   <section class="section section--alt" id="contactos">
-    <div class="container" style="margin-bottom:56px">{S["contact_cards"]()}</div>
     <div class="container contact">
       <div class="contact__info">
         <p class="eyebrow">Contactos</p>
@@ -645,6 +743,7 @@ def p_contactos():
       </div>
     </div>
   </section>
+  {S["plano"]("")}
   <script>
     // pré-selecionar o assunto vindo de "Pedir informações" num serviço
     (function(){{var q=new URLSearchParams(location.search),a=q.get("assunto"),pl=q.get("plano"),s=document.getElementById("assunto"),m=document.querySelector("textarea[name=mensagem]");if(pl){{a="Pedido de avaliação / orçamento";if(m)m.value=pl;}}if(a&&s){{[].forEach.call(s.options,function(o){{if(o.text===a)s.value=a;}});}}}})();

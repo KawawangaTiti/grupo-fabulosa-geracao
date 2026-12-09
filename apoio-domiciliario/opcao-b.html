@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apoio Domiciliário — Grupo Fabulosa Geração | Proposta B</title>
+  <title>Apoio Domiciliário — Grupo Fabulosa Geração</title>
   <meta name="description" content="Serviço de Apoio Domiciliário do Grupo Fabulosa Geração — cuidados no conforto de casa." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Apoio Domiciliário — Grupo Fabulosa Geração | Proposta B" />
+  <meta property="og:title" content="Apoio Domiciliário — Grupo Fabulosa Geração" />
   <meta property="og:description" content="Serviço de Apoio Domiciliário do Grupo Fabulosa Geração — cuidados no conforto de casa." />
   <meta property="og:image" content="https://kawawangatiti.github.io/grupo-fabulosa-geracao/assets/img/real/ad-visita.jpg" />
   <meta property="og:locale" content="pt_PT" />
@@ -16,11 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../opcao-b/styles-b.css" />
   <link rel="stylesheet" href="sad.css" />
 </head>
-<body class="theme-b">
-<div class="switch">Proposta B · visual claro e arejado, inspirado na Ofélia — <a href="index.html">ver Proposta A ›</a></div>
-  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+<body class="prop-b">
+
   <div class="topbar topbar--light">
     <div class="container topbar__inner">
       <div class="topbar__contacts"><a href="tel:+351213529212">213 529 212</a><span class="sep">·</span><a href="tel:+351936054233">936 054 233</a><span class="sep">·</span><a href="mailto:fabulosageracao@gfg.pt">fabulosageracao@gfg.pt</a></div>
@@ -47,48 +47,34 @@
     </div>
   </header>
 
-  <section class="hb" id="home">
-    <div class="container hb__grid">
-      <div class="hb__text">
-        <span class="hb__tag"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg> Apoio Domiciliário · Lisboa e Setúbal</span>
-        <h1>O cuidado de que precisa, <em>no conforto de casa.</em></h1>
-        <p>Profissionais de saúde e bem-estar que vão até casa de quem mais gosta — com a experiência e a confiança do Grupo Fabulosa Geração.</p>
-        <div class="hb__actions">
-          <a href="#plano" class="btn btn--primary">Montar o meu plano</a>
-          <a href="tel:+351936054233" class="btn btn--outline-ink"><svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg> 936 054 233</a>
-        </div>
-        <ul class="hb__trust"><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Avaliação em casa</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Plano à medida</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Equipa qualificada</li></ul>
-      </div>
-      <div class="hb__media">
-        <div class="hb__blob" aria-hidden="true"></div>
-        <div class="hb__img slides" data-slides>
-          <img src="../assets/img/real/ad-visita.jpg" alt="Técnica do Apoio Domiciliário em visita a uma utente" style="object-position:45% 30%" />
-          <img src="../assets/img/real/ad-utente-sorriso.jpg" alt="Utente a sorrir em casa" style="object-position:60% 30%" loading="lazy" />
-          <img src="../assets/img/real/fg-fisioterapia-2.jpg" alt="Fisioterapia ao domicílio" style="object-position:50% 40%" loading="lazy" />
-        </div>
-        <div class="hb__badge hb__badge--1"><b data-count="12" data-prefix="+">+12</b><span>anos a cuidar</span></div>
-        <div class="hb__badge hb__badge--2"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><span>Cuidar como<br />em família</span></div>
+  <!-- HERO estilo Ofélia: imagem grande + título centrado (igual à Proposta B do grupo) -->
+  <section class="hero-of" id="home">
+    <div class="hero-of__media slides" data-slides>
+      <img src="../assets/img/real/ad-visita.jpg" alt="Visita do Apoio Domiciliário" style="object-position:50% 30%" />
+      <img src="../assets/img/real/ad-sala.jpg" alt="Equipa em casa de uma utente" loading="lazy" />
+      <img src="../assets/img/real/fg-fisioterapia-2.jpg" alt="Fisioterapia ao domicílio" loading="lazy" />
+      <img src="../assets/img/real/ad-utente-sorriso.jpg" alt="Utente a sorrir" loading="lazy" />
+    </div>
+    <div class="hero-of__ov"></div>
+    <div class="hero-of__inner">
+      <h1 class="hero-of__title">Apoio Domiciliário</h1>
+      <p class="hero-of__sub">Grupo Fabulosa Geração</p>
+      <div class="hero-of__actions">
+        <a href="contactos.html" class="btn btn--light">Pedir avaliação</a>
+        <a href="#servicos" class="btn btn--ghost">Os nossos serviços</a>
       </div>
     </div>
   </section>
 
-  <section class="sbar">
-    <div class="container sbar__grid">
-      <div><b data-count="12" data-prefix="+">+12</b><span>anos de experiência do grupo</span></div>
-      <div><b data-count="6">6</b><span>áreas de cuidado</span></div>
-      <div><b>7/7</b><span>dias da semana</span></div>
-      <div><b>100%</b><span>planos personalizados</span></div>
-    </div>
-  </section>
-
+  <!-- SERVIÇOS — carrossel -->
   <section class="section" id="servicos">
     <div class="container">
       <div class="section__head section__head--center">
-        <p class="eyebrow">Os nossos serviços</p>
-        <h2 class="section__title">Tudo o que precisa, sem sair de casa</h2>
+        <p class="eyebrow">Serviços</p>
+        <h2 class="section__title">Respostas pensadas para cada necessidade</h2>
       </div>
       
-      <div class="svc-car svc-car--focus" data-svc-car data-autoplay="6000">
+      <div class="svc-car " data-svc-car data-autoplay="6000">
         <button class="svc-car__btn svc-car__side svc-car__side--prev" data-prev aria-label="Serviço anterior">&#8249;</button>
         <div class="svc-car__track" aria-label="Serviços">
           <article class="svc-slide">
@@ -126,103 +112,89 @@
     </div>
   </section>
 
+  <!-- PORQUÊ NÓS -->
   <section class="section section--alt" id="sobre">
     <div class="container">
       <div class="section__head section__head--center">
-        <p class="eyebrow">Porquê nós</p>
-        <h2 class="section__title">Proximidade, confiança e cuidado</h2>
+        <p class="eyebrow">Sobre Nós</p>
+        <h2 class="section__title">Porquê o nosso Apoio Domiciliário</h2>
       </div>
-      <div class="why-b"><div class="why-b__item"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><h3>Em sua casa</h3><p>Cuidados no ambiente que a pessoa conhece, com os seus hábitos, objetos e memórias.</p></div><div class="why-b__item"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5"/></svg></span><h3>Equipa especializada</h3><p>Enfermagem, fisioterapia, nutrição, serviço social e ajudantes com formação em geriatria.</p></div><div class="why-b__item"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>A confiança de um grupo</h3><p>Mais de 12 anos de experiência do Grupo Fabulosa Geração a cuidar de pessoas.</p></div></div>
-    </div>
-  </section>
-  
-  <section class="section " id="como-funciona">
-    <div class="container">
-      <div class="section__head section__head--center">
-        <p class="eyebrow">Como funciona</p>
-        <h2 class="section__title">Começar é simples</h2>
-        <p class="section__lead">Quatro passos para ter o apoio certo em casa, com tranquilidade.</p>
-      </div>
-      <ol class="steps" data-animate><li class="step"><span class="step__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="step__n">01</span><h3>Contacto</h3><p>Ligue, envie mensagem ou monte o seu plano aqui no site.</p></li><li class="step"><span class="step__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="step__n">02</span><h3>Avaliação em casa</h3><p>Visitamos o utente para conhecer a pessoa, a casa e as necessidades.</p></li><li class="step"><span class="step__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="step__n">03</span><h3>Plano à medida</h3><p>Definimos com a família os serviços, horários e frequência.</p></li><li class="step"><span class="step__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="step__n">04</span><h3>Acompanhamento</h3><p>Cuidamos todos os dias e mantemos a família sempre informada.</p></li></ol>
-    </div>
-  </section>
-  
-  <section class="section section--warm" id="plano">
-    <div class="container plan" data-plan data-wa="351936054233">
-      <div class="plan__form">
-        <p class="eyebrow">Plano de cuidados</p>
-        <h2 class="section__title">Monte o plano de que precisa</h2>
-        <p class="section__lead">Escolha as opções e envie-nos o pedido — preparamos uma proposta à medida, sem compromisso.</p>
-        <fieldset><legend><i>1</i> Para quem é o apoio?</legend><div class="ppills"><label class="ppill"><input type="radio" name="quem" value="Para mim" /><span>Para mim</span></label><label class="ppill"><input type="radio" name="quem" value="Para o meu pai / mãe" /><span>Para o meu pai / mãe</span></label><label class="ppill"><input type="radio" name="quem" value="Para outro familiar" /><span>Para outro familiar</span></label></div></fieldset>
-        <fieldset><legend><i>2</i> De que apoio precisa? <small>(pode escolher vários)</small></legend><div class="pchips"><label class="pchip"><input type="checkbox" name="apoio" value="Estimulação Cognitiva" /><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5A3 3 0 0 0 6.6 6 3 3 0 0 0 4.5 9a3 3 0 0 0 .6 4.6A3 3 0 0 0 7.5 18a2.5 2.5 0 0 0 4.5 1.5V5a2.5 2.5 0 0 0-2.5-1.5z"/><path d="M14.5 3.5A3 3 0 0 1 17.4 6a3 3 0 0 1 2.1 3 3 3 0 0 1-.6 4.6A3 3 0 0 1 16.5 18a2.5 2.5 0 0 1-4.5 1.5"/></svg>Estimulação Cognitiva</span></label><label class="pchip"><input type="checkbox" name="apoio" value="Fisioterapia" /><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-7 3 2v5"/><path d="M6 11l3-3h4l3 4 3 1"/><path d="M10 14l1-6"/></svg>Fisioterapia</span></label><label class="pchip"><input type="checkbox" name="apoio" value="Médico ao Domicílio" /><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10" r="2"/></svg>Médico ao Domicílio</span></label><label class="pchip"><input type="checkbox" name="apoio" value="Nutrição" /><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2.5-1.8-8-1.5-8 4.5C4 16 7 21 10 21c1 0 1.4-.5 2-.5s1 .5 2 .5c3 0 6-5 6-9.5C20 5.5 14.5 5.2 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg>Nutrição</span></label><label class="pchip"><input type="checkbox" name="apoio" value="Higiene e Conforto" /><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg>Higiene e Conforto</span></label><label class="pchip"><input type="checkbox" name="apoio" value="Acompanhamento ao Exterior" /><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h14v-4l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/></svg>Acompanhamento ao Exterior</span></label><label class="pchip"><input type="checkbox" name="apoio" value="Administração de medicação" /><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.5l5 7"/></svg>Administração de medicação</span></label><label class="pchip"><input type="checkbox" name="apoio" value="Companhia e convívio" /><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Companhia e convívio</span></label></div></fieldset>
-        <fieldset><legend><i>3</i> Com que frequência?</legend><div class="ppills"><label class="ppill"><input type="radio" name="freq" value="Algumas vezes por semana" /><span>Algumas vezes por semana</span></label><label class="ppill"><input type="radio" name="freq" value="Todos os dias" /><span>Todos os dias</span></label><label class="ppill"><input type="radio" name="freq" value="Várias vezes por dia" /><span>Várias vezes por dia</span></label><label class="ppill"><input type="radio" name="freq" value="Ainda não sei" /><span>Ainda não sei</span></label></div></fieldset>
-      </div>
-      <aside class="plan__sum" aria-live="polite">
-        <div class="plan__sum-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><div><b>O seu plano</b><small data-plan-step>0 de 3 passos</small></div></div>
-        <div class="plan__meter"><i data-plan-meter></i></div>
-        <p class="plan__who" data-plan-who>—</p>
-        <ul class="plan__list" data-plan-list><li class="is-empty">Escolha pelo menos um apoio.</li></ul>
-        <p class="plan__freq" data-plan-freq></p>
-        <a class="btn btn--primary plan__go is-off" data-plan-go href="contactos.html">Pedir proposta <svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn--wa plan__go is-off" data-plan-wa href="#" target="_blank" rel="noopener"><svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg> Enviar por WhatsApp</a>
-      </aside>
+      <div class="why"><div class="why__item"><div class="why__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></div><h3>Em sua casa</h3><p>Cuidados no ambiente que a pessoa conhece, com os seus hábitos e as suas memórias.</p></div><div class="why__item"><div class="why__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5"/></svg></div><h3>Equipa especializada</h3><p>Enfermagem, fisioterapia, nutrição e geriatria dedicadas a cada utente.</p></div><div class="why__item"><div class="why__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>A confiança de um grupo</h3><p>Mais de 12 anos de experiência do Grupo Fabulosa Geração.</p></div></div>
     </div>
   </section>
 
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>Peça uma avaliação em casa</h2>
+      <p>Visitamos o utente, conhecemos as suas necessidades e propomos um plano de cuidados à medida.</p>
+      <a href="contactos.html" class="btn btn--light">Pedir avaliação</a>
+    </div>
+  </section>
+
+  <!-- GALERIA — faixa em movimento -->
   <section class="section" id="galeria">
     <div class="container">
-      <div class="section__head section__head--split">
-        <div><p class="eyebrow">Galeria</p><h2 class="section__title">Momentos de proximidade</h2></div>
-        <a href="galeria.html" class="btn btn--outline-ink">Ver galeria completa →</a>
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Galeria</p>
+        <h2 class="section__title">Momentos do nosso dia a dia</h2>
+        <p class="section__lead">Passe o rato para parar. Clique numa imagem para ampliar.</p>
       </div>
     </div>
-    <div class="strip-b" id="gallery"><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/ad-sala-sm.jpg" data-full="../assets/img/real/ad-sala.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/fg-fisioterapia-2-sm.jpg" data-full="../assets/img/real/fg-fisioterapia-2.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/ad-utente-sorriso-sm.jpg" data-full="../assets/img/real/ad-utente-sorriso.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/fg-caminhada-sm.jpg" data-full="../assets/img/real/fg-caminhada.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/ad-visita-sm.jpg" data-full="../assets/img/real/ad-visita.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/fg-apoio-refeicao-sm.jpg" data-full="../assets/img/real/fg-apoio-refeicao.jpg" alt="Apoio Domiciliário" loading="lazy" /></button></div>
+    <div class="faces__track gal-run"><div class="faces__row" id="gallery"><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/ad-sala-sm.jpg" data-full="../assets/img/real/ad-sala.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/fg-fisioterapia-2-sm.jpg" data-full="../assets/img/real/fg-fisioterapia-2.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/ad-utente-sorriso-sm.jpg" data-full="../assets/img/real/ad-utente-sorriso.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/fg-caminhada-sm.jpg" data-full="../assets/img/real/fg-caminhada.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/ad-visita-sm.jpg" data-full="../assets/img/real/ad-visita.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/fg-apoio-refeicao-sm.jpg" data-full="../assets/img/real/fg-apoio-refeicao.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/ad-tecnica-sm.jpg" data-full="../assets/img/real/ad-tecnica.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/fg-maos-sm.jpg" data-full="../assets/img/real/fg-maos.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/fg-atividade-utente-sm.jpg" data-full="../assets/img/real/fg-atividade-utente.jpg" alt="Apoio Domiciliário" loading="lazy" /></button><button class="gallery__item" data-inst="Apoio Domiciliário"><img src="../assets/img/real/ad-carrinha-lateral-sm.jpg" data-full="../assets/img/real/ad-carrinha-lateral.jpg" alt="Apoio Domiciliário" loading="lazy" /></button></div></div>
+    <p style="text-align:center;margin-top:10px"><a href="galeria.html" class="btn btn--outline-ink">Ver galeria completa</a></p>
   </section>
 
-  <section class="rec-b">
-    <div class="container rec-b__grid">
-      <div class="rec-b__img"><img src="../assets/img/real/ad-tecnica.jpg" alt="Técnica do Apoio Domiciliário" loading="lazy" style="object-position:center 25%" /></div>
-      <div class="rec-b__text">
-        <p class="eyebrow">Recrutamento</p>
-        <h2>Faça parte da nossa equipa</h2>
-        <p>Procuramos pessoas com vocação para cuidar. Envie-nos o seu CV — formação contínua, equipa próxima e um grupo sólido.</p>
-        <a href="recrutamento.html" class="btn btn--peach">Candidatar-me</a>
-      </div>
+  <!-- RECRUTAMENTO (banda) -->
+  <section class="news-band">
+    <div class="container news-band__inner">
+      <h2>Faça parte da nossa equipa</h2>
+      <p>Procuramos pessoas com vocação para cuidar. Envie-nos o seu CV e venha trabalhar connosco.</p>
+      <a href="recrutamento.html" class="btn btn--light">Candidatar-me</a>
     </div>
   </section>
   
-  <section class="section section--alt" id="faq">
-    <div class="container faq">
-      <div class="faq__head">
-        <p class="eyebrow">Perguntas frequentes</p>
-        <h2 class="section__title">Tem dúvidas? Respondemos.</h2>
-        <p class="section__lead">Se não encontrar aqui a resposta, fale connosco.</p>
-        <a href="contactos.html" class="btn btn--outline-ink">Fazer uma pergunta</a>
-      </div>
-      <div class="faq__list"><details class="faq__item"><summary>Em que zonas prestam o serviço?<i></i></summary><p>Prestamos apoio domiciliário na região de Lisboa e Setúbal. Fale connosco para confirmar a sua zona.</p></details><details class="faq__item"><summary>Como é feita a avaliação inicial?<i></i></summary><p>Depois do primeiro contacto, um técnico visita o utente em casa para conhecer as suas necessidades, hábitos e rotinas. Com base nessa avaliação, propomos um plano de cuidados.</p></details><details class="faq__item"><summary>Quanto custa o serviço?<i></i></summary><p>O valor depende dos serviços escolhidos e da frequência. Após a avaliação, enviamos uma proposta clara e personalizada.</p></details><details class="faq__item"><summary>O serviço funciona aos fins de semana e feriados?<i></i></summary><p>Sim, o plano pode incluir fins de semana e feriados, de acordo com as necessidades do utente.</p></details><details class="faq__item"><summary>Posso alterar o plano mais tarde?<i></i></summary><p>Sempre. O plano é revisto com a família e ajustado sempre que as necessidades do utente mudam.</p></details><details class="faq__item"><summary>Os profissionais têm formação?<i></i></summary><p>Sim. A equipa é composta por profissionais qualificados — enfermeiros, fisioterapeutas, nutricionistas, técnicos de serviço social e ajudantes familiares com formação em geriatria.</p></details></div>
-    </div>
-  </section>
-
-  <section class="section" id="contactos">
-    <div class="container">
-      <div class="section__head section__head--center">
+  <section class="section " id="contactos">
+    <div class="container contact">
+      <div class="contact__info">
         <p class="eyebrow">Contacte-nos</p>
         <h2 class="section__title">Estamos aqui para ajudar</h2>
-        <p class="section__lead">Escolha a forma mais simples para si.</p>
+        <p class="section__lead">Fale connosco para esclarecer dúvidas ou pedir uma avaliação em casa, sem compromisso.</p>
+        <ul class="contact__list">
+          <li><strong>Morada</strong>Rua Alves Torgo, nº 14 – r/c Dto.<br />1000-033 Lisboa</li>
+          <li><strong>Telefones</strong><a href="tel:+351213529212">213 529 212</a> · <a href="tel:+351936054233">936 054 233</a> · <a href="tel:+351930611906">930 611 906</a></li>
+          <li><strong>Email</strong><a href="mailto:fabulosageracao@gfg.pt">fabulosageracao@gfg.pt</a></li>
+          <li><strong>WhatsApp</strong><a href="https://wa.me/351936054233?text=Ol%C3%A1%2C%20gostaria%20de%20obter%20informa%C3%A7%C3%B5es%20sobre%20o%20Servi%C3%A7o%20de%20Apoio%20Domicili%C3%A1rio." target="_blank" rel="noopener">Enviar mensagem →</a></li>
+        </ul>
       </div>
-      <div class="ccards"><a class="ccard" href="tel:+351936054233"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></span><b>Ligue-nos</b><small>213 529 212 · 936 054 233</small></a><a class="ccard" href="https://wa.me/351936054233?text=Ol%C3%A1%2C%20gostaria%20de%20obter%20informa%C3%A7%C3%B5es%20sobre%20o%20Servi%C3%A7o%20de%20Apoio%20Domicili%C3%A1rio." target="_blank" rel="noopener"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><b>WhatsApp</b><small>Envie-nos uma mensagem</small></a><a class="ccard" href="mailto:fabulosageracao@gfg.pt"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><b>Email</b><small>fabulosageracao@gfg.pt</small></a><a class="ccard" href="https://www.google.com/maps?q=Rua%20Alves%20Torgo%2014%2C%201000-033%20Lisboa" target="_blank" rel="noopener"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Morada</b><small>Rua Alves Torgo, nº 14 – r/c Dto.</small></a></div>
-      <p style="text-align:center;margin-top:34px"><a href="contactos.html" class="btn btn--primary">Enviar pedido de informação</a></p>
+      <form class="contact__form" data-sad-form data-endpoint="" novalidate
+            data-ok-title="Pedido enviado" data-ok-text="Obrigado pelo seu contacto! A nossa equipa irá responder-lhe com a maior brevidade possível.">
+        <input type="hidden" name="_subject" value="Pedido de informação — Apoio Domiciliário" />
+        <label>Nome completo *<input type="text" name="nome" required autocomplete="name" /></label>
+        <label>Email *<input type="email" name="email" required autocomplete="email" /></label>
+        <label>Telefone<input type="tel" name="telefone" autocomplete="tel" /></label>
+        <label>Assunto *<select name="assunto" required><option value="">Selecione</option><option>Pedido de informações</option><option>Pedido de avaliação / orçamento</option><option>Estimulação Cognitiva</option><option>Fisioterapia</option><option>Médico ao Domicílio</option><option>Nutrição</option><option>Higiene e Conforto</option><option>Acompanhamento ao Exterior</option><option>Outro assunto</option></select></label>
+        <label>Mensagem *<textarea name="mensagem" rows="4" required></textarea></label>
+        <label class="hp" aria-hidden="true">Não preencher<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        <label class="consent"><input type="checkbox" name="consentimento" required /> <span>Autorizo o tratamento dos meus dados pessoais para efeitos de resposta a este pedido, nos termos da <a href="privacidade.html" style="text-decoration:underline">Política de Privacidade</a> (RGPD).</span></label>
+        <button type="submit" class="btn btn--primary">Enviar pedido de informação</button>
+      </form>
+    </div>
+    <div class="container">
+      <div class="map">
+        <iframe title="Localização — Apoio Domiciliário" src="https://www.google.com/maps?q=Rua%20Alves%20Torgo%2014%2C%201000-033%20Lisboa&output=embed" width="100%" height="360" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
     </div>
   </section>
 
-  <footer class="footer">
+  <footer class="footer footer--of">
     <div class="container footer__inner">
       <div class="footer__brand">
         <img src="assets/sad-logo-circulo.png" alt="Grupo Fabulosa Geração — Apoio Domiciliário" />
         <p>Cuidados de proximidade, no conforto de casa. Conheça também o <a href="../index.html" style="text-decoration:underline">Grupo Fabulosa Geração</a>.</p>
       </div>
       <div class="footer__col"><h4>Navegação</h4><a href="index.html">Home</a><a href="sobre.html">Sobre Nós</a><a href="servicos.html">Serviços</a><a href="galeria.html">Galeria</a><a href="recrutamento.html">Recrutamento</a><a href="contactos.html">Contacte-nos</a></div>
-      <div class="footer__col"><h4>Serviços</h4><a href="servicos.html#estimulacao-cognitiva">Estimulação Cognitiva</a><a href="servicos.html#fisioterapia">Fisioterapia</a><a href="servicos.html#medico-ao-domicilio">Médico ao Domicílio</a><a href="servicos.html#nutricao">Nutrição</a><a href="servicos.html">Todos os serviços →</a></div>
+      <div class="footer__col"><h4>Galeria</h4><div class="foot-gallery"><a href="galeria.html"><img src="../assets/img/real/ad-sala-sm.jpg" alt="" loading="lazy" /></a><a href="galeria.html"><img src="../assets/img/real/fg-fisioterapia-1-sm.jpg" alt="" loading="lazy" /></a><a href="galeria.html"><img src="../assets/img/real/ad-utente-sorriso-sm.jpg" alt="" loading="lazy" /></a><a href="galeria.html"><img src="../assets/img/real/fg-caminhada-sm.jpg" alt="" loading="lazy" /></a><a href="galeria.html"><img src="../assets/img/real/ad-carro-logo-sm.jpg" alt="" loading="lazy" /></a><a href="galeria.html"><img src="../assets/img/real/fg-maos-sm.jpg" alt="" loading="lazy" /></a><a href="galeria.html"><img src="../assets/img/real/ad-tecnica-sm.jpg" alt="" loading="lazy" /></a><a href="galeria.html"><img src="../assets/img/real/fg-apoio-refeicao-sm.jpg" alt="" loading="lazy" /></a></div></div>
       <div class="footer__col">
         <h4>Contactos</h4>
         <span>Rua Alves Torgo, nº 14 – r/c Dto.<br />1000-033 Lisboa</span>
