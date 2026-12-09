@@ -508,3 +508,7 @@ body:has(.cookie.show) .wa-float{bottom:22px}
 .prop-b .foot-gallery a{display:block}
 .hero .slides__dots{right:50%;left:auto;transform:translateX(50%)}
 @media (max-width:760px){body:has(.cookie.show) .wa-float{bottom:150px}}
+/* Proposta C = versão A anterior (v2), tal como estava */
+.prop-c .hero__grid .hero__content{padding:120px 0}
+.prop-c .hero .slides__dots{bottom:110px}
+@media (max-width:760px){.prop-c .hero__grid .hero__content{padding:84px 0 150px}.prop-c .hero .slides__dots{bottom:72px}}

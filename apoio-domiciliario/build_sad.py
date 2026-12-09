@@ -518,6 +518,98 @@ def p_opcao_b():
 """ + footer(of=True)
 
 
+def p_opcao_c():
+    return head("Apoio Domiciliário — Grupo Fabulosa Geração | Cuidados no conforto de casa",
+                "Serviço de Apoio Domiciliário do Grupo Fabulosa Geração: estimulação cognitiva, fisioterapia, médico ao domicílio, nutrição, higiene e acompanhamento. Lisboa e Setúbal.",
+                "ad-sala") .replace("<body>", '<body class="prop-c">') + header("opcao-c.html", home="opcao-c.html").replace('<div class="topbar', '<div class="scroll-progress" aria-hidden="true"><i></i></div>\n  <div class="topbar', 1) + f"""
+  <section class="hero" id="home">
+    <div class="hero__media slides" data-slides>
+      <img src="{IMG}ad-visita.jpg" alt="Técnica do Apoio Domiciliário em visita a uma utente em sua casa" style="object-position:50% 30%" />
+      <img src="{IMG}ad-sala.jpg" alt="Equipa do Apoio Domiciliário à conversa com uma utente na sala" style="object-position:70% 50%" loading="lazy" />
+      <img src="{IMG}ad-utente-sorriso.jpg" alt="Utente do Apoio Domiciliário a sorrir" style="object-position:60% 30%" loading="lazy" />
+    </div>
+    <div class="hero__overlay"></div>
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <span class="hero__eyebrow">Grupo Fabulosa Geração · Apoio Domiciliário</span>
+        <h1 class="hero__title">Cuidar de quem mais gosta, <span class="hl">no conforto da sua casa.</span></h1>
+        <p class="hero__sub">Uma equipa de profissionais que leva cuidados de saúde, bem-estar e companhia até casa de cada pessoa.</p>
+        <div class="hero__actions">
+          <a href="#plano" class="btn btn--peach">Montar o meu plano</a>
+          <a href="servicos.html" class="btn btn--ghost">Conhecer os serviços</a>
+        </div>
+      </div>
+      {S["hero_card"]()}
+    </div>
+  </section>
+  {S["trust"]()}
+
+  <section class="section" id="apresentacao">
+    <div class="container split">
+      <div class="split__media">
+        <img src="{IMG}ad-utente-sorriso.jpg" alt="Utente do serviço a sorrir em casa" loading="lazy" data-parallax style="object-position:center 30%" />
+        <div class="badge"><b data-count="12" data-prefix="+">+12</b><span>anos de experiência do grupo</span></div>
+      </div>
+      <div class="split__text">
+        <p class="eyebrow">O Serviço de Apoio Domiciliário</p>
+        <h2>Ficar em casa, com toda a segurança</h2>
+        <p>O <strong>Apoio Domiciliário do Grupo Fabulosa Geração</strong> presta cuidados personalizados a pessoas idosas e dependentes, sem que tenham de sair do seu ambiente, dos seus hábitos e das suas memórias.</p>
+        <p>Cada plano de cuidados é pensado com a família: da higiene e alimentação à fisioterapia, à estimulação cognitiva e ao acompanhamento médico.</p>
+        <ul class="ticks"><li>{ico('check')}Avaliação inicial em casa do utente</li><li>{ico('check')}Equipa multidisciplinar e qualificada</li><li>{ico('check')}Família sempre informada</li></ul>
+        <a href="sobre.html" class="btn btn--primary">Saber mais sobre nós</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="servicos">
+    <div class="container">
+      <div class="section__head section__head--split">
+        <div><p class="eyebrow">Serviços</p>
+        <h2 class="section__title">Cuidados à medida de cada pessoa</h2></div>
+        <p class="section__lead">Deslize, use as setas ou deixe avançar sozinho.</p>
+      </div>
+      {carousel()}
+    </div>
+  </section>
+  {S["steps"]()}
+  {S["plano"]()}
+
+  <section class="section" id="equipa">
+    <div class="container split split--rev">
+      <div class="split__media"><img src="{IMG}ad-tecnica.jpg" alt="Técnica do Apoio Domiciliário" loading="lazy" data-parallax style="object-position:center 25%" /></div>
+      <div class="split__text">
+        <p class="eyebrow">A nossa equipa</p>
+        <h2>Profissionais que entram em sua casa como família</h2>
+        <p>Técnicos de serviço social, enfermeiros, fisioterapeutas, nutricionistas e ajudantes familiares com formação em geriatria — escolhidos pela competência e pela forma como cuidam.</p>
+        <p class="team-quote">“O nosso trabalho é que cada pessoa se sinta segura, acompanhada e respeitada em sua casa.”</p>
+        <a href="recrutamento.html" class="btn btn--primary">Faça parte da equipa</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="galeria">
+    <div class="container">
+      <div class="section__head section__head--split">
+        <div><p class="eyebrow">Galeria</p><h2 class="section__title">O nosso dia a dia</h2></div>
+        <a href="galeria.html" class="btn btn--outline-ink">Ver toda a galeria →</a>
+      </div>
+      <div class="gallery" id="gallery">
+        <button class="gallery__item is-wide" data-inst="Apoio Domiciliário"><img src="{IMG}ad-sala-sm.jpg" data-full="{IMG}ad-sala.jpg" alt="Visita ao domicílio" loading="lazy" /></button>
+        <button class="gallery__item is-tall" data-inst="Apoio Domiciliário"><img src="{IMG}ad-visita-sm.jpg" data-full="{IMG}ad-visita.jpg" alt="Técnica e utente" loading="lazy" /></button>
+        <button class="gallery__item" data-inst="Apoio Domiciliário"><img src="{IMG}fg-fisioterapia-1-sm.jpg" data-full="{IMG}fg-fisioterapia-1.jpg" alt="Fisioterapia" loading="lazy" /></button>
+        <button class="gallery__item" data-inst="Apoio Domiciliário"><img src="{IMG}ad-carrinha-lateral-sm.jpg" data-full="{IMG}ad-carrinha-lateral.jpg" alt="Viatura do Apoio Domiciliário" loading="lazy" /></button>
+      </div>
+    </div>
+  </section>
+  {S["faq"]()}
+""" + CTA + f"""
+  <div class="container umbrella">
+    <img src="../assets/logo/fabulosa-geracao-simbolo.png" alt="Grupo Fabulosa Geração" />
+    <span>O Apoio Domiciliário é uma das respostas do <a href="../index.html">Grupo Fabulosa Geração</a>, junto com as nossas residências sénior, há mais de 12 anos a cuidar na região de Lisboa e Setúbal.</span>
+  </div>
+""" + footer()
+
+
 def p_sobre():
     return head("Sobre Nós — Apoio Domiciliário | Grupo Fabulosa Geração", "Quem somos, missão, visão e valores do Serviço de Apoio Domiciliário — Grupo Fabulosa Geração.", "ad-sala") + header("sobre.html") + page_hero(
         "Sobre Nós", "Proximidade, confiança e cuidado em casa", "Conheça o Serviço de Apoio Domiciliário do Grupo Fabulosa Geração e a forma como cuidamos.", "ad-sala", "70% 50%") + f"""
@@ -792,6 +884,7 @@ LEGAL = f"""
 PAGES = {
     "index.html": p_index,
     "opcao-b.html": p_opcao_b,
+    "opcao-c.html": p_opcao_c,
     "sobre.html": p_sobre,
     "servicos.html": p_servicos,
     "galeria.html": p_galeria,
