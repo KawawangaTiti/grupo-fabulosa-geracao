@@ -151,3 +151,22 @@
   body.tour-open .mbar{transform:translateY(110%)}
 }
 .tour__b:focus:not(:focus-visible){outline:none}
+
+/* ===== Entrada suave do topo (uma vez, ao abrir a página) ===== */
+@keyframes ssIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.site-ss .hero__content > *,.site-ss .hero-of__inner > *,.site-ss .inst-hero .container > *{animation:ssIn .9s cubic-bezier(.2,.7,.2,1) both}
+.site-ss .hero__content > :nth-child(2),.site-ss .hero-of__inner > :nth-child(2),.site-ss .inst-hero .container > :nth-child(2){animation-delay:.15s}
+.site-ss .hero__content > :nth-child(3),.site-ss .hero-of__inner > :nth-child(3),.site-ss .inst-hero .container > :nth-child(3){animation-delay:.3s}
+.site-ss .hero__content > :nth-child(n+4),.site-ss .hero-of__inner > :nth-child(n+4),.site-ss .inst-hero .container > :nth-child(n+4){animation-delay:.45s}
+
+/* ===== Tablet (761–1000px): menu compacto numa só linha ===== */
+@media (min-width:761px) and (max-width:1000px){
+  .site-ss .header__inner{gap:12px}
+  .site-ss .brand{flex:none}
+  .site-ss .brand__mark{height:40px}
+  .site-ss .brand__name{font-size:.92rem;white-space:nowrap;line-height:1.15}
+  .site-ss .nav__list{gap:2px}
+  .site-ss .nav__link{font-size:.82rem;padding:8px 7px;white-space:nowrap}
+  .site-ss .nav__cta{padding:9px 13px;font-size:.82rem;white-space:nowrap}
+  .site-ss .has-sub .nav__link svg,.site-ss .nav__caret{margin-left:1px}
+}

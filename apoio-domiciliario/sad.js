@@ -289,3 +289,45 @@ document.querySelectorAll("[data-hero-video]").forEach(function (v) {
   var nt = document.getElementById("navToggle");
   nt && nt.addEventListener("click", function () { setTimeout(function () { document.body.classList.toggle("nav-open", nt.getAttribute("aria-expanded") === "true"); }, 0); });
 })();
+
+/* ===== Santa Sofia: entrada suave e coerente de todas as secções (só .site-ss) ===== */
+(function () {
+  if (!document.body.classList.contains("site-ss") || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var sel = ".section__head, .split > *, .tour__row, .tour__cta, .video, .faq, .tgrid > *, .why__item, " +
+            ".cta-band .container > *, .news-band .container > *, .ss-feats > *, .section__cta, .contact__info";
+  var skip = ".hero, .hero-of, .svc-car, .faces, .gal-run, .tv, .footer, .lightbox, .reveal, .steps";
+  var els = [].filter.call(document.querySelectorAll(sel), function (el) {
+    return !el.closest(skip) && !el.querySelector(".reveal");
+  });
+  els.forEach(function (el) {
+    el.classList.add("reveal");
+    var sibs = [].filter.call(el.parentElement.children, function (c) { return els.indexOf(c) > -1; });
+    el.style.transitionDelay = (sibs.indexOf(el) % 4) * 110 + "ms";
+  });
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in"); io.unobserve(e.target);
+      setTimeout(function () { e.target.style.transitionDelay = ""; }, 1200);
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+/* ===== Rede de segurança: nada fica invisível (faixas que deslizam para o lado, fim da página) ===== */
+(function () {
+  var check = function () {
+    var vh = window.innerHeight;
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh - 20 && r.bottom > 0) el.classList.add("in");
+    });
+  };
+  var pend = false;
+  var on = function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; check(); }); } };
+  window.addEventListener("scroll", on, { passive: true });
+  window.addEventListener("resize", on);
+  document.addEventListener("scroll", on, { passive: true, capture: true });   // também faixas horizontais
+  window.addEventListener("load", check); setTimeout(check, 400);
+})();

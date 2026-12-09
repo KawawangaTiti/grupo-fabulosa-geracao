@@ -642,3 +642,4 @@ html,body{overflow-x:clip}
 @media (max-width:640px){.video{border-radius:20px}.video__play{width:68px;height:68px}.video__cap{font-size:1rem;left:18px;bottom:16px}.video__msg{white-space:normal;width:80%;text-align:center}}
 /* testemunhos na Proposta B: não herdam o cartão-fotografia dos serviços */
 .prop-b .svc-slide.tcard{background:#fff;min-height:0;justify-content:flex-start;color:var(--text)}
+.topbar__social svg[fill="none"]{fill:none}

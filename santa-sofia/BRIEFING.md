@@ -40,6 +40,12 @@ Testemunhos (inserir também no promo e diretrizes do SAD)." + documento "BRIEFI
 - Fotos responsivas (telemóvel descarrega a versão leve): home 3,3 MB → 1,3 MB. Vídeo de fundo da B: versão de 1 MB no telemóvel,
   não arranca em poupança de dados. Galeria ampliada: deslizar para mudar de foto / para baixo para fechar (também no SAD).
 
+## Dinâmica subtil + tablet (09/12/2026)
+- Topo de cada página entra suavemente (uma vez). Todas as secções aparecem com o mesmo efeito leve ao descer (só Santa Sofia).
+- Rede de segurança: nada fica invisível (faixas horizontais, fim de página). "Reduzir movimento" = tudo parado.
+- Tablet 761–1000px: menu compacto numa linha. Ícone Instagram da B corrigido (também SAD B).
+- Vídeo de fundo da B agora começa na rua (sem o logótipo antigo); imagem de espera limpa.
+
 ## PENDENTE — pedir ao cliente
 - Logótipo em vetorial (SVG/PDF), se existir. Mais fotos, sobretudo quartos e atividades em boa resolução.
 - Email oficial: o site atual mostra santasofia@gfg.pt e casaderepousostasofia@gmail.com — qual usar? (provisório: santasofia@gfg.pt)
