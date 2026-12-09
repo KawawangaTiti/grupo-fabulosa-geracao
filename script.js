@@ -90,7 +90,7 @@
     const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
     const show = (item) => {
       const img = item.querySelector("img");
-      if (img) { lbImg.src = img.src; lbImg.alt = img.alt || ""; }
+      if (img) { lbImg.src = img.dataset.full || img.currentSrc || img.src; lbImg.alt = img.alt || ""; }
       const cat = cap(item.dataset.cat);
       lbCap.textContent = (item.dataset.inst || "") + (item.dataset.inst && cat ? " · " : "") + cat;
     };
@@ -131,17 +131,99 @@
   const toReveal = document.querySelectorAll(
     ".card, .pillar, .inst, .svc, .gallery__item, .about, .equipa, .contact__form"
   );
-  toReveal.forEach((el) => el.classList.add("reveal"));
+  toReveal.forEach((el) => {
+    el.classList.add("reveal");
+    // entrada em cascata dentro de cada grelha
+    const sibs = [...el.parentElement.children];
+    el.style.transitionDelay = (sibs.indexOf(el) % 6) * 90 + "ms";
+  });
   const revealIO = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((en) => {
         if (en.isIntersecting) {
           en.target.classList.add("in");
           obs.unobserve(en.target);
+          // depois de entrar, tirar o atraso para o hover reagir logo
+          setTimeout(() => { en.target.style.transitionDelay = ""; }, 1300);
         }
       });
     },
     { threshold: 0.12 }
   );
   toReveal.forEach((el) => revealIO.observe(el));
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ===== Hero em slideshow =====
+  document.querySelectorAll("[data-slides]").forEach((box) => {
+    const imgs = [...box.querySelectorAll("img")];
+    if (imgs.length < 2) return;
+    const hero = box.parentElement;
+    const dots = document.createElement("div");
+    dots.className = "slides__dots";
+    const cap = box.dataset.captions ? document.createElement("div") : null;
+    if (cap) { cap.className = "slides__caption"; hero.appendChild(cap); }
+    let i = 0, timer;
+    const go = (n) => {
+      imgs[i].classList.remove("is-active"); dots.children[i].classList.remove("is-active");
+      i = (n + imgs.length) % imgs.length;
+      imgs[i].classList.add("is-active"); dots.children[i].classList.add("is-active");
+      if (cap) cap.textContent = imgs[i].dataset.caption || "";
+    };
+    const start = () => { if (!reduced) timer = setInterval(() => go(i + 1), 6000); };
+    imgs.forEach((img, n) => {
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", "Imagem " + (n + 1));
+      b.addEventListener("click", () => { clearInterval(timer); go(n); start(); });
+      dots.appendChild(b);
+    });
+    hero.appendChild(dots);
+    imgs[0].classList.add("is-active"); dots.children[0].classList.add("is-active");
+    if (cap) cap.textContent = imgs[0].dataset.caption || "";
+    start();
+  });
+
+  // ===== Faixa de rostos: duplicar para o loop infinito =====
+  document.querySelectorAll(".faces__row").forEach((row) => {
+    [...row.children].forEach((f) => {
+      const c = f.cloneNode(true); c.setAttribute("aria-hidden", "true"); row.appendChild(c);
+    });
+  });
+
+  // ===== Contador animado (ex.: +12 anos) =====
+  const counters = document.querySelectorAll("[data-count]");
+  const countIO = new IntersectionObserver((entries, obs) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      obs.unobserve(en.target);
+      const el = en.target, end = +el.dataset.count, pre = el.dataset.prefix || "";
+      if (reduced) { el.textContent = pre + end; return; }
+      const t0 = performance.now(), dur = 1400;
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        el.textContent = pre + Math.round(end * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  counters.forEach((c) => countIO.observe(c));
+
+  // ===== Parallax suave =====
+  const px = [...document.querySelectorAll("[data-parallax]")];
+  if (px.length && !reduced) {
+    let ticking = false;
+    const update = () => {
+      const vh = window.innerHeight;
+      px.forEach((img) => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const off = ((r.top + r.height / 2) - vh / 2) / vh; // -1..1
+        img.style.transform = "translateY(" + (off * -28).toFixed(1) + "px)";
+      });
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
 })();

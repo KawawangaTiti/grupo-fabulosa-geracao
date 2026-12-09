@@ -4,7 +4,20 @@ import os
 
 OUT = os.path.join(os.path.dirname(__file__), "instituicoes")
 os.makedirs(OUT, exist_ok=True)
-IMG = "../assets/img/stock/"
+IMG = "../assets/img/"
+# fotos verticais ocupam 2 linhas no mosaico da galeria
+PORTRAIT = {
+    "real/fg-fisioterapia-1", "real/fg-apoio-refeicao", "real/fg-fisioterapia-2", "real/fg-cuidados",
+    "real/fg-maos", "real/fg-santos-populares", "real/fg-auxiliar-sorriso", "real/fg-atividade-arcos",
+    "real/fg-atividade-utente", "real/fg-atividade-sorriso", "real/fg-retrato", "real/fg-caminhada",
+    "real/ra-retrato-1", "real/ra-retrato-2", "real/ra-retrato-3", "real/ra-retrato-4", "real/ra-revista",
+    "real/ra-retrato-5", "real/ra-cuidado", "real/ra-retrato-6", "real/ss-retrato", "real/ss-passeio",
+    "real/ad-carro-palmeiras", "real/ad-carrinha",
+}
+
+def sm(path):
+    """versão leve (900px) para miniaturas; o stock não tem."""
+    return path + "-sm" if path.startswith("real/") else path
 GROUP_ADDR = "Rua Alves Torgo, nº 14 – r/c Dto.<br>1000-033 Lisboa"
 
 ICONS = {
@@ -21,43 +34,50 @@ INSTS = [
      "A instituição que dá nome e identidade ao grupo.",
      "A Fabulosa Geração é o rosto do grupo: há mais de 12 anos a cuidar de pessoas idosas e dependentes na região de Lisboa e Setúbal, com uma equipa especializada e cuidados disponíveis 24 horas por dia. É daqui que nasce o compromisso que une todas as nossas respostas.",
      ["Enfermagem", "Fisioterapia", "Serviço Social", "Cuidados 24 horas"],
-     "213 529 212", "fabulosageracao@gfg.pt", "p-7345476",
-     ["p-7551583", "p-7345450", "p-5790824", "p-7551686", "p-9893525", "p-10292621"]),
+     "213 529 212", "fabulosageracao@gfg.pt", "real/fg-festa-jardim",
+     ["real/fg-auxiliar-sorriso", "real/fg-atividade-arcos", "real/fg-refeicao", "real/fg-cuidados",
+      "real/fg-santos-populares", "real/fg-fisioterapia-2", "real/fg-atividade-sorriso", "real/fg-maos",
+      "real/fg-apoio-refeicao", "real/fg-caminhada", "real/fg-atividade-utente", "real/fg-fisioterapia-1",
+      "real/fg-retrato"]),
 
     ("feliz-manjerico", "02", "Feliz Manjerico",
      "Residência de idosos com cuidado próximo e personalizado.",
      "A Residência Feliz Manjerico oferece um ambiente acolhedor e familiar, com acompanhamento permanente e cuidados personalizados a cada utente. Um espaço pensado para o bem-estar, a segurança e a dignidade de quem nele vive.",
      ["Alojamento permanente", "Enfermagem", "Atividades e convívio", "Apoio à família"],
-     "925 820 850", "felizmanjerico@gfg.pt", "p-18459210",
-     ["p-5318119", "p-7345474", "p-8088861", "p-7551683", "p-5790824", "p-9893525"]),
+     "925 820 850", "felizmanjerico@gfg.pt", "real/fm-fachada",
+     ["real/fm-abraco-1", "real/fm-equipa", "real/fm-coracao", "real/fm-abraco-2", "real/fm-fachada"]),
 
     ("casa-repouso-santa-sofia", "03", "Casa de Repouso Santa Sofia",
      "Estrutura residencial com acompanhamento permanente.",
      "A Casa de Repouso Santa Sofia proporciona uma resposta residencial completa, com equipa de saúde presente e um dia a dia tranquilo, ativo e cuidado. Conforto, proximidade e profissionalismo ao serviço de cada residente.",
      ["Alojamento permanente", "Enfermagem", "Fisioterapia", "Cuidados 24 horas"],
-     "213 529 212", "casaderepousostasofia@gmail.com", "p-5318119",
-     ["p-18459210", "p-7345450", "p-7551686", "p-8088906", "p-10292621", "p-7345474"]),
+     "213 529 212", "casaderepousostasofia@gmail.com", "real/ss-carinho",
+     ["real/ss-passeio", "real/ss-equipa", "real/ss-retrato", "real/ss-refeicao", "real/ss-convivio",
+      "real/ss-carinho", "real/ss-fachada"]),
 
     ("recanto-anciao", "04", "Recanto de Ancião",
      "Um espaço de conforto, convívio e cuidados diferenciados.",
      "O Recanto de Ancião é um espaço dedicado ao conforto e ao convívio, com cuidados diferenciados e uma atenção verdadeiramente centrada na pessoa. Um lugar onde cada dia é vivido com qualidade e tranquilidade.",
      ["Alojamento permanente", "Enfermagem", "Atividades e convívio", "Serviço Social"],
-     "213 529 212", "fabulosageracao@gfg.pt", "p-9893525",
-     ["p-7551683", "p-5790824", "p-8088861", "p-7345476", "p-7551686", "p-7345450"]),
+     "213 529 212", "fabulosageracao@gfg.pt", "real/ra-equipa",
+     ["real/ra-retrato-3", "real/ra-retrato-2", "real/ra-cuidado", "real/ra-retrato-1", "real/ra-revista",
+      "real/ra-retrato-4", "real/ra-retrato-5", "real/ra-retrato-6", "real/ra-equipa"]),
 
     ("apoio-domiciliario-santa-sofia", "05", "Apoio Domiciliário Santa Sofia",
      "Cuidados e apoio no conforto da própria casa.",
      "O Apoio Domiciliário Santa Sofia leva o cuidado a casa de quem dele precisa: higiene, alimentação, acompanhamento e companhia, com a mesma qualidade e profissionalismo de todas as respostas do grupo — sem o utente ter de sair do seu ambiente.",
      ["Higiene e conforto", "Apoio na alimentação", "Enfermagem ao domicílio", "Companhia e acompanhamento"],
-     "936 054 233", "fabulosageracao@gfg.pt", "p-8088906",
-     ["p-7345450", "p-10292621", "p-8088861", "p-9893525", "p-5790824", "p-7345476"]),
+     "936 054 233", "fabulosageracao@gfg.pt", "real/ad-sala",
+     ["real/ad-utente-sorriso", "real/ad-visita", "real/ad-carro-palmeiras", "real/ad-carrinha-lateral",
+      "real/ad-tecnica", "real/ad-carrinha", "real/ad-carro-logo", "real/ad-sala"]),
 
     ("lasc", "06", "LASC",
      "Entidade integrante do Grupo Fabulosa Geração.",
      "A LASC integra o Grupo Fabulosa Geração, reforçando a nossa capacidade de resposta no apoio e acompanhamento sénior. Partilha os mesmos valores de humanidade, respeito e proximidade que orientam todo o grupo.",
      ["Apoio e acompanhamento", "Serviço Social", "Articulação com as instituições", "Apoio à família"],
-     "213 529 212", "fabulosageracao@gfg.pt", "p-6129646",
-     ["p-7551686", "p-7345450", "p-9893525", "p-7345474", "p-5790824", "p-7551583"]),
+     # LASC: ainda sem fotos reais — mantém o stock até chegarem
+     "213 529 212", "fabulosageracao@gfg.pt", "stock/p-6129646",
+     ["stock/p-7551686", "stock/p-7345450", "stock/p-9893525", "stock/p-7345474", "stock/p-5790824", "stock/p-7551583"]),
 ]
 
 TEMPLATE = """<!DOCTYPE html>
@@ -124,7 +144,7 @@ TEMPLATE = """<!DOCTYPE html>
 
   <section class="section">
     <div class="container split">
-      <div class="split__media"><img src="{IMG}{gal0}.jpg" alt="{name}" loading="lazy" /></div>
+      <div class="split__media"><img src="{IMG}{gal0}.jpg" alt="{name}" loading="lazy" data-parallax style="object-position:center 30%" /></div>
       <div class="split__text">
         <p class="eyebrow">Apresentação</p>
         <h2>Sobre a instituição</h2>
@@ -220,8 +240,9 @@ for slug, num, name, tagline, desc, services, phone, email, hero, gallery in INS
         for s in services
     )
     gal_html = "\n        ".join(
-        f'<button class="gallery__item" data-inst="{name}"><img src="{IMG}{g}.jpg" alt="{name}" loading="lazy" /></button>'
-        for g in gallery
+        f'<button class="gallery__item{" is-tall" if g in PORTRAIT else ""}" data-inst="{name}">'
+        f'<img src="{IMG}{sm(g)}.jpg" data-full="{IMG}{g}.jpg" alt="{name}" loading="lazy" /></button>'
+        for g in gallery[1:]
     )
     page = (TEMPLATE
             .replace("{IMG}", IMG).replace("{name}", name).replace("{num}", num)
@@ -231,7 +252,7 @@ for slug, num, name, tagline, desc, services, phone, email, hero, gallery in INS
             .replace("{address}", GROUP_ADDR)
             .replace("{phone_raw}", phone.replace(" ", "")).replace("{phone}", phone)
             .replace("{email}", email))
-    with open(os.path.join(OUT, slug + ".html"), "w") as f:
+    with open(os.path.join(OUT, slug + ".html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
     print("gerado:", slug + ".html")
 
