@@ -33,6 +33,13 @@ Testemunhos (inserir também no promo e diretrizes do SAD)." + documento "BRIEFI
 - Foto de um abraço → ss-abraco (Testemunhos, slideshow, galeria).
 - Foto da equipa na sala (já tínhamos, do site atual).
 
+## Otimização mobile + Visita guiada (09/12/2026)
+- VISITA GUIADA (tour.js, assets/tour/): 9 clipes reais cortados do vídeo institucional, em formato "stories" (bolinhas + leitor em
+  ecrã inteiro com barras de progresso, toque/deslizar, pausa ao manter o dedo, cartão final "Marcar visita"). Na home A, B e Sobre Nós.
+- Barra fixa no telemóvel: Ligar · WhatsApp · Marcar visita (aparece depois do topo).
+- Fotos responsivas (telemóvel descarrega a versão leve): home 3,3 MB → 1,3 MB. Vídeo de fundo da B: versão de 1 MB no telemóvel,
+  não arranca em poupança de dados. Galeria ampliada: deslizar para mudar de foto / para baixo para fechar (também no SAD).
+
 ## PENDENTE — pedir ao cliente
 - Logótipo em vetorial (SVG/PDF), se existir. Mais fotos, sobretudo quartos e atividades em boa resolução.
 - Email oficial: o site atual mostra santasofia@gfg.pt e casaderepousostasofia@gmail.com — qual usar? (provisório: santasofia@gfg.pt)

@@ -86,7 +86,7 @@ TESTEMUNHOS = [
     ("Gosto muito das senhoras que me vêm ajudar. Conversamos, rimo-nos e o dia passa melhor.", "D. Rosa", "Utente do serviço"),
     ("O acompanhamento às consultas tirou-nos um peso enorme. Profissionais e muito humanos.", "Paulo C.", "Neto de utente"),
 ]
-from sad_sections import make, ico, SVC_ICON, testemunhos, testemunhos_page
+from sad_sections import make, ico, SVC_ICON, testemunhos, testemunhos_page, responsive
 S = make(C, SERVICOS, IMG)
 TEL = lambda t: f'<a href="tel:{t[1]}">{t[0]}</a>'
 
@@ -919,5 +919,5 @@ PAGES = {
 
 if __name__ == "__main__":
     for name, fn in PAGES.items():
-        (HERE / name).write_text(fn(), encoding="utf-8")
+        (HERE / name).write_text(responsive(fn()), encoding="utf-8")
         print("ok", name)

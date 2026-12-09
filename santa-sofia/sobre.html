@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sobre Nós — Casa de Repouso Santa Sofia | Grupo Fabulosa Geração</title>
   <meta name="description" content="Quem somos, vídeo institucional, missão, visão e valores da Casa de Repouso Santa Sofia." />
   <meta property="og:type" content="website" />
@@ -49,7 +49,7 @@
   </header>
 
   <section class="inst-hero">
-    <div class="inst-hero__media"><img src="../assets/img/real/ss-fachada.jpg" alt="" style="object-position:center 40%" /></div>
+    <div class="inst-hero__media"><img src="../assets/img/real/ss-fachada.jpg" srcset="../assets/img/real/ss-fachada-sm.jpg 900w, ../assets/img/real/ss-fachada.jpg 1920w" sizes="(max-width: 760px) 300px, 100vw" alt="" style="object-position:center 40%" /></div>
     <div class="inst-hero__ov"></div>
     <div class="container">
       <nav class="crumbs" aria-label="Estou em"><a href="index.html">Início</a><span>›</span>Sobre Nós</nav>
@@ -68,7 +68,7 @@
       </div>
       
       <div class="video" data-video="assets/video/santa-sofia.mp4">
-        <img src="../assets/img/real/ss-equipa.jpg" alt="Equipa da Casa de Repouso Santa Sofia no jardim" loading="lazy" style="object-position:center 40%" />
+        <img src="../assets/img/real/ss-equipa.jpg" srcset="../assets/img/real/ss-equipa-sm.jpg 900w, ../assets/img/real/ss-equipa.jpg 1920w" sizes="(max-width: 760px) 300px, 100vw" alt="Equipa da Casa de Repouso Santa Sofia no jardim" loading="lazy" style="object-position:center 40%" />
         <div class="video__ov"></div>
         <button class="video__play" type="button" aria-label="Ver o vídeo institucional"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
         <p class="video__cap">Vídeo institucional · Santa Sofia </p>
@@ -76,11 +76,24 @@
       </div>
     </div>
   </section>
+  
+  <section class="section tour section--alt" id="visita">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Visita guiada</p>
+        <h2 class="section__title">Entre e conheça a Santa Sofia</h2>
+        <p class="section__lead">Imagens reais da nossa casa. Toque num espaço — ou comece a visita do início.</p>
+      </div>
+      <div class="tour__row"><button class="tour__b" type="button" data-tour-open="0" aria-label="Ver: A nossa rua"><span class="tour__ring"><img src="assets/tour/rua.jpg" alt="" loading="lazy" /></span><small>A nossa rua</small></button><button class="tour__b" type="button" data-tour-open="1" aria-label="Ver: Os quartos"><span class="tour__ring"><img src="assets/tour/quartos.jpg" alt="" loading="lazy" /></span><small>Os quartos</small></button><button class="tour__b" type="button" data-tour-open="2" aria-label="Ver: Pensada para a segurança"><span class="tour__ring"><img src="assets/tour/seguranca.jpg" alt="" loading="lazy" /></span><small>Pensada para a segurança</small></button><button class="tour__b" type="button" data-tour-open="3" aria-label="Ver: O jardim"><span class="tour__ring"><img src="assets/tour/jardim.jpg" alt="" loading="lazy" /></span><small>O jardim</small></button><button class="tour__b" type="button" data-tour-open="4" aria-label="Ver: Fisioterapia"><span class="tour__ring"><img src="assets/tour/fisioterapia.jpg" alt="" loading="lazy" /></span><small>Fisioterapia</small></button><button class="tour__b" type="button" data-tour-open="5" aria-label="Ver: Atividades"><span class="tour__ring"><img src="assets/tour/atividades.jpg" alt="" loading="lazy" /></span><small>Atividades</small></button><button class="tour__b" type="button" data-tour-open="6" aria-label="Ver: Cuidar"><span class="tour__ring"><img src="assets/tour/cuidar.jpg" alt="" loading="lazy" /></span><small>Cuidar</small></button><button class="tour__b" type="button" data-tour-open="7" aria-label="Ver: A equipa"><span class="tour__ring"><img src="assets/tour/equipa.jpg" alt="" loading="lazy" /></span><small>A equipa</small></button><button class="tour__b" type="button" data-tour-open="8" aria-label="Ver: Vista sobre Lisboa"><span class="tour__ring"><img src="assets/tour/vista.jpg" alt="" loading="lazy" /></span><small>Vista sobre Lisboa</small></button></div>
+      <p class="tour__cta"><button class="btn btn--primary" type="button" data-tour-open="0"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg> Começar a visita guiada</button></p>
+      <ol class="tour__data" hidden><li data-src="assets/tour/rua.mp4" data-poster="assets/tour/rua.jpg" data-title="A nossa rua" data-text="No centro de Lisboa, junto a um dos bairros mais antigos da cidade."></li><li data-src="assets/tour/quartos.mp4" data-poster="assets/tour/quartos.jpg" data-title="Os quartos" data-text="Quartos duplos e triplos, com luz natural e o conforto de casa."></li><li data-src="assets/tour/seguranca.mp4" data-poster="assets/tour/seguranca.jpg" data-title="Pensada para a segurança" data-text="Corredores com corrimão, casas de banho adaptadas e elevador."></li><li data-src="assets/tour/jardim.mp4" data-poster="assets/tour/jardim.jpg" data-title="O jardim" data-text="Um jardim renovado, com relva, para festas e momentos ao ar livre."></li><li data-src="assets/tour/fisioterapia.mp4" data-poster="assets/tour/fisioterapia.jpg" data-title="Fisioterapia" data-text="Exercício e reabilitação para manter a mobilidade e a autonomia."></li><li data-src="assets/tour/atividades.mp4" data-poster="assets/tour/atividades.jpg" data-title="Atividades" data-text="Desenho, conversa e convívio — cada dia com sentido."></li><li data-src="assets/tour/cuidar.mp4" data-poster="assets/tour/cuidar.jpg" data-title="Cuidar" data-text="Atenção, carinho e acompanhamento de saúde, todos os dias."></li><li data-src="assets/tour/equipa.mp4" data-poster="assets/tour/equipa.jpg" data-title="A equipa" data-text="Pessoas que cuidam de pessoas, 24 horas por dia."></li><li data-src="assets/tour/vista.mp4" data-poster="assets/tour/vista.jpg" data-title="Vista sobre Lisboa" data-text="Uma casa com alma, no coração da cidade."></li></ol>
+    </div>
+  </section>
 
   <section class="section section--alt" id="quem-somos">
     <div class="container split">
       <div class="split__media">
-        <img src="../assets/img/real/ss-fachada.jpg" alt="Fachada da Casa de Repouso Santa Sofia" loading="lazy" data-parallax style="object-position:center 40%" />
+        <img src="../assets/img/real/ss-fachada.jpg" srcset="../assets/img/real/ss-fachada-sm.jpg 900w, ../assets/img/real/ss-fachada.jpg 1920w" sizes="(max-width: 760px) 300px, 100vw" alt="Fachada da Casa de Repouso Santa Sofia" loading="lazy" data-parallax style="object-position:center 40%" />
         <div class="badge"><b data-count="40" data-prefix="+">+40</b><span>anos de história</span></div>
       </div>
       <div class="split__text" id="a-casa">
@@ -194,6 +207,12 @@
 
   <a class="wa-float" href="https://wa.me/351936054233?text=Ol%C3%A1%2C%20gostaria%20de%20obter%20informa%C3%A7%C3%B5es%20sobre%20a%20Casa%20de%20Repouso%20Santa%20Sofia." target="_blank" rel="noopener" aria-label="Falar connosco no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.49 1.125 6.73 3.04 9.37L1.05 31.3l6.14-1.962A15.9 15.9 0 0 0 16.004 32C24.83 32 32 24.822 32 16S24.83 0 16.004 0zm9.31 22.597c-.386 1.09-1.92 1.994-3.144 2.258-.836.178-1.93.32-5.61-1.205-4.71-1.95-7.744-6.737-7.98-7.048-.227-.31-1.906-2.54-1.906-4.846s1.21-3.44 1.64-3.910c.353-.388.94-.565 1.5-.565.182 0 .345.01.49.017.43.018.646.044.93.724.354.84 1.205 2.91 1.306 3.12.103.21.172.456.034.766-.13.31-.244.448-.456.69-.212.243-.4.43-.612.69-.195.23-.414.48-.17.9.244.42 1.084 1.787 2.327 2.894 1.606 1.43 2.923 1.874 3.396 2.085.353.157.772.122 1.05-.183.353-.388.788-1.030 1.230-1.662.31-.45.704-.505 1.110-.353.42.152 2.655 1.252 3.108 1.478.453.226.754.336.867.525.11.19.11 1.090-.276 2.180z"/></svg></a>
 
+  <nav class="mbar" aria-label="Contacto rápido">
+    <a href="tel:+351936054233"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span>Ligar</span></a>
+    <a href="https://wa.me/351936054233?text=Ol%C3%A1%2C%20gostaria%20de%20obter%20informa%C3%A7%C3%B5es%20sobre%20a%20Casa%20de%20Repouso%20Santa%20Sofia." target="_blank" rel="noopener" class="mbar__wa"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.49 1.125 6.73 3.04 9.37L1.05 31.3l6.14-1.962A15.9 15.9 0 0 0 16.004 32C24.83 32 32 24.822 32 16S24.83 0 16.004 0zm9.31 22.597c-.386 1.09-1.92 1.994-3.144 2.258-.836.178-1.93.32-5.61-1.205-4.71-1.95-7.744-6.737-7.98-7.048-.227-.31-1.906-2.54-1.906-4.846s1.21-3.44 1.64-3.910c.353-.388.94-.565 1.5-.565.182 0 .345.01.49.017.43.018.646.044.93.724.354.84 1.205 2.91 1.306 3.12.103.21.172.456.034.766-.13.31-.244.448-.456.69-.212.243-.4.43-.612.69-.195.23-.414.48-.17.9.244.42 1.084 1.787 2.327 2.894 1.606 1.43 2.923 1.874 3.396 2.085.353.157.772.122 1.05-.183.353-.388.788-1.030 1.230-1.662.31-.45.704-.505 1.110-.353.42.152 2.655 1.252 3.108 1.478.453.226.754.336.867.525.11.19.11 1.090-.276 2.180z"/></svg><span>WhatsApp</span></a>
+    <a href="contactos.html?assunto=Marcar%20visita" class="mbar__go"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Marcar visita</span></a>
+  </nav>
+
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox__close" id="lbClose" aria-label="Fechar">&times;</button>
     <button class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="Anterior">&#8249;</button>
@@ -201,7 +220,30 @@
     <button class="lightbox__nav lightbox__next" id="lbNext" aria-label="Seguinte">&#8250;</button>
   </div>
 
+  
+  <div class="tv" id="tourViewer" role="dialog" aria-modal="true" aria-label="Visita guiada" hidden>
+    <div class="tv__bg"></div>
+    <div class="tv__stage">
+      <div class="tv__bars"></div>
+      <div class="tv__top"><img src="assets/ss-simbolo.png" alt="" /><b>Santa Sofia</b><span class="tv__count"></span>
+        <button class="tv__btn tv__pause" type="button" aria-label="Pausar">❚❚</button><button class="tv__btn tv__close" type="button" aria-label="Fechar">&times;</button></div>
+      <div class="tv__media"><video muted playsinline preload="auto"></video></div>
+      <button class="tv__nav tv__prev" type="button" aria-label="Anterior"></button>
+      <button class="tv__nav tv__next" type="button" aria-label="Seguinte"></button>
+      <div class="tv__cap"><h3></h3><p></p></div>
+      <div class="tv__end" hidden>
+        <img src="assets/ss-logo-circulo.png" alt="" />
+        <h3>Gostou do que viu?</h3>
+        <p>Venha conhecer a Santa Sofia pessoalmente. Teremos todo o gosto em recebê-lo.</p>
+        <a href="contactos.html?assunto=Marcar%20visita" class="btn btn--light">Marcar visita</a>
+        <button class="tv__again" type="button">↺ Ver outra vez</button>
+      </div>
+      <p class="tv__hint">Toque para avançar · deslize para baixo para fechar</p>
+    </div>
+  </div>
+
   <script src="../script.js"></script>
+  <script src="tour.js"></script>
   <script src="../apoio-domiciliario/sad.js"></script>
 </body>
 </html>

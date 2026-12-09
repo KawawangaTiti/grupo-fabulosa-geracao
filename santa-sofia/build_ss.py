@@ -11,7 +11,7 @@ from urllib.parse import quote
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "apoio-domiciliario"))
 import sad_sections as base
-from sad_sections import make, ico, testemunhos, testemunhos_page, STAR
+from sad_sections import make, ico, testemunhos, testemunhos_page, STAR, responsive
 
 IMG = "../assets/img/real/"
 SAD = "../apoio-domiciliario/"
@@ -126,7 +126,7 @@ def head(title, desc, og_img, prop_b=False):
 <html lang="pt">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content="{desc}" />
   <meta property="og:type" content="website" />
@@ -191,7 +191,7 @@ SS_FOTOS = ["ss-equipa-jardim", "ssv-quarto-2", "ss-abraco", "ss-carinho", "ssv-
 FOOT_GAL = '<div class="foot-gallery">' + "".join(f'<a href="galeria.html"><img src="{IMG}{f}-sm.jpg" alt="" loading="lazy" /></a>' for f in SS_FOTOS[:8]) + '</div>'
 
 
-def footer(of=False):
+def footer(of=False, tour_on=False):
     quick = "".join(f'<a href="{h}">{l}</a>' for h, l, _ in NAV)
     svcs = "".join(f'<a href="servicos.html#{s[0]}">{s[2]}</a>' for s in SERVICOS[:4])
     return f"""
@@ -224,6 +224,12 @@ def footer(of=False):
 
   <a class="wa-float" href="{WA()}" target="_blank" rel="noopener" aria-label="Falar connosco no WhatsApp">{ICON_WA}</a>
 
+  <nav class="mbar" aria-label="Contacto rápido">
+    <a href="tel:{C['tel2'][1]}">{ico('phone')}<span>Ligar</span></a>
+    <a href="{WA()}" target="_blank" rel="noopener" class="mbar__wa">{ICON_WA}<span>WhatsApp</span></a>
+    <a href="contactos.html?assunto=Marcar%20visita" class="mbar__go">{ico('calendar')}<span>Marcar visita</span></a>
+  </nav>
+
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox__close" id="lbClose" aria-label="Fechar">&times;</button>
     <button class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="Anterior">&#8249;</button>
@@ -231,7 +237,9 @@ def footer(of=False):
     <button class="lightbox__nav lightbox__next" id="lbNext" aria-label="Seguinte">&#8250;</button>
   </div>
 
+  {TOUR_VIEWER if tour_on else ""}
   <script src="../script.js"></script>
+  {'<script src="tour.js"></script>' if tour_on else ""}
   <script src="{SAD}sad.js"></script>
 </body>
 </html>
@@ -276,6 +284,62 @@ PILLARS = f"""
 CASA = [("home", "3 pisos com elevador"), ("team", "2 salas de convívio"), ("check", "Quartos duplos e triplos"),
         ("companhia", "Jardim renovado com relva"), ("clock", "Cuidados 24 horas"), ("shield", "Licenciada pela Segurança Social")]
 CASA_HTML = '<ul class="ss-feats">' + "".join(f'<li><span>{ico(i)}</span>{t}</li>' for i, t in CASA) + "</ul>"
+
+
+TOUR = [
+    ("rua", "A nossa rua", "No centro de Lisboa, junto a um dos bairros mais antigos da cidade."),
+    ("quartos", "Os quartos", "Quartos duplos e triplos, com luz natural e o conforto de casa."),
+    ("seguranca", "Pensada para a segurança", "Corredores com corrimão, casas de banho adaptadas e elevador."),
+    ("jardim", "O jardim", "Um jardim renovado, com relva, para festas e momentos ao ar livre."),
+    ("fisioterapia", "Fisioterapia", "Exercício e reabilitação para manter a mobilidade e a autonomia."),
+    ("atividades", "Atividades", "Desenho, conversa e convívio — cada dia com sentido."),
+    ("cuidar", "Cuidar", "Atenção, carinho e acompanhamento de saúde, todos os dias."),
+    ("equipa", "A equipa", "Pessoas que cuidam de pessoas, 24 horas por dia."),
+    ("vista", "Vista sobre Lisboa", "Uma casa com alma, no coração da cidade."),
+]
+
+
+def tour(alt="", head=True):
+    bubbles = "".join(f'''<button class="tour__b" type="button" data-tour-open="{k}" aria-label="Ver: {t}"><span class="tour__ring"><img src="assets/tour/{sid}.jpg" alt="" loading="lazy" /></span><small>{t}</small></button>''' for k, (sid, t, _) in enumerate(TOUR))
+    data = "".join(f'<li data-src="assets/tour/{sid}.mp4" data-poster="assets/tour/{sid}.jpg" data-title="{t}" data-text="{d}"></li>' for sid, t, d in TOUR)
+    h = f'''
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Visita guiada</p>
+        <h2 class="section__title">Entre e conheça a Santa Sofia</h2>
+        <p class="section__lead">Imagens reais da nossa casa. Toque num espaço — ou comece a visita do início.</p>
+      </div>''' if head else ""
+    return f'''
+  <section class="section tour {alt}" id="visita">
+    <div class="container">{h}
+      <div class="tour__row">{bubbles}</div>
+      <p class="tour__cta"><button class="btn btn--primary" type="button" data-tour-open="0">{ico('play')} Começar a visita guiada</button></p>
+      <ol class="tour__data" hidden>{data}</ol>
+    </div>
+  </section>'''
+
+
+TOUR_VIEWER = """
+  <div class="tv" id="tourViewer" role="dialog" aria-modal="true" aria-label="Visita guiada" hidden>
+    <div class="tv__bg"></div>
+    <div class="tv__stage">
+      <div class="tv__bars"></div>
+      <div class="tv__top"><img src="assets/ss-simbolo.png" alt="" /><b>Santa Sofia</b><span class="tv__count"></span>
+        <button class="tv__btn tv__pause" type="button" aria-label="Pausar">❚❚</button><button class="tv__btn tv__close" type="button" aria-label="Fechar">&times;</button></div>
+      <div class="tv__media"><video muted playsinline preload="auto"></video></div>
+      <button class="tv__nav tv__prev" type="button" aria-label="Anterior"></button>
+      <button class="tv__nav tv__next" type="button" aria-label="Seguinte"></button>
+      <div class="tv__cap"><h3></h3><p></p></div>
+      <div class="tv__end" hidden>
+        <img src="assets/ss-logo-circulo.png" alt="" />
+        <h3>Gostou do que viu?</h3>
+        <p>Venha conhecer a Santa Sofia pessoalmente. Teremos todo o gosto em recebê-lo.</p>
+        <a href="contactos.html?assunto=Marcar%20visita" class="btn btn--light">Marcar visita</a>
+        <button class="tv__again" type="button">↺ Ver outra vez</button>
+      </div>
+      <p class="tv__hint">Toque para avançar · deslize para baixo para fechar</p>
+    </div>
+  </div>
+"""
 
 
 def hero_card():
@@ -478,6 +542,8 @@ def p_index():
     </div>
   </section>
 
+  {tour()}
+
   <!-- ===== APRESENTAÇÃO ===== -->
   <section class="section" id="sobre">
     <div class="container">
@@ -556,7 +622,7 @@ def p_index():
   </section>
   {CTA}
   {contact_block()}
-""" + footer()
+""" + footer(tour_on=True)
 
 
 def p_opcao_b():
@@ -568,7 +634,7 @@ def p_opcao_b():
     return head("Casa de Repouso Santa Sofia — Grupo Fabulosa Geração", "Casa de Repouso Santa Sofia, no centro de Lisboa — Grupo Fabulosa Geração.", "ss-equipa", prop_b=True) + header("opcao-b.html", home="opcao-b.html", light=True) + f"""
   <section class="hero-of" id="home">
     <div class="hero-of__media hero-of__media--video">
-      <video autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg" aria-hidden="true"><source src="assets/video/hero-loop.mp4" type="video/mp4" /></video>
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg" aria-hidden="true" data-hero-video><source src="assets/video/hero-loop-m.mp4" type="video/mp4" media="(max-width: 760px)" /><source src="assets/video/hero-loop.mp4" type="video/mp4" /></video>
     </div>
     <div class="hero-of__ov"></div>
     <div class="hero-of__inner">
@@ -580,6 +646,8 @@ def p_opcao_b():
       </div>
     </div>
   </section>
+
+  {tour("section--alt")}
 
   <section class="section" id="servicos">
     <div class="container">
@@ -631,7 +699,7 @@ def p_opcao_b():
     </div>
   </section>
   {contact_block("", 360)}
-""" + footer(of=True)
+""" + footer(of=True, tour_on=True)
 
 
 def p_sobre():
@@ -647,6 +715,7 @@ def p_sobre():
       {video()}
     </div>
   </section>
+  {tour("section--alt")}
 
   <section class="section section--alt" id="quem-somos">
     <div class="container split">
@@ -711,7 +780,7 @@ def p_sobre():
     </div>
   </section>
   {faq()}
-""" + CTA + footer()
+""" + CTA + footer(tour_on=True)
 
 
 def p_servicos():
@@ -830,5 +899,5 @@ PAGES = {
 
 if __name__ == "__main__":
     for name, fn in PAGES.items():
-        (HERE / name).write_text(fn(), encoding="utf-8")
+        (HERE / name).write_text(responsive(fn()), encoding="utf-8")
         print("ok", name)

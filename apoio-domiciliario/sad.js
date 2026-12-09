@@ -257,3 +257,35 @@ document.querySelectorAll("[data-video]").forEach(function (v) {
     v.appendChild(el); v.classList.add("is-playing");
   });
 });
+
+/* ===== Galeria ampliada: deslizar o dedo para mudar de foto ===== */
+(function () {
+  var lb = document.getElementById("lightbox"); if (!lb) return;
+  var x0 = null, y0 = 0;
+  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      var b = document.getElementById(dx < 0 ? "lbNext" : "lbPrev"); b && b.click();
+    } else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) {
+      var c = document.getElementById("lbClose"); c && c.click();   // deslizar para baixo fecha
+    }
+  }, { passive: true });
+})();
+
+/* ===== Vídeo de fundo: respeita "poupança de dados" e "reduzir movimento"; só toca quando visível ===== */
+document.querySelectorAll("[data-hero-video]").forEach(function (v) {
+  var c = navigator.connection || {};
+  if (c.saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); v.preload = "none"; return; }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { en[0].isIntersecting ? v.play().catch(function () {}) : v.pause(); }).observe(v);
+});
+
+/* ===== Barra de contacto rápido (telemóvel): aparece depois do topo da página ===== */
+(function () {
+  var bar = document.querySelector(".mbar"); if (!bar) return;
+  var t = function () { bar.classList.toggle("show", window.scrollY > window.innerHeight * 0.55); };
+  window.addEventListener("scroll", t, { passive: true }); t();
+  var nt = document.getElementById("navToggle");
+  nt && nt.addEventListener("click", function () { setTimeout(function () { document.body.classList.toggle("nav-open", nt.getAttribute("aria-expanded") === "true"); }, 0); });
+})();

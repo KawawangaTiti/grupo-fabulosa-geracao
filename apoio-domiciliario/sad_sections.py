@@ -242,3 +242,31 @@ def make(C, SERVICOS, IMG):
         return '<div class="ccards">' + "".join(f'<a class="ccard" href="{h}"{x}><span>{ico(i)}</span><b>{t}</b><small>{d}</small></a>' for i, t, d, h, x in cards) + "</div>"
     S["contact_cards"] = contact_cards
     return S
+
+
+# ----- Fotos responsivas: o telemóvel descarrega a versão -sm (leve), o computador a grande -----
+import re as _re
+from pathlib import Path as _Path
+_W = {}
+def _w(name, root):
+    if name not in _W:
+        try:
+            from PIL import Image
+            _W[name] = (Image.open(root / f"{name}-sm.jpg").width, Image.open(root / f"{name}.jpg").width)
+        except Exception:
+            _W[name] = None
+    return _W[name]
+
+
+def responsive(html, img_prefix="../assets/img/real/"):
+    root = _Path(__file__).resolve().parent.parent / "assets" / "img" / "real"
+    def sub(m):
+        name = m.group(1)
+        if name.endswith("-sm") or "srcset" in m.group(0):
+            return m.group(0)
+        w = _w(name, root)
+        if not w:
+            return m.group(0)
+        return (f'<img src="{img_prefix}{name}.jpg" srcset="{img_prefix}{name}-sm.jpg {w[0]}w, {img_prefix}{name}.jpg {w[1]}w" '
+                f'sizes="(max-width: 760px) 300px, 100vw"')
+    return _re.sub(r'<img src="' + _re.escape(img_prefix) + r'([\w-]+)\.jpg"', sub, html)
