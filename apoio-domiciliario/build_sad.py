@@ -499,7 +499,7 @@ def p_opcao_b():
       <div class="section__head section__head--center">
         <p class="eyebrow">Galeria</p>
         <h2 class="section__title">Momentos do nosso dia a dia</h2>
-        <p class="section__lead">Passe o rato para parar. Clique numa imagem para ampliar.</p>
+        <p class="section__lead">Toque ou clique numa imagem para a ver em grande.</p>
       </div>
     </div>
     <div class="faces__track gal-run"><div class="faces__row" id="gallery">{run}</div></div>

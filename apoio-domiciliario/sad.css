@@ -581,3 +581,27 @@ body:has(.cookie.show) .wa-float{bottom:22px}
   .prop-b .svc-slide{min-height:380px}
   .prop-b .hero-of{min-height:72vh}
 }
+
+/* =====================================================================
+   Revisão mobile — colunas que encolhem, alvos de toque maiores, legibilidade
+   ===================================================================== */
+.contact > *,.split > *,.rec-grid > *,.contact__info,.contact__form{min-width:0}
+.contact__list a,.contact__list li,.footer__col a,.footer__col span{overflow-wrap:anywhere}
+.rec-perks li > div{min-width:0}
+/* bolinhas: área de toque invisível maior, sem mudar o aspeto */
+.svc-car__dots button,.slides__dots button,.car-dots button{position:relative}
+.svc-car__dots button::before,.slides__dots button::before,.car-dots button::before{content:"";position:absolute;inset:-14px -6px}
+@media (max-width:900px){
+  .nav-toggle{min-width:44px;min-height:44px;justify-content:center;align-items:center}
+  .footer__col a{padding:6px 0}
+  .sub a,.nav .submenu a,.has-sub ul a{padding-top:12px;padding-bottom:12px}
+}
+@media (max-width:760px){
+  .split,.contact,.rec-grid{grid-template-columns:minmax(0,1fr)}
+  .brand__name small{font-size:.64rem;letter-spacing:.12em}
+  .hero-of__inner{padding-left:16px;padding-right:16px}
+  .prop-b .hero-of__title{font-size:clamp(2rem,10.5vw,3rem);letter-spacing:.02em}
+  .file-drop small,.rec-form small{font-size:.78rem}
+}
+
+html,body{overflow-x:clip}
